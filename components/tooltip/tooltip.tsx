@@ -1,10 +1,11 @@
+import { Tooltip as TooltipRadix } from 'radix-ui'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import TooltipContent, { TooltipIconOffset } from './tooltip-content'
-import useClickAway from '../utils/use-click-away'
-import { TriggerTypes, Placement, SnippetTypes } from '../utils/prop-types'
-import { withScale } from '../use-scale'
-import { getRect } from './helper'
 import useClasses from '../use-classes'
+import { withScale } from '../use-scale'
+import { Placement, SnippetTypes, TriggerTypes } from '../utils/prop-types'
+import useClickAway from '../utils/use-click-away'
+import { getRect } from './helper'
+import TooltipContent, { TooltipIconOffset } from './tooltip-content'
 
 export type TooltipOnVisibleChange = (visible: boolean) => void
 export type TooltipTypes = SnippetTypes
@@ -133,4 +134,27 @@ const TooltipComponent: React.FC<React.PropsWithChildren<TooltipProps>> = ({
 TooltipComponent.defaultProps = defaultProps
 TooltipComponent.displayName = 'GeistTooltip'
 const Tooltip = withScale(TooltipComponent)
-export default Tooltip
+
+const TooltipDemo = () => {
+  return (
+    <TooltipRadix.Provider>
+      <TooltipRadix.Root>
+        <TooltipRadix.Trigger asChild>
+          <span>Hello Radix</span>
+        </TooltipRadix.Trigger>
+        <TooltipRadix.Portal>
+          <TooltipRadix.Content
+            // className={styles.Content}
+            sideOffset={5}>
+            Add to library
+            <TooltipRadix.Arrow
+            // className={styles.Arrow}
+            />
+          </TooltipRadix.Content>
+        </TooltipRadix.Portal>
+      </TooltipRadix.Root>
+    </TooltipRadix.Provider>
+  )
+}
+
+export default TooltipDemo

@@ -12,7 +12,7 @@ export type HomeCellProps = {
 const HomeCell: React.FC<HomeCellProps> = ({ url, title, desc, icon }) => {
   const theme = useTheme()
   return (
-    <NextLink href={url} passHref>
+    <NextLink href={url} passHref legacyBehavior>
       <Link>
         <Card padding="5px" shadow width="100%">
           <h4 className="feature__title">
@@ -49,7 +49,7 @@ const HomeCell: React.FC<HomeCellProps> = ({ url, title, desc, icon }) => {
         `}</style>
       </Link>
     </NextLink>
-  )
+  );
 }
 
 export default HomeCell

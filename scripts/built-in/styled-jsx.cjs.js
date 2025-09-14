@@ -368,7 +368,7 @@ https://github.com/threepointone/glamor/blob/667b480d31b3721a905021b26e1290ce92c
   }
 
   var sanitize = function sanitize(rule) {
-    return rule.replace(/\/style/gi, '\\/style')
+    return rule.replace(/\/style/gi, '\\/style');
   }
 
   var StyleSheetRegistry = /*#__PURE__*/ (function () {

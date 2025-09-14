@@ -1,8 +1,10 @@
 const withMDX = require('@next/mdx')({
   extension: /\.(md|mdx)?$/,
-  options: {
-    rehypePlugins: [require('@mapbox/rehype-prism'), require('rehype-join-line')],
-  },
+  // options: {
+  // providerImportSource: '@mdx-js/react',
+  // remarkPlugins: [],
+  // rehypePlugins: [require('@mapbox/rehype-prism'), require('rehype-join-line')],
+  // },
 })
 
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
@@ -20,18 +22,29 @@ const nextConfig = {
 
   pageExtensions: ['jsx', 'js', 'mdx', 'md', 'ts', 'tsx'],
 
-  cssModules: true,
+  // cssModules: true,
 
-  cssLoaderOptions: {
-    importLoaders: 1,
-    localIdentName: '[local]___[hash:base64:5]',
-  },
+  // cssLoaderOptions: {
+  //   importLoaders: 1,
+  //   localIdentName: '[local]___[hash:base64:5]',
+  // },
 
   env: {
     VERSION: require('./package.json').version,
   },
 
   trailingSlash: false,
+
+  webpack: (config, { isServer }) => {
+    // Add resolver for the jsx-runtime issue
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      'react/jsx-runtime': require.resolve('react/jsx-runtime.js'),
+      'react/jsx-dev-runtime': require.resolve('react/jsx-dev-runtime.js'),
+    }
+
+    return config
+  },
 
   async redirects() {
     return [

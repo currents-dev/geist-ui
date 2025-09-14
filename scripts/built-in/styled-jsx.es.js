@@ -359,7 +359,7 @@ var stylesheet = {}
   }
 
   var sanitize = function sanitize(rule) {
-    return rule.replace(/\/style/gi, '\\/style')
+    return rule.replace(/\/style/gi, '\\/style');
   }
 
   var StyleSheetRegistry = /*#__PURE__*/ (function () {

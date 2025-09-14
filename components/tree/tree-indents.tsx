@@ -20,7 +20,7 @@ const TreeIndents: React.FC<Props> = ({ count }) => {
       ))}
     </>
     /* eslint-enable */
-  )
+  );
 }
 
 export default TreeIndents

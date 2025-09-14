@@ -1,13 +1,13 @@
-import Head from 'next/head'
-import { NextPage } from 'next'
-import { AppProps } from 'next/app'
-import React, { useEffect, useState } from 'react'
 import { MDXProvider } from '@mdx-js/react'
-import { CssBaseline, GeistProvider, useTheme, GeistUIThemes, Image } from 'components'
-import ConfigContext from 'lib/config-provider'
-import useDomClean from 'lib/use-dom-clean'
+import { CssBaseline, GeistProvider, GeistUIThemes, Image, useTheme } from 'components'
 import { HybridCode, HybridLink, Search } from 'lib/components'
 import Menu from 'lib/components/layout/menu'
+import ConfigContext from 'lib/config-provider'
+import useDomClean from 'lib/use-dom-clean'
+import { NextPage } from 'next'
+import { AppProps } from 'next/app'
+import Head from 'next/head'
+import { useEffect, useState } from 'react'
 
 const Application: NextPage<AppProps<{}>> = ({ Component, pageProps }) => {
   const theme = useTheme()

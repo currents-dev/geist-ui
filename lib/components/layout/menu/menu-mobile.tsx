@@ -29,7 +29,7 @@ const MenuMobile: React.FC<Props> = ({ expanded }) => {
   return (
     <div className="mobile-menu">
       <div className="content">
-        <NextLink href={`/${locale}`}>
+        <NextLink href={`/${locale}`} legacyBehavior>
           <a className={`menu-item fadein ${pathname === `/${locale}` ? 'active' : ''}`}>
             {isChinese ? '主页' : 'Home'}
           </a>
@@ -56,7 +56,7 @@ const MenuMobile: React.FC<Props> = ({ expanded }) => {
                   <div key={section.name}>
                     <span className="section-name">{section.name}</span>
                     {(section.children as Array<Sides>).map(item => (
-                      <NextLink href={item.url || '/'} key={item.url}>
+                      <NextLink href={item.url || '/'} key={item.url} legacyBehavior>
                         <a
                           className={`section-item ${
                             pathname === item.url ? 'active' : ''
@@ -72,7 +72,6 @@ const MenuMobile: React.FC<Props> = ({ expanded }) => {
           </div>
         ))}
       </div>
-
       <style jsx>{`
         .mobile-menu {
           position: fixed;
@@ -156,7 +155,7 @@ const MenuMobile: React.FC<Props> = ({ expanded }) => {
         }
       `}</style>
     </div>
-  )
+  );
 }
 
 export default MenuMobile

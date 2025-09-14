@@ -92,7 +92,7 @@ const Menu: React.FC<unknown> = () => {
         <nav className="menu">
           <div className="content">
             <div className="logo">
-              <NextLink href={`/${locale}`}>
+              <NextLink href={`/${locale}`} legacyBehavior>
                 <a aria-label="Go Home">
                   <Image
                     src="/images/logo.png"
@@ -145,7 +145,6 @@ const Menu: React.FC<unknown> = () => {
         </nav>
       </div>
       <MenuMobile expanded={expanded} />
-
       <style jsx>{`
         .menu-wrapper {
           height: var(--geist-page-nav-height);
@@ -221,7 +220,7 @@ const Menu: React.FC<unknown> = () => {
         }
       `}</style>
     </>
-  )
+  );
 }
 
 export default Menu

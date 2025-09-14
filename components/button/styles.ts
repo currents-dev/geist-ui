@@ -1,7 +1,7 @@
 import { GeistUIThemesPalette } from '../themes/presets'
+import { addColorAlpha } from '../utils/color'
 import { ButtonTypes } from '../utils/prop-types'
 import { ButtonProps } from './button'
-import { addColorAlpha } from '../utils/color'
 
 export interface ButtonColorGroup {
   bg: string
@@ -230,6 +230,7 @@ export const getButtonCursor = (
 
 export const getButtonDripColor = (palette: GeistUIThemesPalette, props: ButtonProps) => {
   const { type } = props
+  console.log(type, props)
   const isLightHover = type!.endsWith('light')
   const hoverColors = getButtonHoverColors(palette, props)
   return isLightHover

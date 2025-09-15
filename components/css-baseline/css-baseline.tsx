@@ -1,6 +1,6 @@
 import React, { ReactElement } from 'react'
 import useTheme from '../use-theme'
-import flush, { flushToHTML } from 'styled-jsx/server'
+// import flush, { flushToHTML } from 'styled-jsx/server'
 
 export type FlushToReact = <T>(opts?: { nonce?: string }) => Array<ReactElement<T>>
 export type FlushToHTML = (opts?: { nonce?: string }) => string
@@ -305,14 +305,14 @@ const CssBaseline: React.FC<React.PropsWithChildren<unknown>> = ({ children }) =
 }
 
 type MemoCssBaselineComponent<P = {}> = React.NamedExoticComponent<P> & {
-  flush: FlushToReact
-  flushToHTML: FlushToHTML
+  // flush: FlushToReact
+  // flushToHTML: FlushToHTML
 }
 
 const MemoCssBaseline = React.memo(CssBaseline) as MemoCssBaselineComponent<
   React.PropsWithChildren<unknown>
 >
-MemoCssBaseline.flush = flush
-MemoCssBaseline.flushToHTML = flushToHTML
+// MemoCssBaseline.flush = flush
+// MemoCssBaseline.flushToHTML = flushToHTML
 
 export default MemoCssBaseline

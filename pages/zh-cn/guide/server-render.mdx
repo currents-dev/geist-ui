@@ -1,5 +1,3 @@
-import Layout from 'lib/components/layout'
-
 export const meta = {
   title: '服务端渲染',
   group: '快速上手',
@@ -31,7 +29,7 @@ import { CssBaseline } from '@geist-ui/core'
 class MyDocument extends Document {
   static async getInitialProps (ctx) {
     const initialProps = await Document.getInitialProps(ctx)
-    const styles = CssBaseline.flush()
+    // const styles = CssBaseline.flush()
 
     return {
       ...initialProps,
@@ -62,7 +60,7 @@ import App from './app'
 
 export default (req, res) => {
   const app = ReactDOM.renderToString(<App />)
-  const styles = CssBaseline.flush()
+  // const styles = CssBaseline.flush()
   const html = ReactDOM.renderToStaticMarkup(
     <html>
       <head>{styles}</head>

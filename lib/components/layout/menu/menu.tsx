@@ -1,14 +1,14 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { useRouter } from 'next/router'
-import NextLink from 'next/link'
+import MenuIcon from '@geist-ui/icons/menu'
+import { Button, Image, Tabs, useBodyScroll, useMediaQuery, useTheme } from 'components'
+import { addColorAlpha } from 'components/utils/color'
 import { Controls } from 'lib/components/pures'
 import { useConfigs } from 'lib/config-context'
-import { useBodyScroll, useTheme, Button, Image, useMediaQuery, Tabs } from 'components'
-import { addColorAlpha } from 'components/utils/color'
-import MenuIcon from '@geist-ui/icons/menu'
-import MenuMobile from './menu-mobile'
 import Metadata from 'lib/data'
 import useLocale from 'lib/use-locale'
+import NextLink from 'next/link'
+import { useRouter } from 'next/router'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import MenuMobile from './menu-mobile'
 
 const Menu: React.FC<unknown> = () => {
   const router = useRouter()
@@ -92,18 +92,16 @@ const Menu: React.FC<unknown> = () => {
         <nav className="menu">
           <div className="content">
             <div className="logo">
-              <NextLink href={`/${locale}`} legacyBehavior>
-                <a aria-label="Go Home">
-                  <Image
-                    src="/images/logo.png"
-                    width="20px"
-                    height="20px"
-                    mr={0.5}
-                    draggable={false}
-                    title="Logo"
-                  />
-                  Geist
-                </a>
+              <NextLink href={`/${locale}`} aria-label="Go Home">
+                <Image
+                  src="/images/logo.png"
+                  width="20px"
+                  height="20px"
+                  mr={0.5}
+                  draggable={false}
+                  title="Logo"
+                />
+                Geist
               </NextLink>
             </div>
 
@@ -220,7 +218,7 @@ const Menu: React.FC<unknown> = () => {
         }
       `}</style>
     </>
-  );
+  )
 }
 
 export default Menu

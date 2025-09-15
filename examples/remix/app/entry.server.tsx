@@ -1,7 +1,6 @@
 import { renderToString } from 'react-dom/server'
-import { RemixServer } from 'remix'
 import type { EntryContext } from 'remix'
-import { CssBaseline } from '@geist-ui/core'
+import { RemixServer } from 'remix'
 
 export default function handleRequest(
   request: Request,
@@ -10,7 +9,7 @@ export default function handleRequest(
   remixContext: EntryContext,
 ) {
   let markup = renderToString(<RemixServer context={remixContext} url={request.url} />)
-  markup = markup.replace('__STYLES__', CssBaseline.flushToHTML())
+  // markup = markup.replace('__STYLES__', CssBaseline.flushToHTML())
 
   responseHeaders.set('Content-Type', 'text/html')
 

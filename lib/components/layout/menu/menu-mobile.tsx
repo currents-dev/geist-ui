@@ -1,12 +1,12 @@
-import React, { useMemo } from 'react'
-import NextLink from 'next/link'
+import ChevronRightIcon from '@geist-ui/icons/chevronRight'
 import { useTheme } from 'components'
+import { useConfigs } from 'lib/config-context'
 import Metadata from 'lib/data'
 import useLocale from 'lib/use-locale'
-import { useConfigs } from 'lib/config-context'
-import { Sides } from '../sidebar/side-item'
-import ChevronRightIcon from '@geist-ui/icons/chevronRight'
+import NextLink from 'next/link'
 import { useRouter } from 'next/router'
+import React, { useMemo } from 'react'
+import { Sides } from '../sidebar/side-item'
 
 interface Props {
   expanded: boolean
@@ -29,10 +29,10 @@ const MenuMobile: React.FC<Props> = ({ expanded }) => {
   return (
     <div className="mobile-menu">
       <div className="content">
-        <NextLink href={`/${locale}`} legacyBehavior>
-          <a className={`menu-item fadein ${pathname === `/${locale}` ? 'active' : ''}`}>
-            {isChinese ? '主页' : 'Home'}
-          </a>
+        <NextLink
+          className={`menu-item fadein ${pathname === `/${locale}` ? 'active' : ''}`}
+          href={`/${locale}`}>
+          {isChinese ? '主页' : 'Home'}
         </NextLink>
 
         {menuData.map((group, index) => (
@@ -56,13 +56,13 @@ const MenuMobile: React.FC<Props> = ({ expanded }) => {
                   <div key={section.name}>
                     <span className="section-name">{section.name}</span>
                     {(section.children as Array<Sides>).map(item => (
-                      <NextLink href={item.url || '/'} key={item.url} legacyBehavior>
-                        <a
-                          className={`section-item ${
-                            pathname === item.url ? 'active' : ''
-                          }`}>
-                          {item.name}
-                        </a>
+                      <NextLink
+                        className={`section-item ${
+                          pathname === item.url ? 'active' : ''
+                        }`}
+                        href={item.url || '/'}
+                        key={item.url}>
+                        {item.name}
                       </NextLink>
                     ))}
                   </div>
@@ -155,7 +155,7 @@ const MenuMobile: React.FC<Props> = ({ expanded }) => {
         }
       `}</style>
     </div>
-  );
+  )
 }
 
 export default MenuMobile

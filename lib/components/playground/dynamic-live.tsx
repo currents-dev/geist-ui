@@ -1,6 +1,6 @@
-import React from 'react'
-import { LivePreview, LiveProvider, LiveError } from 'react-live'
 import { useTheme } from 'components'
+import React from 'react'
+import { LiveError, LivePreview, LiveProvider } from 'react-live'
 import makeCodeTheme from './code-theme'
 import Editor from './editor'
 

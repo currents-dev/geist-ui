@@ -1,11 +1,11 @@
-import React from 'react'
-import dynamic from 'next/dynamic'
-import { useTheme, Loading } from 'components'
+import { Loading, useTheme } from 'components'
 import { useConfigs } from 'lib/config-context'
+import dynamic from 'next/dynamic'
+import React from 'react'
 import Title from './title'
 
 const DynamicLive = dynamic(() => import('./dynamic-live'), {
-  ssr: false,
+  ssr: true,
   loading: () => (
     <div style={{ padding: '20pt 0' }}>
       <Loading />
@@ -22,19 +22,8 @@ export type PlaygroundProps = {
   }
 }
 
-const defaultProps = {
-  desc: '',
-  code: '',
-  bindings: {},
-}
-
 const Playground: React.FC<PlaygroundProps> = React.memo(
-  ({
-    title: inputTitle,
-    code: inputCode,
-    desc,
-    scope,
-  }: PlaygroundProps & typeof defaultProps) => {
+  ({ title: inputTitle, code: inputCode = '', desc = '', scope }: PlaygroundProps) => {
     const theme = useTheme()
     const { isChinese } = useConfigs()
     const code = inputCode.trim()
@@ -58,6 +47,6 @@ const Playground: React.FC<PlaygroundProps> = React.memo(
   },
 )
 
-Playground.defaultProps = defaultProps
+// Playground.defaultProps = defaultProps
 Playground.displayName = 'GeistPlayground'
 export default Playground

@@ -10,24 +10,17 @@ interface Props {
   classic?: boolean
 }
 
-const defaultProps = {
-  block: false,
-  className: '',
-  name: '',
-  classic: false,
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type CodeProps = Props & NativeAttrs
 
 const CodeComponent: React.FC<React.PropsWithChildren<CodeProps>> = ({
   children,
-  block,
-  className,
-  name,
-  classic,
+  block = false,
+  className = '',
+  name = '',
+  classic = false,
   ...props
-}: React.PropsWithChildren<CodeProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<CodeProps>) => {
   const { SCALES } = useScale()
   const theme = useTheme()
   const { background, border } = useMemo(() => {
@@ -45,13 +38,13 @@ const CodeComponent: React.FC<React.PropsWithChildren<CodeProps>> = ({
   if (!block) return <code {...props}>{children}</code>
 
   return (
-    <div className="pre">
+    <>
       {name && (
         <header>
           <div className="name">{name}</div>
         </header>
       )}
-      <pre className={className} {...props}>
+      <pre className={`pre ${className || ''}`.trim()} {...props}>
         {children}
       </pre>
       <style jsx>{`
@@ -64,12 +57,11 @@ const CodeComponent: React.FC<React.PropsWithChildren<CodeProps>> = ({
           margin: ${SCALES.mt(1.3)} ${SCALES.mr(0)} ${SCALES.mb(1.3)} ${SCALES.ml(0)};
           border-radius: ${theme.layout.radius};
           background-color: ${background};
-        }
-        pre {
-          max-width: 100%;
           font-size: inherit;
-          border: none;
-          margin: 0;
+          margin-top: ${SCALES.mt(1.3)};
+          margin-right: ${SCALES.mr(0)};
+          margin-bottom: ${SCALES.mb(1.3)};
+          margin-left: ${SCALES.ml(0)};
           line-height: 1.5em;
           padding: ${SCALES.pt(1.1)} ${SCALES.pr(1)} ${SCALES.pb(1.1)} ${SCALES.pl(1)};
         }
@@ -104,11 +96,9 @@ const CodeComponent: React.FC<React.PropsWithChildren<CodeProps>> = ({
           border-bottom-right-radius: ${theme.layout.radius};
         }
       `}</style>
-    </div>
+    </>
   )
 }
-
-CodeComponent.defaultProps = defaultProps
 CodeComponent.displayName = 'GeistCode'
 const Code = withScale(CodeComponent)
 export default Code

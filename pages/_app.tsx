@@ -1,6 +1,6 @@
 import { MDXProvider } from '@mdx-js/react'
 import { CssBaseline, GeistProvider, GeistUIThemes, Image, useTheme } from 'components'
-import { HybridCode, HybridLink, Search } from 'lib/components'
+import { HybridCode, Search } from 'lib/components'
 import Menu from 'lib/components/layout/menu'
 import ConfigContext from 'lib/config-provider'
 import useDomClean from 'lib/use-dom-clean'
@@ -73,7 +73,7 @@ const Application: NextPage<AppProps<{}>> = ({ Component, pageProps }) => {
           <Search />
           <MDXProvider
             components={{
-              a: HybridLink,
+              // a: HybridLink,
               img: Image,
               pre: HybridCode,
             }}>

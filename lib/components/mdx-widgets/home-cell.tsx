@@ -1,6 +1,6 @@
-import React from 'react'
 import { Card, Link, useTheme } from 'components'
 import NextLink from 'next/link'
+import React from 'react'
 
 export type HomeCellProps = {
   url: string
@@ -12,7 +12,7 @@ export type HomeCellProps = {
 const HomeCell: React.FC<HomeCellProps> = ({ url, title, desc, icon }) => {
   const theme = useTheme()
   return (
-    <NextLink href={url} passHref legacyBehavior>
+    <NextLink href={url} passHref>
       <Link>
         <Card padding="5px" shadow width="100%">
           <h4 className="feature__title">
@@ -49,7 +49,7 @@ const HomeCell: React.FC<HomeCellProps> = ({ url, title, desc, icon }) => {
         `}</style>
       </Link>
     </NextLink>
-  );
+  )
 }
 
 export default HomeCell

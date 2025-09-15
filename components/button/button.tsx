@@ -1,18 +1,18 @@
-import React, { useRef, useState, MouseEvent, useMemo, useImperativeHandle } from 'react'
+import React, { MouseEvent, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { useButtonGroupContext } from '../button-group/button-group-context'
+import useClasses from '../use-classes'
 import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
-import ButtonDrip from './button.drip'
-import ButtonLoading from './button-loading'
 import { ButtonTypes } from '../utils/prop-types'
-import { filterPropsWithGroup, getButtonChildrenWithIcon } from './utils'
-import { useButtonGroupContext } from '../button-group/button-group-context'
+import ButtonLoading from './button-loading'
+import ButtonDrip from './button.drip'
 import {
   getButtonColors,
   getButtonCursor,
   getButtonDripColor,
   getButtonHoverColors,
 } from './styles'
-import useClasses from '../use-classes'
+import { filterPropsWithGroup, getButtonChildrenWithIcon } from './utils'
 
 interface Props {
   type?: ButtonTypes
@@ -29,18 +29,6 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  type: 'default' as ButtonTypes,
-  htmlType: 'button' as React.ButtonHTMLAttributes<any>['type'],
-  ghost: false,
-  loading: false,
-  shadow: false,
-  auto: false,
-  effect: true,
-  disabled: false,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.ButtonHTMLAttributes<any>, keyof Props>
 export type ButtonProps = Props & NativeAttrs
 
@@ -49,21 +37,34 @@ const ButtonComponent = React.forwardRef<
   React.PropsWithChildren<ButtonProps>
 >(
   (
-    btnProps: ButtonProps & typeof defaultProps,
+    {
+      children,
+      disabled = false,
+      type = 'default' as ButtonTypes,
+      loading = false,
+      shadow = false,
+      ghost = false,
+      effect = true,
+      onClick,
+      auto = false,
+      icon,
+      htmlType = 'button' as React.ButtonHTMLAttributes<any>['type'],
+      iconRight,
+      className = '',
+      ...props
+    }: ButtonProps,
     ref: React.Ref<HTMLButtonElement | null>,
   ) => {
     const theme = useTheme()
     const { SCALES } = useScale()
     const buttonRef = useRef<HTMLButtonElement>(null)
-    useImperativeHandle(ref, () => buttonRef.current)
+    useImperativeHandle(ref, () => buttonRef.current!)
 
     const [dripShow, setDripShow] = useState<boolean>(false)
     const [dripX, setDripX] = useState<number>(0)
     const [dripY, setDripY] = useState<number>(0)
     const groupConfig = useButtonGroupContext()
-    const filteredProps = filterPropsWithGroup(btnProps, groupConfig)
-    /* eslint-disable @typescript-eslint/no-unused-vars */
-    const {
+    const btnProps = {
       children,
       disabled,
       type,
@@ -77,7 +78,25 @@ const ButtonComponent = React.forwardRef<
       htmlType,
       iconRight,
       className,
-      ...props
+      ...props,
+    } as React.PropsWithChildren<ButtonProps>
+    const filteredProps = filterPropsWithGroup(btnProps, groupConfig)
+    /* eslint-disable @typescript-eslint/no-unused-vars */
+    const {
+      className: _className,
+      children: _children,
+      disabled: _disabled,
+      type: _type,
+      loading: _loading,
+      shadow: _shadow,
+      ghost: _ghost,
+      effect: _effect,
+      onClick: _onClick,
+      auto: _auto,
+      icon: _icon,
+      htmlType: _htmlType,
+      iconRight: _iconRight,
+      ...restProps
     } = filteredProps
     /* eslint-enable @typescript-eslint/no-unused-vars */
 
@@ -90,9 +109,11 @@ const ButtonComponent = React.forwardRef<
       [theme.palette, filteredProps],
     )
     const { cursor, events } = useMemo(
-      () => getButtonCursor(disabled, loading),
-      [disabled, loading],
+      () =>
+        getButtonCursor(filteredProps.disabled || false, filteredProps.loading || false),
+      [filteredProps.disabled, filteredProps.loading],
     )
+
     const dripColor = useMemo(
       () => getButtonDripColor(theme.palette, filteredProps),
       [theme.palette, filteredProps],
@@ -106,8 +127,9 @@ const ButtonComponent = React.forwardRef<
     }
 
     const clickHandler = (event: MouseEvent<HTMLButtonElement>) => {
-      if (disabled || loading) return
-      const showDrip = !shadow && !ghost && effect
+      if (filteredProps.disabled || filteredProps.loading) return
+      const showDrip =
+        !filteredProps.shadow && !filteredProps.ghost && filteredProps.effect
       /* istanbul ignore next */
       if (showDrip && buttonRef.current) {
         const rect = buttonRef.current.getBoundingClientRect()
@@ -116,30 +138,35 @@ const ButtonComponent = React.forwardRef<
         setDripY(event.clientY - rect.top)
       }
 
-      onClick && onClick(event)
+      filteredProps.onClick && filteredProps.onClick(event)
     }
 
     const childrenWithIcon = useMemo(
       () =>
-        getButtonChildrenWithIcon(auto, children, {
-          icon,
-          iconRight,
+        getButtonChildrenWithIcon(filteredProps.auto || false, filteredProps.children, {
+          icon: filteredProps.icon,
+          iconRight: filteredProps.iconRight,
         }),
-      [auto, children, icon, iconRight],
+      [
+        filteredProps.auto,
+        filteredProps.children,
+        filteredProps.icon,
+        filteredProps.iconRight,
+      ],
     )
     const [paddingLeft, paddingRight] = [
-      auto ? SCALES.pl(1.15) : SCALES.pl(1.375),
-      auto ? SCALES.pr(1.15) : SCALES.pr(1.375),
+      filteredProps.auto ? SCALES.pl(1.15) : SCALES.pl(1.375),
+      filteredProps.auto ? SCALES.pr(1.15) : SCALES.pr(1.375),
     ]
 
     return (
       <button
         ref={buttonRef}
-        type={htmlType}
-        className={useClasses('btn', className)}
-        disabled={disabled}
+        type={filteredProps.htmlType}
+        className={useClasses('btn', filteredProps.className || '')}
+        disabled={filteredProps.disabled}
         onClick={clickHandler}
-        {...props}>
+        {...restProps}>
         {loading && <ButtonLoading color={color} />}
         {childrenWithIcon}
         {dripShow && (
@@ -219,7 +246,6 @@ const ButtonComponent = React.forwardRef<
   },
 )
 
-ButtonComponent.defaultProps = defaultProps
 ButtonComponent.displayName = 'GeistButton'
 const Button = withScale(ButtonComponent)
 export default Button

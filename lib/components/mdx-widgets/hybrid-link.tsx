@@ -1,7 +1,7 @@
-import React from 'react'
-import NextLink from 'next/link'
 import { Link, LinkProps } from 'components'
+import NextLink from 'next/link'
 import { useRouter } from 'next/router'
+import React from 'react'
 
 export type HybridLinkProps = LinkProps
 
@@ -10,15 +10,15 @@ const HybridLink: React.FC<HybridLinkProps> = ({ href = '#', children, ...props 
   const { pathname } = useRouter()
   const isHomePage = pathname.includes('guide/introduction')
 
-  if (isRelativeUrl) {
-    return (
-      <NextLink href={href} passHref legacyBehavior>
-        <Link color block {...props}>
-          {children}
-        </Link>
-      </NextLink>
-    );
-  }
+  // if (isRelativeUrl) {
+  return (
+    <NextLink href={href} passHref>
+      <Link color block {...props}>
+        {children}
+      </Link>
+    </NextLink>
+  )
+  // }
 
   return (
     <Link

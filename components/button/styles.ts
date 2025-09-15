@@ -230,7 +230,6 @@ export const getButtonCursor = (
 
 export const getButtonDripColor = (palette: GeistUIThemesPalette, props: ButtonProps) => {
   const { type } = props
-  console.log(type, props)
   const isLightHover = type!.endsWith('light')
   const hoverColors = getButtonHoverColors(palette, props)
   return isLightHover

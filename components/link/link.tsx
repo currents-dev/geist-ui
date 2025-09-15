@@ -1,9 +1,9 @@
 import React from 'react'
-import useTheme from '../use-theme'
-import LinkIcon from './icon'
-import { addColorAlpha } from '../utils/color'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import { addColorAlpha } from '../utils/color'
+import LinkIcon from './icon'
 
 export interface Props {
   href?: string
@@ -12,15 +12,6 @@ export interface Props {
   underline?: boolean
   block?: boolean
   className?: string
-}
-
-const defaultProps = {
-  href: '',
-  color: false,
-  icon: false,
-  underline: false,
-  block: false,
-  className: '',
 }
 
 type NativeAttrs = Omit<React.AnchorHTMLAttributes<any>, keyof Props>
@@ -32,15 +23,15 @@ const LinkComponent = React.forwardRef<
 >(
   (
     {
-      href,
-      color,
-      underline,
+      href = '',
+      color = false,
+      underline = false,
       children,
-      className,
-      block,
-      icon,
+      className = '',
+      block = false,
+      icon = false,
       ...props
-    }: React.PropsWithChildren<LinkProps> & typeof defaultProps,
+    }: React.PropsWithChildren<LinkProps>,
     ref: React.Ref<HTMLAnchorElement>,
   ) => {
     const theme = useTheme()
@@ -51,7 +42,7 @@ const LinkComponent = React.forwardRef<
     const classes = useClasses('link', { block }, className)
 
     return (
-      <a className={classes} href={href} {...props} ref={ref}>
+      <span className={classes} {...props} ref={ref}>
         {children}
         {icon && <LinkIcon />}
         <style jsx>{`
@@ -87,12 +78,11 @@ const LinkComponent = React.forwardRef<
             color: ${hoverColor};
           }
         `}</style>
-      </a>
+      </span>
     )
   },
 )
 
-LinkComponent.defaultProps = defaultProps
 LinkComponent.displayName = 'GeistLink'
 const Link = withScale(LinkComponent)
 export default Link

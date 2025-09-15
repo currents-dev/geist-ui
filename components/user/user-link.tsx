@@ -6,10 +6,6 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  className: '',
-}
-
 type NativeAttrs = Omit<React.AnchorHTMLAttributes<any>, keyof Props>
 export type UserLinkProps = Props & NativeAttrs
 
@@ -18,12 +14,7 @@ const UserLink = React.forwardRef<
   React.PropsWithChildren<UserLinkProps>
 >(
   (
-    {
-      href,
-      className,
-      children,
-      ...props
-    }: React.PropsWithChildren<UserLinkProps> & typeof defaultProps,
+    { href, className = '', children, ...props }: React.PropsWithChildren<UserLinkProps>,
     ref: React.Ref<HTMLAnchorElement>,
   ) => {
     return (
@@ -41,6 +32,5 @@ const UserLink = React.forwardRef<
   },
 )
 
-UserLink.defaultProps = defaultProps
 UserLink.displayName = 'GeistUserLink'
 export default UserLink

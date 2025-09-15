@@ -7,16 +7,16 @@ import React, {
   useState,
 } from 'react'
 import Input from '../input'
-import AutoCompleteItem, { AutoCompleteItemProps } from './auto-complete-item'
-import AutoCompleteDropdown from './auto-complete-dropdown'
-import AutoCompleteSearching from './auto-complete-searching'
-import AutoCompleteEmpty from './auto-complete-empty'
-import { AutoCompleteContext, AutoCompleteConfig } from './auto-complete-context'
-import { NormalTypes } from '../utils/prop-types'
 import Loading from '../loading'
-import { pickChild } from '../utils/collections'
-import useCurrentState from '../utils/use-current-state'
 import useScale, { withScale } from '../use-scale'
+import { pickChild } from '../utils/collections'
+import { NormalTypes } from '../utils/prop-types'
+import useCurrentState from '../utils/use-current-state'
+import { AutoCompleteConfig, AutoCompleteContext } from './auto-complete-context'
+import AutoCompleteDropdown from './auto-complete-dropdown'
+import AutoCompleteEmpty from './auto-complete-empty'
+import AutoCompleteItem, { AutoCompleteItemProps } from './auto-complete-item'
+import AutoCompleteSearching from './auto-complete-searching'
 
 export type AutoCompleteTypes = NormalTypes
 
@@ -47,17 +47,6 @@ interface Props {
   getPopupContainer?: () => HTMLElement | null
 }
 
-const defaultProps = {
-  options: [] as AutoCompleteOptions,
-  initialValue: '',
-  disabled: false,
-  clearable: false,
-  type: 'default' as AutoCompleteTypes,
-  disableMatchWidth: false,
-  disableFreeSolo: false,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.InputHTMLAttributes<any>, keyof Props>
 export type AutoCompleteProps = Props & NativeAttrs
 
@@ -86,34 +75,34 @@ const AutoCompleteComponent = React.forwardRef<
 >(
   (
     {
-      options,
-      initialValue: customInitialValue,
+      options = [] as AutoCompleteOptions,
+      initialValue: customInitialValue = '',
       onSelect,
       onSearch,
       onChange,
       searching,
       children,
-      type,
+      type = 'default' as AutoCompleteTypes,
       value,
-      clearable,
-      disabled,
+      clearable = false,
+      disabled = false,
       dropdownClassName,
       dropdownStyle,
-      disableMatchWidth,
-      disableFreeSolo,
+      disableMatchWidth = false,
+      disableFreeSolo = false,
       getPopupContainer,
       ...props
-    }: React.PropsWithChildren<AutoCompleteProps> & typeof defaultProps,
+    }: React.PropsWithChildren<AutoCompleteProps>,
     userRef: React.Ref<HTMLInputElement | null>,
   ) => {
-    const resetTimer = useRef<number>()
+    const resetTimer = useRef<number | undefined>(undefined)
     const { SCALES, getScaleProps } = useScale()
     const ref = useRef<HTMLDivElement>(null)
     const inputRef = useRef<HTMLInputElement>(null)
     const [state, setState, stateRef] = useCurrentState<string>(customInitialValue)
     const [selectVal, setSelectVal] = useState<string>(customInitialValue)
     const [visible, setVisible] = useState<boolean>(false)
-    useImperativeHandle(userRef, () => inputRef.current)
+    useImperativeHandle(userRef, () => inputRef.current as HTMLInputElement)
 
     const [, searchChild] = pickChild(children, AutoCompleteSearching)
     const [, emptyChild] = pickChild(children, AutoCompleteEmpty)
@@ -243,7 +232,6 @@ const AutoCompleteComponent = React.forwardRef<
   },
 )
 
-AutoCompleteComponent.defaultProps = defaultProps
 AutoCompleteComponent.displayName = 'GeistAutoComplete'
 const AutoComplete = withScale(AutoCompleteComponent)
 

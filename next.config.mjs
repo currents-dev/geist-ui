@@ -1,14 +1,12 @@
-const withMDX = require('@next/mdx')({
-  extension: /\.(md|mdx)?$/,
-  // options: {
-  // providerImportSource: '@mdx-js/react',
-  // remarkPlugins: [],
-  // rehypePlugins: [require('@mapbox/rehype-prism'), require('rehype-join-line')],
-  // },
-})
+import nextMDX from '@next/mdx'
+import version from './package.json' with { type: 'json' }
 
-const withBundleAnalyzer = require('@next/bundle-analyzer')({
-  enabled: process.env.ANALYZE === 'true',
+const withMDX = nextMDX({
+  extension: /\.(md|mdx)?$/,
+  options: {
+    remarkPlugins: ['remark-gfm'],
+    rehypePlugins: ['@mapbox/rehype-prism', 'rehype-join-line'],
+  },
 })
 
 const nextConfig = {
@@ -30,21 +28,10 @@ const nextConfig = {
   // },
 
   env: {
-    VERSION: require('./package.json').version,
+    VERSION: version.version,
   },
 
   trailingSlash: false,
-
-  webpack: (config, { isServer }) => {
-    // Add resolver for the jsx-runtime issue
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      'react/jsx-runtime': require.resolve('react/jsx-runtime.js'),
-      'react/jsx-dev-runtime': require.resolve('react/jsx-dev-runtime.js'),
-    }
-
-    return config
-  },
 
   async redirects() {
     return [
@@ -82,4 +69,4 @@ const nextConfig = {
   },
 }
 
-module.exports = withBundleAnalyzer(withMDX(nextConfig))
+export default withMDX(nextConfig)

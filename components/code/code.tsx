@@ -4,6 +4,7 @@ import useTheme from '../use-theme'
 import { addColorAlpha } from '../utils/color'
 
 interface Props {
+  children?: React.ReactNode
   block?: boolean
   className?: string
   name?: string
@@ -13,14 +14,14 @@ interface Props {
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type CodeProps = Props & NativeAttrs
 
-const CodeComponent: React.FC<React.PropsWithChildren<CodeProps>> = ({
+const CodeComponent = ({
   children,
   block = false,
   className = '',
   name = '',
   classic = false,
   ...props
-}: React.PropsWithChildren<CodeProps>) => {
+}: CodeProps) => {
   const { SCALES } = useScale()
   const theme = useTheme()
   const { background, border } = useMemo(() => {

@@ -1,10 +1,8 @@
-import React from 'react'
-
 interface Props {
   count: number
 }
 
-const TreeIndents: React.FC<Props> = ({ count }) => {
+const TreeIndents = ({ count }: Props) => {
   if (count === 0) return null
   return (
     /* eslint-disable react/jsx-no-useless-fragment */
@@ -20,7 +18,7 @@ const TreeIndents: React.FC<Props> = ({ count }) => {
       ))}
     </>
     /* eslint-enable */
-  );
+  )
 }
 
 export default TreeIndents

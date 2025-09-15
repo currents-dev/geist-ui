@@ -6,20 +6,20 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { NormalTypes } from '../utils/prop-types'
-import useTheme from '../use-theme'
-import useCurrentState from '../utils/use-current-state'
-import { pickChildByProps } from '../utils/collections'
-import SelectIcon from './select-icon'
-import SelectDropdown from './select-dropdown'
-import SelectMultipleValue from './select-multiple-value'
 import Grid from '../grid'
-import { SelectContext, SelectConfig } from './select-context'
-import { getColors } from './styles'
 import Ellipsis from '../shared/ellipsis'
-import SelectInput from './select-input'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import { pickChildByProps } from '../utils/collections'
+import { NormalTypes } from '../utils/prop-types'
+import useCurrentState from '../utils/use-current-state'
+import { SelectConfig, SelectContext } from './select-context'
+import SelectDropdown from './select-dropdown'
+import SelectIcon from './select-icon'
+import SelectInput from './select-input'
+import SelectMultipleValue from './select-multiple-value'
+import { getColors } from './styles'
 
 export type SelectRef = {
   focus: () => void
@@ -46,17 +46,7 @@ interface Props {
   getPopupContainer?: () => HTMLElement | null
 }
 
-const defaultProps = {
-  disabled: false,
-  type: 'default' as SelectTypes,
-  icon: SelectIcon as React.ComponentType,
-  pure: false,
-  multiple: false,
-  clearable: true,
-  className: '',
-  disableMatchWidth: false,
-  onDropdownVisibleChange: () => {},
-}
+// defaults moved to parameter destructuring for React 19 compatibility
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type SelectProps = Props & NativeAttrs
@@ -65,24 +55,24 @@ const SelectComponent = React.forwardRef<SelectRef, React.PropsWithChildren<Sele
   (
     {
       children,
-      type,
-      disabled,
+      type = 'default' as SelectTypes,
+      disabled = false,
       initialValue: init,
       value: customValue,
-      icon: Icon,
+      icon: Icon = SelectIcon as React.ComponentType,
       onChange,
-      pure,
-      multiple,
-      clearable,
+      pure = false,
+      multiple = false,
+      clearable = true,
       placeholder,
-      className,
+      className = '',
       dropdownClassName,
       dropdownStyle,
-      disableMatchWidth,
+      disableMatchWidth = false,
       getPopupContainer,
-      onDropdownVisibleChange,
+      onDropdownVisibleChange = () => {},
       ...props
-    }: React.PropsWithChildren<SelectProps> & typeof defaultProps,
+    }: React.PropsWithChildren<SelectProps>,
     selectRef,
   ) => {
     const theme = useTheme()
@@ -324,7 +314,6 @@ const SelectComponent = React.forwardRef<SelectRef, React.PropsWithChildren<Sele
   },
 )
 
-SelectComponent.defaultProps = defaultProps
 SelectComponent.displayName = 'GeistSelect'
 const Select = withScale(SelectComponent)
 export default Select

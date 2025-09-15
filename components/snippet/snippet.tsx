@@ -1,15 +1,16 @@
 import React, { useMemo, useRef } from 'react'
-import useTheme from '../use-theme'
-import { SnippetTypes, CopyTypes, NormalTypes } from '../utils/prop-types'
-import { getStyles } from './styles'
-import SnippetIcon from './snippet-icon'
-import useClipboard from '../utils/use-clipboard'
-import useToasts from '../use-toasts'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import useToasts from '../use-toasts'
+import { CopyTypes, NormalTypes, SnippetTypes } from '../utils/prop-types'
+import useClipboard from '../utils/use-clipboard'
+import SnippetIcon from './snippet-icon'
+import { getStyles } from './styles'
 
 export type ToastTypes = NormalTypes
 interface Props {
+  children?: React.ReactNode
   text?: string | string[]
   symbol?: string
   toastText?: string
@@ -18,16 +19,6 @@ interface Props {
   copy?: CopyTypes
   type?: SnippetTypes
   className?: string
-}
-
-const defaultProps = {
-  filled: false,
-  symbol: '$',
-  toastText: 'Copied to clipboard!',
-  toastType: 'success' as ToastTypes,
-  copy: 'default' as CopyTypes,
-  type: 'default' as SnippetTypes,
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -40,18 +31,18 @@ const textArrayToString = (text: string[]): string => {
   }, '')
 }
 
-const SnippetComponent: React.FC<React.PropsWithChildren<SnippetProps>> = ({
-  type,
-  filled,
+const SnippetComponent = ({
+  type = 'default',
+  filled = false,
   children,
-  symbol,
-  toastText,
-  toastType,
+  symbol = '$',
+  toastText = 'Copied to clipboard!',
+  toastType = 'success',
   text,
-  copy: copyType,
-  className,
+  copy: copyType = 'default',
+  className = '',
   ...props
-}: React.PropsWithChildren<SnippetProps> & typeof defaultProps) => {
+}: SnippetProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const { copy } = useClipboard()
@@ -161,7 +152,6 @@ const SnippetComponent: React.FC<React.PropsWithChildren<SnippetProps>> = ({
   )
 }
 
-SnippetComponent.defaultProps = defaultProps
 SnippetComponent.displayName = 'GeistSnippet'
 const Snippet = withScale(SnippetComponent)
 export default Snippet

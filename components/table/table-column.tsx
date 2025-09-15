@@ -1,14 +1,9 @@
 import React, { useEffect } from 'react'
-import { useTableContext } from './table-context'
 import useWarning from '../utils/use-warning'
+import { useTableContext } from './table-context'
 import { TableColumnRender, TableDataItemBase } from './table-types'
 
-const defaultProps = {
-  className: '',
-  render: () => {},
-}
-
-export type TableColumnProps<TableDataItem> = {
+export type TableColumnProps<TableDataItem extends TableDataItemBase> = {
   prop: keyof TableDataItem
   label?: string
   width?: number
@@ -16,20 +11,16 @@ export type TableColumnProps<TableDataItem> = {
   render?: TableColumnRender<TableDataItem>
 }
 
-const TableColumn = <TableDataItem extends TableDataItemBase>(
-  columnProps: React.PropsWithChildren<TableColumnProps<TableDataItem>>,
-) => {
-  const {
-    children,
-    prop,
-    label,
-    width,
-    className,
-    render: renderHandler,
-  } = columnProps as React.PropsWithChildren<TableColumnProps<TableDataItem>> &
-    typeof defaultProps
+const TableColumn = <TableDataItem extends TableDataItemBase>({
+  children,
+  prop,
+  label,
+  width,
+  className = '',
+  render: renderHandler = () => {},
+}: React.PropsWithChildren<TableColumnProps<TableDataItem>>) => {
   const { updateColumn } = useTableContext<TableDataItem>()
-  const safeProp = `${prop}`.trim()
+  const safeProp = String(prop).trim()
   if (!safeProp) {
     useWarning('The props "prop" is required.', 'Table.Column')
   }
@@ -47,6 +38,5 @@ const TableColumn = <TableDataItem extends TableDataItemBase>(
   return null
 }
 
-TableColumn.defaultProps = defaultProps
 TableColumn.displayName = 'GeistTableColumn'
 export default TableColumn

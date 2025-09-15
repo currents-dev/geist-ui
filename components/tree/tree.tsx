@@ -1,10 +1,10 @@
 import React, { useMemo } from 'react'
+import useClasses from '../use-classes'
+import { tuple } from '../utils/prop-types'
+import { TreeContext } from './tree-context'
 import TreeFile from './tree-file'
 import TreeFolder from './tree-folder'
-import { TreeContext } from './tree-context'
-import { tuple } from '../utils/prop-types'
 import { sortChildren } from './tree-help'
-import useClasses from '../use-classes'
 
 const FileTreeValueType = tuple('directory', 'file')
 
@@ -18,15 +18,11 @@ export type TreeFile = {
 }
 
 interface Props {
+  children?: React.ReactNode
   value?: Array<TreeFile>
   initialExpand?: boolean
   onClick?: (path: string) => void
   className?: string
-}
-
-const defaultProps = {
-  initialExpand: false,
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -60,14 +56,14 @@ const makeChildren = (value: Array<TreeFile> = []) => {
     })
 }
 
-const Tree: React.FC<React.PropsWithChildren<TreeProps>> = ({
+const Tree = ({
   children,
   onClick,
-  initialExpand,
+  initialExpand = false,
   value,
-  className,
+  className = '',
   ...props
-}: React.PropsWithChildren<TreeProps> & typeof defaultProps) => {
+}: TreeProps) => {
   const isImperative = Boolean(value && value.length > 0)
   const onFileClick = (path: string) => {
     onClick && onClick(path)
@@ -100,6 +96,5 @@ const Tree: React.FC<React.PropsWithChildren<TreeProps>> = ({
   )
 }
 
-Tree.defaultProps = defaultProps
 Tree.displayName = 'GeistTree'
 export default Tree

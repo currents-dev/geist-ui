@@ -1,22 +1,17 @@
 import React, { useMemo } from 'react'
+import { GeistUIThemesPalette } from '../themes/presets'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import { NormalTypes } from '../utils/prop-types'
-import { GeistUIThemesPalette } from '../themes/presets'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 export type LoadingTypes = NormalTypes
 interface Props {
+  children?: React.ReactNode
   type?: LoadingTypes
   color?: string
   className?: string
   spaceRatio?: number
-}
-
-const defaultProps = {
-  type: 'default' as LoadingTypes,
-  className: '',
-  spaceRatio: 1,
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -38,14 +33,14 @@ const getIconBgColor = (
   return color ? color : colors[type]
 }
 
-const LoadingComponent: React.FC<React.PropsWithChildren<LoadingProps>> = ({
+const LoadingComponent = ({
   children,
-  type,
+  type = 'default',
   color,
-  className,
-  spaceRatio,
+  className = '',
+  spaceRatio = 1,
   ...props
-}: React.PropsWithChildren<LoadingProps> & typeof defaultProps) => {
+}: LoadingProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const classes = useClasses('loading-container', className)
@@ -135,7 +130,6 @@ const LoadingComponent: React.FC<React.PropsWithChildren<LoadingProps>> = ({
   )
 }
 
-LoadingComponent.defaultProps = defaultProps
 LoadingComponent.displayName = 'GeistLoading'
 const Loading = withScale(LoadingComponent)
 export default Loading

@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import TableHead from './table-head'
-import TableBody from './table-body'
+import useScale, { ScaleProps, withScale } from '../use-scale'
 import useRealShape from '../utils/use-real-shape'
 import useResize from '../utils/use-resize'
-import { TableContext, TableConfig } from './table-context'
+import TableBody from './table-body'
+import TableColumn from './table-column'
+import { TableConfig, TableContext } from './table-context'
+import TableHead from './table-head'
 import {
   TableAbstractColumn,
   TableDataItemBase,
@@ -12,10 +14,9 @@ import {
   TableOnRowClick,
   TableRowClassNameHandler,
 } from './table-types'
-import useScale, { ScaleProps, withScale } from '../use-scale'
-import TableColumn from './table-column'
 
 interface Props<TableDataItem extends TableDataItemBase> {
+  children?: React.ReactNode
   data?: Array<TableDataItem>
   initialData?: Array<TableDataItem>
   emptyText?: string
@@ -27,37 +28,23 @@ interface Props<TableDataItem extends TableDataItemBase> {
   rowClassName?: TableRowClassNameHandler<TableDataItem>
 }
 
-const defaultProps = {
-  hover: true,
-  initialData: [],
-  emptyText: '',
-  className: '',
-  rowClassName: () => '',
-}
-
 type NativeAttrs = Omit<React.TableHTMLAttributes<any>, keyof Props<any>>
 export type TableProps<TableDataItem extends TableDataItemBase> = Props<TableDataItem> &
   NativeAttrs
 
-function TableComponent<TableDataItem extends TableDataItemBase>(
-  tableProps: React.PropsWithChildren<TableProps<TableDataItem>>,
-) {
-  /* eslint-disable  @typescript-eslint/no-unused-vars */
-  const {
-    children,
-    data: customData,
-    initialData,
-    hover,
-    emptyText,
-    onRow,
-    onCell,
-    onChange,
-    className,
-    rowClassName,
-    ...props
-  } = tableProps as React.PropsWithChildren<TableProps<TableDataItem>> &
-    typeof defaultProps
-  /* eslint-enable @typescript-eslint/no-unused-vars */
+function TableComponent<TableDataItem extends TableDataItemBase>({
+  children,
+  data: customData,
+  initialData = [],
+  hover = true,
+  emptyText = '',
+  onRow,
+  onCell,
+  onChange,
+  className = '',
+  rowClassName = () => '',
+  ...props
+}: TableProps<TableDataItem>) {
   const { SCALES } = useScale()
   const ref = useRef<HTMLTableElement>(null)
   const [{ width }, updateShape] = useRealShape<HTMLTableElement>(ref)
@@ -119,7 +106,6 @@ function TableComponent<TableDataItem extends TableDataItemBase>(
   )
 }
 
-TableComponent.defaultProps = defaultProps
 TableComponent.displayName = 'GeistTable'
 TableComponent.Column = TableColumn
 let Table = withScale(TableComponent) as any

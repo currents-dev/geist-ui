@@ -1,23 +1,17 @@
-import React, {
-  RefObject,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
-import useDrag, { DraggingEvent } from '../utils/use-drag'
+import { NormalTypes } from '../utils/prop-types'
 import useCurrentState from '../utils/use-current-state'
+import useDrag, { DraggingEvent } from '../utils/use-drag'
 import SliderDot from './slider-dot'
 import SliderMark from './slider-mark'
 import { getColors } from './styles'
-import { NormalTypes } from '../utils/prop-types'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 export type SliderTypes = NormalTypes
 interface Props {
+  children?: React.ReactNode
   hideValue?: boolean
   value?: number
   type?: SliderTypes
@@ -31,22 +25,12 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  hideValue: false,
-  type: 'default' as SliderTypes,
-  initialValue: 0,
-  step: 1,
-  min: 0,
-  max: 100,
-  disabled: false,
-  showMarkers: false,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type SliderProps = Props & NativeAttrs
 
-const getRefWidth = (elementRef: RefObject<HTMLElement> | null): number => {
+const getRefWidth = <T extends HTMLElement>(
+  elementRef: { current: T | null } | null,
+): number => {
   if (!elementRef || !elementRef.current) return 0
   const rect = elementRef.current.getBoundingClientRect()
   return rect.width || rect.right - rect.left
@@ -70,20 +54,20 @@ const getValue = (
     : Number.parseFloat(slideDistance.toFixed(1))
 }
 
-const SliderComponent: React.FC<React.PropsWithChildren<SliderProps>> = ({
-  hideValue,
-  disabled,
-  type,
-  step,
-  max,
-  min,
-  initialValue,
+const SliderComponent = ({
+  hideValue = false,
+  disabled = false,
+  type = 'default',
+  step = 1,
+  max = 100,
+  min = 0,
+  initialValue = 0,
   value: customValue,
   onChange,
-  className,
-  showMarkers,
+  className = '',
+  showMarkers = false,
   ...props
-}: React.PropsWithChildren<SliderProps> & typeof defaultProps) => {
+}: SliderProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const [value, setValue] = useState<number>(initialValue)
@@ -106,7 +90,7 @@ const SliderComponent: React.FC<React.PropsWithChildren<SliderProps>> = ({
   }
 
   const updateValue = useCallback(
-    offset => {
+    (offset: number) => {
       const currentValue = getValue(max, min, step, offset, sideWidthRef.current)
       setValue(currentValue)
       onChange && onChange(currentValue)
@@ -144,7 +128,7 @@ const SliderComponent: React.FC<React.PropsWithChildren<SliderProps>> = ({
     updateValue(clickOffset)
   }
 
-  useDrag(dotRef, dragHandler, dragStartHandler, dragEndHandler)
+  useDrag<HTMLDivElement>(dotRef, dragHandler, dragStartHandler, dragEndHandler)
 
   useEffect(() => {
     if (customValue === undefined) return
@@ -183,7 +167,6 @@ const SliderComponent: React.FC<React.PropsWithChildren<SliderProps>> = ({
   )
 }
 
-SliderComponent.defaultProps = defaultProps
 SliderComponent.displayName = 'GeistSlider'
 const Slider = withScale(SliderComponent)
 export default Slider

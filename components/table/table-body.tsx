@@ -1,4 +1,5 @@
 import React from 'react'
+import useClasses from '../use-classes'
 import useTheme from '../use-theme'
 import TableCell from './table-cell'
 import { useTableContext } from './table-context'
@@ -8,7 +9,6 @@ import {
   TableOnRowClick,
   TableRowClassNameHandler,
 } from './table-types'
-import useClasses from '../use-classes'
 
 interface Props<TableDataItem extends TableDataItemBase> {
   hover: boolean
@@ -20,12 +20,9 @@ interface Props<TableDataItem extends TableDataItemBase> {
   rowClassName: TableRowClassNameHandler<TableDataItem>
 }
 
-const defaultProps = {
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props<any>>
-export type TableBodyProps<TableDataItem> = Props<TableDataItem> & NativeAttrs
+export type TableBodyProps<TableDataItem extends TableDataItemBase> =
+  Props<TableDataItem> & NativeAttrs
 
 const TableBody = <TableDataItem extends TableDataItemBase>({
   data,
@@ -34,7 +31,8 @@ const TableBody = <TableDataItem extends TableDataItemBase>({
   onRow,
   onCell,
   rowClassName,
-}: TableBodyProps<TableDataItem> & typeof defaultProps) => {
+  className = '',
+}: TableBodyProps<TableDataItem>) => {
   const theme = useTheme()
   const { columns } = useTableContext<TableDataItem>()
   const rowClickHandler = (row: TableDataItem, index: number) => {
@@ -42,13 +40,13 @@ const TableBody = <TableDataItem extends TableDataItemBase>({
   }
 
   return (
-    <tbody>
+    <tbody className={className}>
       {data.map((row, index) => {
-        const className = rowClassName(row, index)
+        const rowCls = rowClassName(row, index)
         return (
           <tr
             key={`tbody-row-${index}`}
-            className={useClasses({ hover }, className)}
+            className={useClasses({ hover }, rowCls)}
             onClick={() => rowClickHandler(row, index)}>
             <TableCell<TableDataItem>
               columns={columns}
@@ -87,6 +85,5 @@ const TableBody = <TableDataItem extends TableDataItemBase>({
   )
 }
 
-TableBody.defaultProps = defaultProps
 TableBody.displayName = 'GeistTableBody'
 export default TableBody

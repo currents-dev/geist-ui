@@ -1,5 +1,5 @@
 import { Layout, Playground, Attributes } from 'lib/components'
-import { Checkbox, Spacer } from 'components'
+import { Checkbox, Spacer, Code } from 'components'
 
 export const meta = {
   title: 'Checkbox',
@@ -84,16 +84,16 @@ Displays a boolean value.
 <Attributes edit="/pages/en-us/components/checkbox.mdx">
 <Attributes.Title>Checkbox.Props</Attributes.Title>
 
-| Attribute          | Description                                 | Type                                           | Accepted values                 | Default   |
-| ------------------ | ------------------------------------------- | ---------------------------------------------- | ------------------------------- | --------- |
-| **checked**        | checked or not                              | `boolean`                                      | -                               | -         |
-| **initialChecked** | checked or not on initial                   | `boolean`                                      | -                               | `false`   |
-| **onChange**       | change event handler                        | `CheckboxEvent`                                | -                               | -         |
-| **value**          | unique identification value (only in group) | `string`                                       | -                               | -         |
-| **disabled**       | disable checkbox                            | `boolean`                                      | -                               | `false`   |
-| **type**           | current type                                | `CheckboxTypes`                                | [CheckboxTypes](#checkboxtypes) | `default` |
-| **ref**            | forwardRef                                  | <Code>Ref<HTMLInputElement &#124; null></Code> | -                               | -         |
-| ...                | native props                                | `LabelHTMLAttributes`                          | `'form' ...`                    | -         |
+| Attribute          | Description                                 | Type                                         | Accepted values                 | Default   |
+| ------------------ | ------------------------------------------- | -------------------------------------------- | ------------------------------- | --------- |
+| **checked**        | checked or not                              | `boolean`                                    | -                               | -         |
+| **initialChecked** | checked or not on initial                   | `boolean`                                    | -                               | `false`   |
+| **onChange**       | change event handler                        | `CheckboxEvent`                              | -                               | -         |
+| **value**          | unique identification value (only in group) | `string`                                     | -                               | -         |
+| **disabled**       | disable checkbox                            | `boolean`                                    | -                               | `false`   |
+| **type**           | current type                                | `CheckboxTypes`                              | [CheckboxTypes](#checkboxtypes) | `default` |
+| **ref**            | forwardRef                                  | <Code>Ref\<HTMLInputElement \| null\></Code> | -                               | -         |
+| ...                | native props                                | `LabelHTMLAttributes`                        | `'form' ...`                    | -         |
 
 <Attributes.Title>Checkbox.Group.Props</Attributes.Title>
 

@@ -1,4 +1,3 @@
-import React from 'react'
 import useTheme from '../use-theme'
 
 export interface TreeFolderIconProps {
@@ -7,16 +6,7 @@ export interface TreeFolderIconProps {
   height?: number
 }
 
-const defaultProps = {
-  width: 22,
-  height: 22,
-}
-
-const TreeFolderIcon: React.FC<TreeFolderIconProps> = ({
-  color,
-  width,
-  height,
-}: TreeFolderIconProps & typeof defaultProps) => {
+const TreeFolderIcon = ({ color, width = 22, height = 22 }: TreeFolderIconProps) => {
   const theme = useTheme()
   return (
     <svg
@@ -39,6 +29,5 @@ const TreeFolderIcon: React.FC<TreeFolderIconProps> = ({
   )
 }
 
-TreeFolderIcon.defaultProps = defaultProps
 TreeFolderIcon.displayName = 'GeistTreeFolderIcon'
 export default TreeFolderIcon

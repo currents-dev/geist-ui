@@ -1,4 +1,4 @@
-import { RefObject, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import useCurrentState from './use-current-state'
 
 export type DraggingEvent = {
@@ -8,8 +8,8 @@ export type DraggingEvent = {
 
 export type DraggingHandler = (event: DraggingEvent) => void
 
-const useDrag = (
-  elementRef: RefObject<HTMLElement> | null,
+const useDrag = <T extends HTMLElement>(
+  elementRef: { current: T | null } | null,
   draggingHandler: DraggingHandler = () => {},
   dragStartHandler: DraggingHandler = () => {},
   dragEndHandler: DraggingHandler = () => {},

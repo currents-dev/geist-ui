@@ -1,10 +1,10 @@
 import React, { useMemo } from 'react'
-import useTheme from '../use-theme'
-import TreeFileIcon from './tree-file-icon'
-import { useTreeContext } from './tree-context'
-import TreeIndents from './tree-indents'
-import { makeChildPath, stopPropagation } from './tree-help'
 import useClasses from '../use-classes'
+import useTheme from '../use-theme'
+import { useTreeContext } from './tree-context'
+import TreeFileIcon from './tree-file-icon'
+import { makeChildPath, stopPropagation } from './tree-help'
+import TreeIndents from './tree-indents'
 
 interface Props {
   name: string
@@ -14,23 +14,17 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  level: 0,
-  className: '',
-  parentPath: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type TreeFileProps = Props & NativeAttrs
 
-const TreeFile: React.FC<React.PropsWithChildren<TreeFileProps>> = ({
+const TreeFile = ({
   name,
-  parentPath,
-  level,
+  parentPath = '',
+  level = 0,
   extra,
-  className,
+  className = '',
   ...props
-}: React.PropsWithChildren<TreeFileProps> & typeof defaultProps) => {
+}: TreeFileProps) => {
   const theme = useTheme()
   const { onFileClick } = useTreeContext()
   const currentPath = useMemo(() => makeChildPath(name, parentPath), [])
@@ -106,6 +100,5 @@ const TreeFile: React.FC<React.PropsWithChildren<TreeFileProps>> = ({
   )
 }
 
-TreeFile.defaultProps = defaultProps
 TreeFile.displayName = 'GeistTreeFile'
 export default TreeFile

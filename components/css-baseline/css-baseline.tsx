@@ -197,11 +197,6 @@ const CssBaseline: React.FC<React.PropsWithChildren<unknown>> = ({ children }) =
           white-space: pre-wrap;
         }
 
-        code:before,
-        code:after {
-          content: '\`';
-        }
-
         pre {
           padding: calc(${theme.layout.gap} * 0.9) ${theme.layout.gap};
           margin: ${theme.layout.gap} 0;

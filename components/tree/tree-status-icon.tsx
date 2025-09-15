@@ -1,4 +1,3 @@
-import React from 'react'
 import useTheme from '../use-theme'
 
 export interface TreeStatusIconProps {
@@ -8,18 +7,12 @@ export interface TreeStatusIconProps {
   active?: boolean
 }
 
-const defaultProps = {
-  width: 12,
-  height: 12,
-  active: false,
-}
-
-const TreeStatusIcon: React.FC<TreeStatusIconProps> = ({
+const TreeStatusIcon = ({
   color,
-  width,
-  height,
-  active,
-}: TreeStatusIconProps & typeof defaultProps) => {
+  width = 12,
+  height = 12,
+  active = false,
+}: TreeStatusIconProps) => {
   const theme = useTheme()
   return (
     <svg
@@ -45,6 +38,5 @@ const TreeStatusIcon: React.FC<TreeStatusIconProps> = ({
   )
 }
 
-TreeStatusIcon.defaultProps = defaultProps
 TreeStatusIcon.displayName = 'GeistTreeStatusIcon'
 export default TreeStatusIcon

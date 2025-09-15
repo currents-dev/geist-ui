@@ -1,20 +1,15 @@
 import React, { useMemo } from 'react'
-import useTheme from '../use-theme'
-import { SnippetTypes } from '../utils/prop-types'
 import { GeistUIThemesPalette } from '../themes/presets'
 import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import { SnippetTypes } from '../utils/prop-types'
 
 export type TagTypes = SnippetTypes
 interface Props {
+  children?: React.ReactNode
   type?: TagTypes
   invert?: boolean
   className?: string
-}
-
-const defaultProps = {
-  type: 'default' as TagTypes,
-  invert: false,
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -71,13 +66,13 @@ const getColors = (type: TagTypes, palette: GeistUIThemesPalette, invert: boolea
       }
 }
 
-const TagComponent: React.FC<React.PropsWithChildren<TagProps>> = ({
-  type,
+const TagComponent = ({
+  type = 'default',
   children,
-  className,
-  invert,
+  className = '',
+  invert = false,
   ...props
-}: React.PropsWithChildren<TagProps> & typeof defaultProps) => {
+}: TagProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const { color, bgColor, borderColor } = useMemo(
@@ -109,7 +104,6 @@ const TagComponent: React.FC<React.PropsWithChildren<TagProps>> = ({
   )
 }
 
-TagComponent.defaultProps = defaultProps
 TagComponent.displayName = 'GeistTag'
 const Tag = withScale(TagComponent)
 export default Tag

@@ -8,12 +8,9 @@ interface Props<TableDataItem extends TableDataItemBase> {
   className?: string
 }
 
-const defaultProps = {
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props<any>>
-export type TableHeadProps<TableDataItem> = Props<TableDataItem> & NativeAttrs
+export type TableHeadProps<TableDataItem extends TableDataItemBase> =
+  Props<TableDataItem> & NativeAttrs
 
 const makeColgroup = <TableDataItem,>(
   width: number,
@@ -34,11 +31,12 @@ const makeColgroup = <TableDataItem,>(
   )
 }
 
-const TableHead = <TableDataItem extends TableDataItemBase>(
-  props: TableHeadProps<TableDataItem>,
-) => {
+const TableHead = <TableDataItem extends TableDataItemBase>({
+  columns,
+  width,
+  className = '',
+}: TableHeadProps<TableDataItem>) => {
   const theme = useTheme()
-  const { columns, width } = props as TableHeadProps<TableDataItem> & typeof defaultProps
   const isScalableWidth = useMemo(() => columns.find(item => !!item.width), [columns])
   const colgroup = useMemo(() => {
     if (!isScalableWidth) return <colgroup />
@@ -48,10 +46,12 @@ const TableHead = <TableDataItem extends TableDataItemBase>(
   return (
     <>
       {colgroup}
-      <thead>
+      <thead className={className}>
         <tr>
           {columns.map((column, index) => (
-            <th key={`table-th-${column.prop}-${index}`} className={column.className}>
+            <th
+              key={`table-th-${String(column.prop)}-${index}`}
+              className={column.className}>
               <div className="thead-box">{column.label}</div>
             </th>
           ))}
@@ -107,6 +107,5 @@ const TableHead = <TableDataItem extends TableDataItemBase>(
   )
 }
 
-TableHead.defaultProps = defaultProps
 TableHead.displayName = 'GeistTableHead'
 export default TableHead

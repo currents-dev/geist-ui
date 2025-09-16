@@ -6,19 +6,10 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  inline: false,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type SpacerProps = Props & NativeAttrs
 
-const SpacerComponent: React.FC<SpacerProps> = ({
-  inline,
-  className,
-  ...props
-}: SpacerProps & typeof defaultProps) => {
+const SpacerComponent = ({ inline = false, className = '', ...props }: SpacerProps) => {
   const { SCALES } = useScale()
 
   return (
@@ -36,7 +27,6 @@ const SpacerComponent: React.FC<SpacerProps> = ({
   )
 }
 
-SpacerComponent.defaultProps = defaultProps
 SpacerComponent.displayName = 'GeistSpacer'
 const Spacer = withScale(SpacerComponent)
 export default Spacer

@@ -1,18 +1,14 @@
 import React, { useMemo } from 'react'
-import useTheme from '../use-theme'
-import { NormalTypes } from '../utils/prop-types'
 import { GeistUIThemesPalette } from '../themes/presets'
 import useScale from '../use-scale'
+import useTheme from '../use-theme'
+import { NormalTypes } from '../utils/prop-types'
 
 export interface Props {
+  children?: React.ReactNode
   tag: keyof JSX.IntrinsicElements
   type?: NormalTypes
   className?: string
-}
-
-const defaultProps = {
-  type: 'default' as NormalTypes,
-  className: '',
 }
 
 const getTypeColor = (type: NormalTypes, palette: GeistUIThemesPalette) => {
@@ -30,13 +26,13 @@ const getTypeColor = (type: NormalTypes, palette: GeistUIThemesPalette) => {
 type NativeAttrs = Omit<React.DetailsHTMLAttributes<any>, keyof Props>
 export type TextChildProps = Props & NativeAttrs
 
-const TextChild: React.FC<React.PropsWithChildren<TextChildProps>> = ({
+const TextChild = ({
   children,
   tag,
-  className,
-  type,
+  className = '',
+  type = 'default',
   ...props
-}: React.PropsWithChildren<TextChildProps> & typeof defaultProps) => {
+}: TextChildProps) => {
   const Component = tag
   const theme = useTheme()
   const { SCALES, getScaleProps } = useScale()
@@ -94,6 +90,5 @@ const TextChild: React.FC<React.PropsWithChildren<TextChildProps>> = ({
   )
 }
 
-TextChild.defaultProps = defaultProps
 TextChild.displayName = 'GeistTextChild'
 export default TextChild

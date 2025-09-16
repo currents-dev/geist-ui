@@ -1,10 +1,10 @@
 import React, { useMemo } from 'react'
-import useTheme from '../use-theme'
-import { useSelectContext } from './select-context'
-import useWarning from '../utils/use-warning'
 import Ellipsis from '../shared/ellipsis'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import useWarning from '../utils/use-warning'
+import { useSelectContext } from './select-context'
 
 interface Props {
   value?: string
@@ -15,27 +15,19 @@ interface Props {
   preventAllEvents?: boolean
 }
 
-const defaultProps = {
-  disabled: false,
-  divider: false,
-  label: false,
-  className: '',
-  preventAllEvents: false,
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type SelectOptionProps = Props & NativeAttrs
 
-const SelectOptionComponent: React.FC<React.PropsWithChildren<SelectOptionProps>> = ({
+const SelectOptionComponent = ({
   value: identValue,
-  className,
+  className = '',
   children,
-  disabled,
-  divider,
-  label,
-  preventAllEvents,
+  disabled = false,
+  divider = false,
+  label = false,
+  preventAllEvents = false,
   ...props
-}: React.PropsWithChildren<SelectOptionProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<SelectOptionProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const { updateValue, value, disableAll } = useSelectContext()
@@ -132,7 +124,6 @@ const SelectOptionComponent: React.FC<React.PropsWithChildren<SelectOptionProps>
   )
 }
 
-SelectOptionComponent.defaultProps = defaultProps
 SelectOptionComponent.displayName = 'GeistSelectOption'
 const SelectOption = withScale(SelectOptionComponent)
 export default SelectOption

@@ -4,11 +4,11 @@ import Tooltip, {
   TooltipProps,
   TooltipTypes,
 } from '../tooltip/tooltip'
-import { Placement, TriggerTypes } from '../utils/prop-types'
-import { getReactNode } from '../utils/collections'
-import useScale, { withScale } from '../use-scale'
-import { PopoverContext, PopoverConfig } from './popover-context'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import { getReactNode } from '../utils/collections'
+import { Placement, TriggerTypes } from '../utils/prop-types'
+import { PopoverConfig, PopoverContext } from './popover-context'
 
 export type PopoverTriggerTypes = TriggerTypes
 export type PopoverPlacement = Placement
@@ -43,18 +43,18 @@ type ExcludeTooltipProps = {
 
 export type PopoverProps = Props & Omit<TooltipProps, keyof ExcludeTooltipProps>
 
-const PopoverComponent: React.FC<React.PropsWithChildren<PopoverProps>> = ({
+const PopoverComponent = ({
   content,
   children,
-  trigger,
-  placement,
-  initialVisible,
-  portalClassName,
-  disableItemsAutoClose,
-  onVisibleChange,
+  trigger = 'click',
+  placement = 'bottom',
+  initialVisible = false,
+  portalClassName = '',
+  disableItemsAutoClose = false,
+  onVisibleChange = () => {},
   visible: customVisible,
   ...props
-}: React.PropsWithChildren<PopoverProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<PopoverProps>) => {
   const { SCALES } = useScale()
   const [visible, setVisible] = useState<boolean>(initialVisible)
   const textNode = useMemo(() => getReactNode(content), [content])
@@ -100,7 +100,6 @@ const PopoverComponent: React.FC<React.PropsWithChildren<PopoverProps>> = ({
   )
 }
 
-PopoverComponent.defaultProps = defaultProps
 PopoverComponent.displayName = 'GeistPopover'
 const Popover = withScale(PopoverComponent)
 export default Popover

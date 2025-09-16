@@ -5,17 +5,13 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type PageFooterProps = Props & NativeAttrs
 
-const PageFooterComponent: React.FC<React.PropsWithChildren<PageFooterProps>> = ({
+const PageFooterComponent = ({
   children,
   ...props
-}: React.PropsWithChildren<PageFooterProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<PageFooterProps>) => {
   const { SCALES } = useScale()
 
   return (
@@ -36,7 +32,6 @@ const PageFooterComponent: React.FC<React.PropsWithChildren<PageFooterProps>> = 
   )
 }
 
-PageFooterComponent.defaultProps = defaultProps
 PageFooterComponent.displayName = 'GeistPageFooter'
 const PageFooter = withScale(PageFooterComponent)
 export default PageFooter

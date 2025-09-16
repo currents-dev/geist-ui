@@ -1,15 +1,11 @@
 import React from 'react'
-import useTheme from '../use-theme'
 import { GeistUIThemes } from '../themes/presets'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
 
 interface Props {
   className?: string
-}
-
-const defaultProps = {
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -103,10 +99,7 @@ const getSpans = (theme: GeistUIThemes) => {
   ))
 }
 
-const SpinnerComponent: React.FC<SpinnerProps> = ({
-  className,
-  ...props
-}: SpinnerProps & typeof defaultProps) => {
+const SpinnerComponent = ({ className = '', ...props }: SpinnerProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const classes = useClasses('spinner', className)
@@ -137,7 +130,6 @@ const SpinnerComponent: React.FC<SpinnerProps> = ({
   )
 }
 
-SpinnerComponent.defaultProps = defaultProps
 SpinnerComponent.displayName = 'GeistSpinner'
 const Spinner = withScale(SpinnerComponent)
 export default Spinner

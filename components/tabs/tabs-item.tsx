@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef } from 'react'
-import { TabsInternalCellProps, useTabsContext } from './tabs-context'
-import useTheme from '../use-theme'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import { TabsInternalCellProps, useTabsContext } from './tabs-context'
 
 interface Props {
   label: string | React.ReactNode
@@ -10,19 +10,15 @@ interface Props {
   disabled?: boolean
 }
 
-const defaultProps = {
-  disabled: false,
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type TabsItemProps = Props & NativeAttrs
 
-const TabsItemComponent: React.FC<React.PropsWithChildren<TabsItemProps>> = ({
+const TabsItemComponent = ({
   children,
   value,
   label,
-  disabled,
-}: React.PropsWithChildren<TabsItemProps> & typeof defaultProps) => {
+  disabled = false,
+}: React.PropsWithChildren<TabsItemProps>) => {
   const { SCALES } = useScale()
   const { register, currentValue } = useTabsContext()
   const isActive = useMemo(() => currentValue === value, [currentValue, value])
@@ -147,7 +143,6 @@ const TabsItemComponent: React.FC<React.PropsWithChildren<TabsItemProps>> = ({
   return isActive ? <>{children}</> : null
 }
 
-TabsItemComponent.defaultProps = defaultProps
 TabsItemComponent.displayName = 'GeistTabsItem'
 const TabsItem = withScale(TabsItemComponent)
 export default TabsItem

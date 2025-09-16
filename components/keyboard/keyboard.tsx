@@ -1,8 +1,9 @@
 import React from 'react'
-import useTheme from '../use-theme'
 import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
 
 interface Props {
+  children?: React.ReactNode
   command?: boolean
   shift?: boolean
   option?: boolean
@@ -10,26 +11,18 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  command: false,
-  shift: false,
-  option: false,
-  ctrl: false,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.KeygenHTMLAttributes<any>, keyof Props>
 export type KeyboardProps = Props & NativeAttrs
 
-const KeyboardComponent: React.FC<React.PropsWithChildren<KeyboardProps>> = ({
-  command,
-  shift,
-  option,
-  ctrl,
+const KeyboardComponent = ({
+  command = false,
+  shift = false,
+  option = false,
+  ctrl = false,
   children,
-  className,
+  className = '',
   ...props
-}: React.PropsWithChildren<KeyboardProps> & typeof defaultProps) => {
+}: KeyboardProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
 
@@ -74,7 +67,6 @@ const KeyboardComponent: React.FC<React.PropsWithChildren<KeyboardProps>> = ({
   )
 }
 
-KeyboardComponent.defaultProps = defaultProps
 KeyboardComponent.displayName = 'GeistKeyboard'
 const Keyboard = withScale(KeyboardComponent)
 export default Keyboard

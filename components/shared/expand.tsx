@@ -1,22 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react'
-import useRealShape from '../utils/use-real-shape'
 import useClasses from '../use-classes'
+import useRealShape from '../utils/use-real-shape'
 
 export type ExpandProps = {
   isExpanded?: boolean
   delay?: number
 }
 
-const defaultProps = {
-  isExpanded: false,
-  delay: 200,
-}
-
-const Expand: React.FC<React.PropsWithChildren<ExpandProps>> = ({
-  isExpanded,
-  delay,
+const Expand = ({
+  isExpanded = false,
+  delay = 200,
   children,
-}: React.PropsWithChildren<ExpandProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<ExpandProps>) => {
   const [height, setHeight] = useState<string>(isExpanded ? 'auto' : '0')
   const [selfExpanded, setSelfExpanded] = useState<boolean>(isExpanded)
   const [visible, setVisible] = useState<boolean>(isExpanded)
@@ -89,6 +84,5 @@ const Expand: React.FC<React.PropsWithChildren<ExpandProps>> = ({
   )
 }
 
-Expand.defaultProps = defaultProps
 Expand.displayName = 'GeistExpand'
 export default Expand

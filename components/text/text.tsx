@@ -1,10 +1,11 @@
 import React, { ReactNode, useMemo } from 'react'
+import { withScale } from '../use-scale'
 import { NormalTypes } from '../utils/prop-types'
 import TextChild from './child'
-import { withScale } from '../use-scale'
 
 export type TextTypes = NormalTypes
 interface Props {
+  children?: React.ReactNode
   h1?: boolean
   h2?: boolean
   h3?: boolean
@@ -23,25 +24,6 @@ interface Props {
   type?: TextTypes
 }
 
-const defaultProps = {
-  h1: false,
-  h2: false,
-  h3: false,
-  h4: false,
-  h5: false,
-  h6: false,
-  p: false,
-  b: false,
-  small: false,
-  i: false,
-  span: false,
-  del: false,
-  em: false,
-  blockquote: false,
-  className: '',
-  type: 'default' as TextTypes,
-}
-
 type ElementMap = { [key in keyof JSX.IntrinsicElements]?: boolean }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -55,25 +37,26 @@ const getModifierChild = (tags: TextRenderableElements, children: ReactNode) => 
   return <TextChild tag={tags[0]}>{getModifierChild(nextTag, children)}</TextChild>
 }
 
-const TextComponent: React.FC<React.PropsWithChildren<TextProps>> = ({
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  p,
-  b,
-  small,
-  i,
-  span,
-  del,
-  em,
-  blockquote,
+const TextComponent = ({
+  h1 = false,
+  h2 = false,
+  h3 = false,
+  h4 = false,
+  h5 = false,
+  h6 = false,
+  p = false,
+  b = false,
+  small = false,
+  i = false,
+  span = false,
+  del = false,
+  em = false,
+  blockquote = false,
   children,
-  className,
+  className = '',
+  type = 'default',
   ...props
-}: React.PropsWithChildren<TextProps> & typeof defaultProps) => {
+}: TextProps) => {
   const elements: ElementMap = { h1, h2, h3, h4, h5, h6, p, blockquote }
   const inlineElements: ElementMap = { span, small, b, em, i, del }
   const names = Object.keys(elements).filter(
@@ -115,7 +98,6 @@ const TextComponent: React.FC<React.PropsWithChildren<TextProps>> = ({
   )
 }
 
-TextComponent.defaultProps = defaultProps
 TextComponent.displayName = 'GeistText'
 const Text = withScale(TextComponent)
 export default Text

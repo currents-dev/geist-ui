@@ -1,8 +1,8 @@
 import React, { CSSProperties, useImperativeHandle, useRef } from 'react'
-import useTheme from '../use-theme'
-import { useSelectContext } from './select-context'
 import Dropdown from '../shared/dropdown'
 import useClasses from '../use-classes'
+import useTheme from '../use-theme'
+import { useSelectContext } from './select-context'
 
 interface Props {
   visible: boolean
@@ -10,11 +10,6 @@ interface Props {
   dropdownStyle?: CSSProperties
   disableMatchWidth?: boolean
   getPopupContainer?: () => HTMLElement | null
-}
-
-const defaultProps = {
-  className: '',
-  dropdownStyle: {},
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -28,11 +23,11 @@ const SelectDropdown = React.forwardRef<
     {
       visible,
       children,
-      className,
-      dropdownStyle,
+      className = '',
+      dropdownStyle = {},
       disableMatchWidth,
       getPopupContainer,
-    }: React.PropsWithChildren<SelectDropdownProps> & typeof defaultProps,
+    }: React.PropsWithChildren<SelectDropdownProps>,
     dropdownRef,
   ) => {
     const theme = useTheme()
@@ -71,6 +66,5 @@ const SelectDropdown = React.forwardRef<
   },
 )
 
-SelectDropdown.defaultProps = defaultProps
 SelectDropdown.displayName = 'GeistSelectDropdown'
 export default SelectDropdown

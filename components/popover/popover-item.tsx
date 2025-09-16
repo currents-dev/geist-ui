@@ -1,8 +1,8 @@
 import React from 'react'
-import useTheme from '../use-theme'
-import useScale, { withScale } from '../use-scale'
-import { usePopoverContext } from './popover-context'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import { usePopoverContext } from './popover-context'
 
 interface Props {
   line?: boolean
@@ -11,25 +11,18 @@ interface Props {
   onClick?: (e: React.MouseEvent<HTMLDivElement>) => void
 }
 
-const defaultProps = {
-  line: false,
-  title: false,
-  disableAutoClose: false,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type PopoverItemProps = Props & NativeAttrs
 
-const PopoverItemComponent: React.FC<React.PropsWithChildren<PopoverItemProps>> = ({
+const PopoverItemComponent = ({
   children,
-  line,
-  title,
-  className,
+  line = false,
+  title = false,
+  className = '',
   onClick,
-  disableAutoClose,
+  disableAutoClose = false,
   ...props
-}: React.PropsWithChildren<PopoverItemProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<PopoverItemProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const { disableItemsAutoClose, onItemClick } = usePopoverContext()
@@ -92,7 +85,6 @@ const PopoverItemComponent: React.FC<React.PropsWithChildren<PopoverItemProps>> 
   )
 }
 
-PopoverItemComponent.defaultProps = defaultProps
 PopoverItemComponent.displayName = 'GeistPopoverItem'
 const PopoverItem = withScale(PopoverItemComponent)
 export default PopoverItem

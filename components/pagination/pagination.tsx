@@ -1,15 +1,15 @@
 import React, { useEffect, useMemo } from 'react'
-import PaginationPrevious from './pagination-previous'
-import PaginationNext from './pagination-next'
-import PaginationPages from './pagination-pages'
+import useScale, { withScale } from '../use-scale'
+import { pickChild } from '../utils/collections'
+import useCurrentState from '../utils/use-current-state'
 import {
-  PaginationContext,
   PaginationConfig,
+  PaginationContext,
   PaginationUpdateType,
 } from './pagination-context'
-import useCurrentState from '../utils/use-current-state'
-import { pickChild } from '../utils/collections'
-import useScale, { withScale } from '../use-scale'
+import PaginationNext from './pagination-next'
+import PaginationPages from './pagination-pages'
+import PaginationPrevious from './pagination-previous'
 
 interface Props {
   page?: number
@@ -20,26 +20,19 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  initialPage: 1,
-  count: 1,
-  limit: 7,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type PaginationProps = Props & NativeAttrs
 
-const PaginationComponent: React.FC<React.PropsWithChildren<PaginationProps>> = ({
+const PaginationComponent = ({
   page: customPage,
-  initialPage,
-  count,
-  limit,
+  initialPage = 1,
+  count = 1,
+  limit = 7,
   children,
   onChange,
-  className,
+  className = '',
   ...props
-}: React.PropsWithChildren<PaginationProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<PaginationProps>) => {
   const { SCALES } = useScale()
   const [page, setPage, pageRef] = useCurrentState(initialPage)
   const [, prevChildren] = pickChild(children, PaginationPrevious)
@@ -108,7 +101,6 @@ const PaginationComponent: React.FC<React.PropsWithChildren<PaginationProps>> = 
   )
 }
 
-PaginationComponent.defaultProps = defaultProps
 PaginationComponent.displayName = 'GeistPagination'
 const Pagination = withScale(PaginationComponent)
 export default Pagination

@@ -1,17 +1,11 @@
 import React from 'react'
-import useTheme from '../use-theme'
 import useClasses from '../use-classes'
+import useTheme from '../use-theme'
 
 interface Props {
   left: number
   disabled?: boolean
   isClick?: boolean
-}
-
-const defaultProps = {
-  left: 0,
-  disabled: false,
-  isClick: false,
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -24,10 +18,10 @@ const SliderDot = React.forwardRef<
   (
     {
       children,
-      disabled,
-      left,
-      isClick,
-    }: React.PropsWithChildren<SliderDotProps> & typeof defaultProps,
+      disabled = false,
+      left = 0,
+      isClick = false,
+    }: React.PropsWithChildren<SliderDotProps>,
     ref: React.Ref<HTMLDivElement>,
   ) => {
     const theme = useTheme()
@@ -79,6 +73,5 @@ const SliderDot = React.forwardRef<
   },
 )
 
-SliderDot.defaultProps = defaultProps
 SliderDot.displayName = 'GeistSliderDot'
 export default SliderDot

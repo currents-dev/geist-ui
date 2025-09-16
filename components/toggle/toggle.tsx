@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import { NormalTypes } from '../utils/prop-types'
 import { getColors } from './styles'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 export type ToggleTypes = NormalTypes
 export interface ToggleEventTarget {
@@ -17,19 +17,13 @@ export interface ToggleEvent {
 }
 
 interface Props {
+  children?: React.ReactNode
   checked?: boolean
   initialChecked?: boolean
   onChange?: (ev: ToggleEvent) => void
   disabled?: boolean
   type?: ToggleTypes
   className?: string
-}
-
-const defaultProps = {
-  type: 'default' as ToggleTypes,
-  disabled: false,
-  initialChecked: false,
-  className: '',
 }
 
 type NativeAttrs = Omit<React.LabelHTMLAttributes<any>, keyof Props>
@@ -40,15 +34,15 @@ export type ToggleSize = {
   height: string
 }
 
-const ToggleComponent: React.FC<ToggleProps> = ({
-  initialChecked,
+const ToggleComponent = ({
+  initialChecked = false,
   checked,
-  disabled,
+  disabled = false,
   onChange,
-  type,
-  className,
+  type = 'default',
+  className = '',
   ...props
-}: ToggleProps & typeof defaultProps) => {
+}: ToggleProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const [selfChecked, setSelfChecked] = useState<boolean>(initialChecked)
@@ -173,7 +167,6 @@ const ToggleComponent: React.FC<ToggleProps> = ({
   )
 }
 
-ToggleComponent.defaultProps = defaultProps
 ToggleComponent.displayName = 'GeistToggle'
 const Toggle = withScale(ToggleComponent)
 export default Toggle

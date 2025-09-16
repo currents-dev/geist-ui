@@ -1,10 +1,11 @@
 import React, { ReactNode } from 'react'
 import Avatar from '../avatar'
-import useTheme from '../use-theme'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
 
 interface Props {
+  children?: React.ReactNode
   name: ReactNode | string
   src?: string
   text?: string
@@ -12,22 +13,18 @@ interface Props {
   altText?: string
 }
 
-const defaultProps = {
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type UserProps = Props & NativeAttrs
 
-const UserComponent: React.FC<React.PropsWithChildren<UserProps>> = ({
+const UserComponent = ({
   src,
   text,
   name,
   children,
-  className,
+  className = '',
   altText,
   ...props
-}: React.PropsWithChildren<UserProps> & typeof defaultProps) => {
+}: UserProps) => {
   const theme = useTheme()
   const { SCALES, getScaleProps } = useScale()
   const scale = getScaleProps('scale') as number | undefined
@@ -89,7 +86,6 @@ const UserComponent: React.FC<React.PropsWithChildren<UserProps>> = ({
   )
 }
 
-UserComponent.defaultProps = defaultProps
 UserComponent.displayName = 'GeistUser'
 const User = withScale(UserComponent)
 export default User

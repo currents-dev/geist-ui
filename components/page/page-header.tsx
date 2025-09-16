@@ -1,26 +1,21 @@
 import React from 'react'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 
 interface Props {
   center?: boolean
   className?: string
 }
 
-const defaultProps = {
-  center: false,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type PageHeaderProps = Props & NativeAttrs
 
-const PageHeaderComponent: React.FC<React.PropsWithChildren<PageHeaderProps>> = ({
+const PageHeaderComponent = ({
   children,
-  center,
-  className,
+  center = false,
+  className = '',
   ...props
-}: React.PropsWithChildren<PageHeaderProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<PageHeaderProps>) => {
   const { SCALES } = useScale()
   const classes = useClasses({ center }, className)
 
@@ -46,7 +41,6 @@ const PageHeaderComponent: React.FC<React.PropsWithChildren<PageHeaderProps>> = 
   )
 }
 
-PageHeaderComponent.defaultProps = defaultProps
 PageHeaderComponent.displayName = 'GeistPageHeader'
 const PageHeader = withScale(PageHeaderComponent)
 export default PageHeader

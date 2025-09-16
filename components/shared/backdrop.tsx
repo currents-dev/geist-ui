@@ -1,8 +1,8 @@
 import React, { MouseEvent } from 'react'
-import useTheme from '../use-theme'
-import CssTransition from './css-transition'
-import useCurrentState from '../utils/use-current-state'
 import useClasses from '../use-classes'
+import useTheme from '../use-theme'
+import useCurrentState from '../utils/use-current-state'
+import CssTransition from './css-transition'
 
 interface Props {
   onClick?: (event: MouseEvent<HTMLElement>) => void
@@ -14,30 +14,21 @@ interface Props {
   layerClassName?: string
 }
 
-const defaultProps = {
-  onClick: () => {},
-  visible: false,
-  onContentClick: () => {},
-  backdropClassName: '',
-  positionClassName: '',
-  layerClassName: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type BackdropProps = Props & NativeAttrs
 
-const Backdrop: React.FC<React.PropsWithChildren<BackdropProps>> = React.memo(
+const Backdrop = React.memo(
   ({
     children,
-    onClick,
-    visible,
+    onClick = () => {},
+    visible = false,
     width,
-    onContentClick,
-    backdropClassName,
-    positionClassName,
-    layerClassName,
+    onContentClick = () => {},
+    backdropClassName = '',
+    positionClassName = '',
+    layerClassName = '',
     ...props
-  }: React.PropsWithChildren<BackdropProps> & typeof defaultProps) => {
+  }: React.PropsWithChildren<BackdropProps>) => {
     const theme = useTheme()
     const [, setIsContentMouseDown, IsContentMouseDownRef] = useCurrentState(false)
     const clickHandler = (event: MouseEvent<HTMLElement>) => {
@@ -129,6 +120,5 @@ const Backdrop: React.FC<React.PropsWithChildren<BackdropProps>> = React.memo(
   },
 )
 
-Backdrop.defaultProps = defaultProps
 Backdrop.displayName = 'GeistBackdrop'
 export default Backdrop

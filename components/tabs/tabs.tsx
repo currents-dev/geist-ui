@@ -6,15 +6,16 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import useTheme from '../use-theme'
-import { TabsHeaderItem, TabsConfig, TabsContext } from './tabs-context'
-import useScale, { withScale } from '../use-scale'
 import Highlight from '../shared/highlight'
-import { useRect } from '../utils/layouts'
-import { isGeistElement } from '../utils/collections'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import { isGeistElement } from '../utils/collections'
+import { useRect } from '../utils/layouts'
+import { TabsConfig, TabsContext, TabsHeaderItem } from './tabs-context'
 
 interface Props {
+  children?: React.ReactNode
   initialValue?: string
   value?: string
   hideDivider?: boolean
@@ -45,23 +46,23 @@ const defaultProps = {
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type TabsProps = Props & NativeAttrs
 
-const TabsComponent: React.FC<React.PropsWithChildren<TabsProps>> = ({
+const TabsComponent = ({
   initialValue: userCustomInitialValue,
   value,
-  hideDivider,
+  hideDivider = false,
   hideBorder,
   children,
   onChange,
-  className,
-  leftSpace,
-  highlight,
-  hoverHeightRatio,
-  hoverWidthRatio,
-  activeClassName,
-  activeStyle,
-  align,
+  className = '',
+  leftSpace = '12px',
+  highlight = true,
+  hoverHeightRatio = 0.7,
+  hoverWidthRatio = 1.15,
+  activeClassName = '',
+  activeStyle = {},
+  align = 'left',
   ...props
-}: React.PropsWithChildren<TabsProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<TabsProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const [tabs, setTabs] = useState<Array<TabsHeaderItem>>([])
@@ -179,7 +180,6 @@ const TabsComponent: React.FC<React.PropsWithChildren<TabsProps>> = ({
   )
 }
 
-TabsComponent.defaultProps = defaultProps
 TabsComponent.displayName = 'GeistTabs'
 const Tabs = withScale(TabsComponent)
 export default Tabs

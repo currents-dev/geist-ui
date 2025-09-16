@@ -1,9 +1,9 @@
 import React, { CSSProperties, useEffect, useMemo, useState } from 'react'
-import { tuple } from '../utils/prop-types'
-import useTheme from '../use-theme'
-import PageContent from './page-content'
-import { hasChild } from '../utils/collections'
 import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import { hasChild } from '../utils/collections'
+import { tuple } from '../utils/prop-types'
+import PageContent from './page-content'
 
 const renderMode = tuple('default', 'effect', 'effect-seo')
 
@@ -14,13 +14,6 @@ interface Props {
   dotBackdrop?: boolean
   dotSize?: CSSProperties['fontSize']
   dotSpace?: number
-}
-
-const defaultProps = {
-  render: 'default' as PageRenderMode,
-  dotBackdrop: false,
-  dotSize: '1px' as CSSProperties['fontSize'],
-  dotSpace: 1,
 }
 
 export type DotStylesProps = {
@@ -54,15 +47,15 @@ const DotStyles: React.FC<DotStylesProps> = ({ dotSpace, dotSize }) => {
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type PageProps = Props & NativeAttrs
 
-const PageComponent: React.FC<React.PropsWithChildren<PageProps>> = ({
+const PageComponent = ({
   children,
-  render,
-  dotBackdrop,
+  render = 'default',
+  dotBackdrop = false,
   className,
-  dotSize,
-  dotSpace,
+  dotSize = '1px',
+  dotSpace = 1,
   ...props
-}: React.PropsWithChildren<PageProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<PageProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const showDot = useMemo<boolean>(() => {
@@ -115,7 +108,6 @@ const PageComponent: React.FC<React.PropsWithChildren<PageProps>> = ({
   )
 }
 
-PageComponent.defaultProps = defaultProps
 PageComponent.displayName = 'GeistPage'
 const Page = withScale(PageComponent)
 export default Page

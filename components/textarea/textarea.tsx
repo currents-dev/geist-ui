@@ -1,14 +1,15 @@
-import React, { useRef, useImperativeHandle, useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { getColors } from '../input/styles'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import { NormalTypes, tuple } from '../utils/prop-types'
-import { getColors } from '../input/styles'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 const resizeTypes = tuple('none', 'both', 'horizontal', 'vertical', 'initial', 'inherit')
 export type TextareaResizes = typeof resizeTypes[number]
 export type TextareaTypes = NormalTypes
 interface Props {
+  children?: React.ReactNode
   value?: string
   initialValue?: string
   placeholder?: string
@@ -22,15 +23,6 @@ interface Props {
   resize?: TextareaResizes
 }
 
-const defaultProps = {
-  initialValue: '',
-  type: 'default' as TextareaTypes,
-  disabled: false,
-  readOnly: false,
-  className: '',
-  resize: 'none' as TextareaResizes,
-}
-
 type NativeAttrs = Omit<React.TextareaHTMLAttributes<any>, keyof Props>
 export type TextareaProps = Props & NativeAttrs
 
@@ -40,25 +32,28 @@ const TextareaComponent = React.forwardRef<
 >(
   (
     {
-      type,
-      disabled,
-      readOnly,
+      type = 'default',
+      disabled = false,
+      readOnly = false,
       onFocus,
       onBlur,
-      className,
-      initialValue,
+      className = '',
+      initialValue = '',
       onChange,
       value,
       placeholder,
-      resize,
+      resize = 'none',
       ...props
-    }: React.PropsWithChildren<TextareaProps> & typeof defaultProps,
+    }: React.PropsWithChildren<TextareaProps>,
     ref: React.Ref<HTMLTextAreaElement | null>,
   ) => {
     const theme = useTheme()
     const { SCALES } = useScale()
     const textareaRef = useRef<HTMLTextAreaElement>(null)
-    useImperativeHandle(ref, () => textareaRef.current)
+    useImperativeHandle<HTMLTextAreaElement | null, HTMLTextAreaElement | null>(
+      ref,
+      () => textareaRef.current,
+    )
     const isControlledComponent = useMemo(() => value !== undefined, [value])
     const [selfValue, setSelfValue] = useState<string>(initialValue)
     const [hover, setHover] = useState<boolean>(false)
@@ -162,7 +157,6 @@ const TextareaComponent = React.forwardRef<
   },
 )
 
-TextareaComponent.defaultProps = defaultProps
 TextareaComponent.displayName = 'GeistTextarea'
 const Textarea = withScale(TextareaComponent)
 export default Textarea

@@ -1,19 +1,14 @@
 import React, { useMemo } from 'react'
+import { GeistUIThemes } from '../themes/presets'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import { NormalTypes } from '../utils/prop-types'
-import { GeistUIThemes } from '../themes/presets'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 export type DotTypes = NormalTypes
 interface Props {
   type?: DotTypes
   className?: string
-}
-
-const defaultProps = {
-  type: 'default' as DotTypes,
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -30,11 +25,11 @@ const getColor = (type: DotTypes, theme: GeistUIThemes): string => {
 }
 
 const DotComponent: React.FC<React.PropsWithChildren<DotProps>> = ({
-  type,
+  type = 'default' as DotTypes,
   children,
-  className,
+  className = '',
   ...props
-}: React.PropsWithChildren<DotProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<DotProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const color = useMemo(() => getColor(type, theme), [type, theme])
@@ -73,7 +68,6 @@ const DotComponent: React.FC<React.PropsWithChildren<DotProps>> = ({
   )
 }
 
-DotComponent.defaultProps = defaultProps
 DotComponent.displayName = 'GeistDot'
 const Dot = withScale(DotComponent)
 export default Dot

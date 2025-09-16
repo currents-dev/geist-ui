@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "baseUrl": "../",
-    "outDir": "../dist",
+    "outDir": "../esm",
     "paths": {
       "*": ["*"],
       "geist-ui": ["components/index.tsx"],
@@ -15,20 +15,20 @@
     "moduleResolution": "node",
     "esModuleInterop": true,
     "experimentalDecorators": true,
-    "jsx": "preserve",
+    "jsx": "react",
     "noUnusedParameters": true,
     "noUnusedLocals": true,
     "noImplicitAny": true,
-    "target": "es6",
+    "target": "ESNext",
     "lib": [
       "dom",
-      "es2017"
+      "ESNext",
     ],
     "skipLibCheck": true,
     "allowJs": true,
     "strict": false,
     "forceConsistentCasingInFileNames": true,
-    "module": "esnext",
+    "module": "ESNext",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "plugins": [

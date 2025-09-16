@@ -1,15 +1,15 @@
 import React, { MouseEvent, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import usePortal from '../utils/use-portal'
-import ModalWrapper from './modal-wrapper'
-import ModalAction from './modal-action'
-import ModalActions from './modal-actions'
 import Backdrop from '../shared/backdrop'
-import { ModalConfig, ModalContext } from './modal-context'
+import useKeyboard, { KeyCode } from '../use-keyboard'
+import useScale, { withScale } from '../use-scale'
 import { pickChild } from '../utils/collections'
 import useBodyScroll from '../utils/use-body-scroll'
-import useScale, { withScale } from '../use-scale'
-import useKeyboard, { KeyCode } from '../use-keyboard'
+import usePortal from '../utils/use-portal'
+import ModalAction from './modal-action'
+import ModalActions from './modal-actions'
+import { ModalConfig, ModalContext } from './modal-context'
+import ModalWrapper from './modal-wrapper'
 
 interface Props {
   disableBackdropClick?: boolean
@@ -23,15 +23,6 @@ interface Props {
   layerClassName?: string
 }
 
-const defaultProps = {
-  wrapClassName: '',
-  keyboard: true,
-  disableBackdropClick: false,
-  positionClassName: '',
-  backdropClassName: '',
-  layerClassName: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type ModalProps = Props & NativeAttrs
 
@@ -39,14 +30,14 @@ const ModalComponent: React.FC<React.PropsWithChildren<ModalProps>> = ({
   visible: customVisible,
   onClose,
   children,
-  keyboard,
-  wrapClassName,
+  keyboard = true,
+  wrapClassName = '',
   onContentClick,
-  disableBackdropClick,
-  positionClassName,
-  backdropClassName,
-  layerClassName,
-}: React.PropsWithChildren<ModalProps> & typeof defaultProps) => {
+  disableBackdropClick = false,
+  positionClassName = '',
+  backdropClassName = '',
+  layerClassName = '',
+}: React.PropsWithChildren<ModalProps>) => {
   const portal = usePortal('modal')
   const { SCALES } = useScale()
   const [, setBodyHidden] = useBodyScroll(null, { delayReset: 300 })
@@ -109,7 +100,6 @@ const ModalComponent: React.FC<React.PropsWithChildren<ModalProps>> = ({
   )
 }
 
-ModalComponent.defaultProps = defaultProps
 ModalComponent.displayName = 'GeistModal'
 const Modal = withScale(ModalComponent)
 export default Modal

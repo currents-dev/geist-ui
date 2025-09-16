@@ -1,12 +1,12 @@
 import React, { MouseEvent, useEffect, useState } from 'react'
-import { withScale } from '../use-scale'
-import usePortal from '../utils/use-portal'
-import useBodyScroll from '../utils/use-body-scroll'
-import useKeyboard, { KeyCode } from '../use-keyboard'
 import { createPortal } from 'react-dom'
 import Backdrop from '../shared/backdrop'
-import { DrawerPlacement } from './helper'
+import useKeyboard, { KeyCode } from '../use-keyboard'
+import { withScale } from '../use-scale'
+import useBodyScroll from '../utils/use-body-scroll'
+import usePortal from '../utils/use-portal'
 import DrawerWrapper from './drawer-wrapper'
+import { DrawerPlacement } from './helper'
 
 interface Props {
   visible?: boolean
@@ -18,26 +18,20 @@ interface Props {
   placement?: DrawerPlacement
 }
 
-const defaultProps = {
-  wrapClassName: '',
-  keyboard: true,
-  disableBackdropClick: false,
-  placement: 'right' as DrawerPlacement,
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type DrawerProps = Props & NativeAttrs
 
 const DrawerComponent: React.FC<React.PropsWithChildren<DrawerProps>> = ({
   visible: customVisible,
-  keyboard,
-  disableBackdropClick,
+  keyboard = true,
+  disableBackdropClick = false,
   onClose,
   onContentClick,
-  wrapClassName,
+  wrapClassName = '',
   children,
+  placement = 'right' as DrawerPlacement,
   ...props
-}: React.PropsWithChildren<DrawerProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<DrawerProps>) => {
   const portal = usePortal('drawer')
   const [visible, setVisible] = useState<boolean>(false)
   const [, setBodyHidden] = useBodyScroll(null, { delayReset: 300 })
@@ -77,7 +71,11 @@ const DrawerComponent: React.FC<React.PropsWithChildren<DrawerProps>> = ({
       visible={visible}
       width="100%"
       {...bindings}>
-      <DrawerWrapper visible={visible} className={wrapClassName} {...props}>
+      <DrawerWrapper
+        visible={visible}
+        className={wrapClassName}
+        placement={placement}
+        {...props}>
         {children}
       </DrawerWrapper>
     </Backdrop>,
@@ -85,7 +83,6 @@ const DrawerComponent: React.FC<React.PropsWithChildren<DrawerProps>> = ({
   )
 }
 
-DrawerComponent.defaultProps = defaultProps
 DrawerComponent.displayName = 'GeistDrawer'
 const Drawer = withScale(DrawerComponent)
 export default Drawer

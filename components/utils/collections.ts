@@ -51,13 +51,14 @@ export const pickChildByProps = (
     if (!React.isValidElement(item)) return null
     if (!item.props) return item
     if (isArray) {
-      if (value.includes(item.props[key])) {
+      const propValue = (item.props as Record<string, unknown>)[key]
+      if (value.includes(propValue)) {
         target.push(item)
         return null
       }
       return item
     }
-    if (item.props[key] === value) {
+    if ((item.props as Record<string, unknown>)[key] === value) {
       target.push(item)
       return null
     }

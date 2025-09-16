@@ -1,19 +1,14 @@
 import React, { useMemo } from 'react'
-import Collapse from './collapse'
-import useCurrentState from '../utils/use-current-state'
-import { setChildrenIndex } from '../utils/collections'
-import { CollapseContext, CollapseConfig } from './collapse-context'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import { setChildrenIndex } from '../utils/collections'
+import useCurrentState from '../utils/use-current-state'
+import Collapse from './collapse'
+import { CollapseConfig, CollapseContext } from './collapse-context'
 
 interface Props {
   accordion?: boolean
   className?: string
-}
-
-const defaultProps = {
-  accordion: true,
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -21,10 +16,10 @@ export type CollapseGroupProps = Props & NativeAttrs
 
 const CollapseGroupComponent: React.FC<React.PropsWithChildren<CollapseGroupProps>> = ({
   children,
-  accordion,
-  className,
+  accordion = true,
+  className = '',
   ...props
-}: React.PropsWithChildren<CollapseGroupProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<CollapseGroupProps>) => {
   const { SCALES } = useScale()
   const [state, setState, stateRef] = useCurrentState<Array<number>>([])
   const classes = useClasses('collapse-group', className)
@@ -79,7 +74,6 @@ const CollapseGroupComponent: React.FC<React.PropsWithChildren<CollapseGroupProp
   )
 }
 
-CollapseGroupComponent.defaultProps = defaultProps
 CollapseGroupComponent.displayName = 'GeistCollapseGroup'
 const CollapseGroup = withScale(CollapseGroupComponent)
 export default CollapseGroup

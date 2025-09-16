@@ -1,7 +1,7 @@
 import React from 'react'
-import useTheme from '../use-theme'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
 
 interface Props {
   src?: string
@@ -9,13 +9,6 @@ interface Props {
   text?: string
   isSquare?: boolean
   className?: string
-}
-
-const defaultProps = {
-  stacked: false,
-  text: '',
-  isSquare: false,
-  className: '',
 }
 
 type NativeAttrs = Omit<
@@ -31,12 +24,12 @@ const safeText = (text: string): string => {
 
 const AvatarComponent: React.FC<AvatarProps> = ({
   src,
-  stacked,
-  text,
-  isSquare,
-  className,
+  stacked = false,
+  text = '',
+  isSquare = false,
+  className = '',
   ...props
-}: AvatarProps & typeof defaultProps) => {
+}: AvatarProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const showText = !src
@@ -95,7 +88,6 @@ const AvatarComponent: React.FC<AvatarProps> = ({
   )
 }
 
-AvatarComponent.defaultProps = defaultProps
 AvatarComponent.displayName = 'GeistAvatar'
 const Avatar = withScale(AvatarComponent)
 export default Avatar

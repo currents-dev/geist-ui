@@ -12,14 +12,6 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  gap: 0,
-  justify: 'start' as Justify,
-  align: 'top' as Align,
-  component: 'div' as keyof JSX.IntrinsicElements,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type RowProps = Props & NativeAttrs
 
@@ -42,13 +34,13 @@ const getFlexAlignment = (justify: Justify, align: Align) => {
 
 const Container: React.FC<React.PropsWithChildren<RowProps>> = ({
   children,
-  component,
-  gap,
-  justify,
-  align,
-  className,
+  component = 'div' as keyof JSX.IntrinsicElements,
+  gap = 0,
+  justify = 'start' as Justify,
+  align = 'top' as Align,
+  className = '',
   ...props
-}: React.PropsWithChildren<RowProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<RowProps>) => {
   const Component = component
   const theme = useTheme()
   const { justifyValue, alignValue } = useMemo(
@@ -75,6 +67,5 @@ const Container: React.FC<React.PropsWithChildren<RowProps>> = ({
   )
 }
 
-Container.defaultProps = defaultProps
 Container.displayName = 'GeistContainer'
 export default Container

@@ -6,7 +6,7 @@ import { NormalTypes } from '../utils/prop-types'
 
 export interface Props {
   children?: React.ReactNode
-  tag: keyof JSX.IntrinsicElements
+  tag: keyof React.JSX.IntrinsicElements
   type?: NormalTypes
   className?: string
 }
@@ -33,7 +33,7 @@ const TextChild = ({
   type = 'default',
   ...props
 }: TextChildProps) => {
-  const Component = tag
+  const Component = tag as keyof React.JSX.IntrinsicElements
   const theme = useTheme()
   const { SCALES, getScaleProps } = useScale()
   const font = getScaleProps('font')
@@ -61,7 +61,7 @@ const TextChild = ({
     <Component className={classNames} {...props}>
       {children}
       <style jsx>{`
-        ${tag} {
+        ${String(tag)} {
           color: ${color};
           width: ${SCALES.width(1, 'auto')};
           height: ${SCALES.height(1, 'auto')};

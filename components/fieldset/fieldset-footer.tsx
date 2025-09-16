@@ -1,23 +1,19 @@
 import React from 'react'
-import useTheme from '../use-theme'
 import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
 
 interface Props {
   className?: string
-}
-
-const defaultProps = {
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type FieldsetFooterProps = Props & NativeAttrs
 
 const FieldsetFooterComponent: React.FC<React.PropsWithChildren<FieldsetFooterProps>> = ({
-  className,
+  className = '',
   children,
   ...props
-}: React.PropsWithChildren<FieldsetFooterProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<FieldsetFooterProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
 
@@ -49,7 +45,6 @@ const FieldsetFooterComponent: React.FC<React.PropsWithChildren<FieldsetFooterPr
   )
 }
 
-FieldsetFooterComponent.defaultProps = defaultProps
 FieldsetFooterComponent.displayName = 'GeistFieldsetFooter'
 const FieldsetFooter = withScale(FieldsetFooterComponent)
 export default FieldsetFooter

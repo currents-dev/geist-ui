@@ -1,10 +1,10 @@
 import React from 'react'
+import { GeistUIThemesPalette } from '../themes/presets'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import { useProportions } from '../utils/calculations'
-import { GeistUIThemesPalette } from '../themes/presets'
 import { NormalTypes } from '../utils/prop-types'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 export type ProgressColors = {
   [key: number]: string
@@ -19,15 +19,6 @@ interface Props {
   colors?: ProgressColors
   type?: ProgressTypes
   className?: string
-}
-
-const defaultProps = {
-  value: 0,
-  max: 100,
-  type: 'default' as ProgressTypes,
-  fixedTop: false,
-  fixedBottom: false,
-  className: '',
 }
 
 type NativeAttrs = Omit<React.ProgressHTMLAttributes<any>, keyof Props>
@@ -55,15 +46,15 @@ const getCurrentColor = (
 }
 
 const ProgressComponent: React.FC<ProgressProps> = ({
-  value,
-  max,
-  className,
-  type,
+  value = 0,
+  max = 100,
+  className = '',
+  type = 'default' as ProgressTypes,
   colors,
-  fixedTop,
-  fixedBottom,
+  fixedTop = false,
+  fixedBottom = false,
   ...props
-}: ProgressProps & typeof defaultProps) => {
+}: ProgressProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const percentValue = useProportions(value, max)
@@ -122,7 +113,6 @@ const ProgressComponent: React.FC<ProgressProps> = ({
   )
 }
 
-ProgressComponent.defaultProps = defaultProps
 ProgressComponent.displayName = 'GeistProgress'
 const Progress = withScale(ProgressComponent)
 export default Progress

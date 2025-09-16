@@ -1,14 +1,14 @@
 import React, { ReactNode, useEffect, useMemo, useState } from 'react'
-import useTheme from '../use-theme'
-import FieldsetTitle from './fieldset-title'
-import FieldsetSubtitle from './fieldset-subtitle'
-import FieldsetFooter from './fieldset-footer'
-import FieldsetContent from './fieldset-content'
-import { hasChild, pickChild } from '../utils/collections'
-import { useFieldset } from './fieldset-context'
-import useWarning from '../utils/use-warning'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import { hasChild, pickChild } from '../utils/collections'
+import useWarning from '../utils/use-warning'
+import FieldsetContent from './fieldset-content'
+import { useFieldset } from './fieldset-context'
+import FieldsetFooter from './fieldset-footer'
+import FieldsetSubtitle from './fieldset-subtitle'
+import FieldsetTitle from './fieldset-title'
 
 interface Props {
   value?: string
@@ -18,27 +18,18 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  value: '',
-  label: '',
-  disabled: false,
-  title: '' as string | ReactNode,
-  subtitle: '' as string | ReactNode,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.FieldsetHTMLAttributes<any>, keyof Props>
 export type FieldsetProps = Props & NativeAttrs
 
 const FieldsetComponent: React.FC<React.PropsWithChildren<FieldsetProps>> = ({
-  className,
-  title,
-  subtitle,
+  className = '',
+  title = '' as string | ReactNode,
+  subtitle = '' as string | ReactNode,
   children,
-  value,
-  label,
+  value = '',
+  label = '',
   ...props
-}: React.PropsWithChildren<FieldsetProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<FieldsetProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const { inGroup, currentValue, register } = useFieldset()
@@ -104,7 +95,6 @@ const FieldsetComponent: React.FC<React.PropsWithChildren<FieldsetProps>> = ({
   )
 }
 
-FieldsetComponent.defaultProps = defaultProps
 FieldsetComponent.displayName = 'GeistFieldset'
 const Fieldset = withScale(FieldsetComponent)
 export default Fieldset

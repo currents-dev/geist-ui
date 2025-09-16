@@ -1,13 +1,9 @@
 import React from 'react'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 
 interface Props {
   className?: string
-}
-
-const defaultProps = {
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -15,8 +11,8 @@ export type BreadcrumbsSeparatorProps = Props & NativeAttrs
 
 const Separator: React.FC<React.PropsWithChildren<BreadcrumbsSeparatorProps>> = ({
   children,
-  className,
-}: BreadcrumbsSeparatorProps & typeof defaultProps) => {
+  className = '',
+}: BreadcrumbsSeparatorProps) => {
   const { SCALES } = useScale()
   const classes = useClasses('separator', className)
 
@@ -39,7 +35,6 @@ const Separator: React.FC<React.PropsWithChildren<BreadcrumbsSeparatorProps>> = 
   )
 }
 
-Separator.defaultProps = defaultProps
 Separator.displayName = 'GeistBreadcrumbsSeparator'
 const BreadcrumbsSeparator = withScale(Separator)
 export default BreadcrumbsSeparator

@@ -24,16 +24,3 @@ export interface Props {
   onIconClick?: (e: React.MouseEvent<HTMLDivElement>) => void
   autoComplete?: string
 }
-
-export const defaultProps = {
-  disabled: false,
-  readOnly: false,
-  clearable: false,
-  iconClickable: false,
-  type: 'default' as InputTypes,
-  htmlType: 'text',
-  autoComplete: 'off',
-  className: '',
-  placeholder: '',
-  initialValue: '',
-}

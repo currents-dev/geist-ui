@@ -1,7 +1,8 @@
 import { Tooltip as TooltipRadix } from 'radix-ui'
 import React from 'react'
 import { Placement, SnippetTypes, TriggerTypes } from '../utils/prop-types'
-import styles from './radix.styles.module.css'
+// import styles from './radix.styles.module.css'
+const styles = {} as any
 
 export type TooltipOnVisibleChange = (visible: boolean) => void
 export type TooltipTypes = SnippetTypes

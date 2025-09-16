@@ -1,14 +1,14 @@
 import React, { MouseEvent, useCallback, useMemo, useRef, useState } from 'react'
-import useTheme from '../use-theme'
-import useClickAway from '../utils/use-click-away'
-import { getColor } from './styles'
-import ButtonDropdownIcon from './icon'
-import ButtonDropdownItem from './button-dropdown-item'
-import { ButtonDropdownContext } from './button-dropdown-context'
-import { NormalTypes } from '../utils/prop-types'
-import { pickChild, pickChildByProps } from '../utils/collections'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import { pickChild, pickChildByProps } from '../utils/collections'
+import { NormalTypes } from '../utils/prop-types'
+import useClickAway from '../utils/use-click-away'
+import { ButtonDropdownContext } from './button-dropdown-context'
+import ButtonDropdownItem from './button-dropdown-item'
+import ButtonDropdownIcon from './icon'
+import { getColor } from './styles'
 
 export type ButtonDropdownTypes = NormalTypes
 
@@ -21,14 +21,6 @@ interface Props {
   icon?: React.ReactNode
 }
 
-const defaultProps = {
-  type: 'default' as ButtonDropdownTypes,
-  auto: false,
-  loading: false,
-  disabled: false,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type ButtonDropdownProps = Props & NativeAttrs
 
@@ -39,14 +31,14 @@ const stopPropagation = (event: MouseEvent<HTMLElement>) => {
 
 const ButtonDropdownComponent: React.FC<React.PropsWithChildren<ButtonDropdownProps>> = ({
   children,
-  type,
-  auto,
-  className,
-  disabled,
-  loading,
+  type = 'default' as ButtonDropdownTypes,
+  auto = false,
+  className = '',
+  disabled = false,
+  loading = false,
   icon,
   ...props
-}) => {
+}: React.PropsWithChildren<ButtonDropdownProps>) => {
   const { SCALES } = useScale()
   const ref = useRef<HTMLDivElement>(null)
   const theme = useTheme()
@@ -204,6 +196,5 @@ const ButtonDropdownComponent: React.FC<React.PropsWithChildren<ButtonDropdownPr
 }
 
 ButtonDropdownComponent.displayName = 'GeistButtonDropdown'
-ButtonDropdownComponent.defaultProps = defaultProps
 const ButtonDropdown = withScale(ButtonDropdownComponent)
 export default ButtonDropdown

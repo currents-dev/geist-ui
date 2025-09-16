@@ -1,16 +1,11 @@
 import React, { useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Props, defaultProps } from './input-props'
-import PasswordIcon from './password-icon'
-import Input from './input'
 import { useScale, withScale } from '../use-scale'
+import Input from './input'
+import { Props } from './input-props'
+import PasswordIcon from './password-icon'
 
 interface PasswordProps extends Props {
   hideToggle?: boolean
-}
-
-const passwordDefaultProps = {
-  ...defaultProps,
-  hideToggle: false,
 }
 
 type NativeAttrs = Omit<React.InputHTMLAttributes<any>, keyof PasswordProps>
@@ -22,16 +17,16 @@ const InputPasswordComponent = React.forwardRef<
 >(
   (
     {
-      hideToggle,
+      hideToggle = false,
       children,
       ...props
-    }: React.PropsWithChildren<InputPasswordProps> & typeof defaultProps,
+    }: React.PropsWithChildren<InputPasswordProps>,
     ref: React.Ref<HTMLInputElement | null>,
   ) => {
     const { getAllScaleProps } = useScale()
     const inputRef = useRef<HTMLInputElement>(null)
     const [visible, setVisible] = useState<boolean>(false)
-    useImperativeHandle(ref, () => inputRef.current)
+    useImperativeHandle(ref, () => inputRef.current!)
 
     const iconClickHandler = () => {
       setVisible(v => !v)
@@ -64,7 +59,6 @@ const InputPasswordComponent = React.forwardRef<
   },
 )
 
-InputPasswordComponent.defaultProps = passwordDefaultProps
 InputPasswordComponent.displayName = 'GeistInputPassword'
 const InputPassword = withScale(InputPasswordComponent)
 export default InputPassword

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { RadioContext } from './radio-context'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import { RadioContext } from './radio-context'
 
 interface Props {
   value?: string | number
@@ -12,25 +12,19 @@ interface Props {
   useRow?: boolean
 }
 
-const defaultProps = {
-  disabled: false,
-  className: '',
-  useRow: false,
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type RadioGroupProps = Props & NativeAttrs
 
 const RadioGroupComponent: React.FC<React.PropsWithChildren<RadioGroupProps>> = ({
-  disabled,
   onChange,
   value,
   children,
-  className,
   initialValue,
-  useRow,
+  disabled = false,
+  className = '',
+  useRow = false,
   ...props
-}: React.PropsWithChildren<RadioGroupProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<RadioGroupProps>) => {
   const { SCALES } = useScale()
   const [selfVal, setSelfVal] = useState<string | number | undefined>(initialValue)
   const updateState = (nextValue: string | number) => {
@@ -82,7 +76,6 @@ const RadioGroupComponent: React.FC<React.PropsWithChildren<RadioGroupProps>> = 
   )
 }
 
-RadioGroupComponent.defaultProps = defaultProps
 RadioGroupComponent.displayName = 'GeistRadioGroup'
 const RadioGroup = withScale(RadioGroupComponent)
 export default RadioGroup

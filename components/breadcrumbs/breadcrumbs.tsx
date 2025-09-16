@@ -1,27 +1,22 @@
 import React, { ReactNode, useMemo } from 'react'
-import useTheme from '../use-theme'
-import BreadcrumbsSeparator from './breadcrumbs-separator'
-import { addColorAlpha } from '../utils/color'
 import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import { addColorAlpha } from '../utils/color'
+import BreadcrumbsSeparator from './breadcrumbs-separator'
 
 interface Props {
   separator?: string | ReactNode
   className?: string
 }
 
-const defaultProps = {
-  separator: '/',
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type BreadcrumbsProps = Props & NativeAttrs
 
 const BreadcrumbsComponent: React.FC<React.PropsWithChildren<BreadcrumbsProps>> = ({
-  separator,
+  separator = '/',
   children,
-  className,
-}: BreadcrumbsProps & typeof defaultProps) => {
+  className = '',
+}: BreadcrumbsProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const hoverColor = useMemo(() => {
@@ -90,7 +85,6 @@ const BreadcrumbsComponent: React.FC<React.PropsWithChildren<BreadcrumbsProps>> 
   )
 }
 
-BreadcrumbsComponent.defaultProps = defaultProps
 BreadcrumbsComponent.displayName = 'GeistBreadcrumbs'
 const Breadcrumbs = withScale(BreadcrumbsComponent)
 export default Breadcrumbs

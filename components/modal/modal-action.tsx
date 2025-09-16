@@ -1,10 +1,10 @@
 import React, { MouseEvent, useImperativeHandle, useMemo, useRef } from 'react'
 import css from 'styled-jsx/css'
+import Button, { ButtonProps } from '../button/button'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import { useModalContext } from './modal-context'
-import Button, { ButtonProps } from '../button/button'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 type ModalActionEvent = MouseEvent<HTMLButtonElement> & {
   close: () => void
@@ -17,12 +17,6 @@ interface Props {
   onClick?: (event: ModalActionEvent) => void
 }
 
-const defaultProps = {
-  className: '',
-  passive: false,
-  disabled: false,
-}
-
 export type ModalActionProps = Props & Omit<ButtonProps, keyof Props>
 
 const ModalActionComponent = React.forwardRef<
@@ -31,20 +25,20 @@ const ModalActionComponent = React.forwardRef<
 >(
   (
     {
-      className,
+      className = '',
       children,
       onClick,
-      passive,
-      disabled,
+      passive = false,
+      disabled = false,
       ...props
-    }: React.PropsWithChildren<ModalActionProps> & typeof defaultProps,
+    }: React.PropsWithChildren<ModalActionProps>,
     ref: React.Ref<HTMLButtonElement | null>,
   ) => {
     const theme = useTheme()
     const { SCALES } = useScale()
     const btnRef = useRef<HTMLButtonElement>(null)
     const { close } = useModalContext()
-    useImperativeHandle(ref, () => btnRef.current)
+    useImperativeHandle(ref, () => btnRef.current!)
 
     const clickHandler = (event: MouseEvent<HTMLButtonElement>) => {
       if (disabled) return
@@ -105,7 +99,6 @@ const ModalActionComponent = React.forwardRef<
   },
 )
 
-ModalActionComponent.defaultProps = defaultProps
 ModalActionComponent.displayName = 'GeistModalAction'
 const ModalAction = withScale(ModalActionComponent)
 export default ModalAction

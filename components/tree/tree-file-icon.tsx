@@ -21,7 +21,7 @@ const TreeFileIcon = ({ color, width = 22, height = 22 }: TreeFileIconProps) => 
       shapeRendering="geometricPrecision">
       <path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z" />
       <path d="M13 2v7h7" />
-      <style jsx>{`
+      <style>{`
         svg {
           color: ${color || theme.palette.accents_8};
         }

@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react'
+import Ellipsis from '../shared/ellipsis'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import { useAutoCompleteContext } from './auto-complete-context'
-import Ellipsis from '../shared/ellipsis'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 interface Props {
   value: string
@@ -11,8 +11,6 @@ interface Props {
   // Automatically adjust width when only label children is included.
   isLabelOnly?: boolean
 }
-
-const defaultProps = {}
 
 export type AutoCompleteItemProps = Props & React.HTMLAttributes<any>
 
@@ -22,7 +20,7 @@ const AutoCompleteItemComponent: React.FC<
   value: identValue,
   children,
   isLabelOnly,
-}: React.PropsWithChildren<AutoCompleteItemProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<AutoCompleteItemProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const { value, updateValue, updateVisible } = useAutoCompleteContext()
@@ -81,7 +79,6 @@ const AutoCompleteItemComponent: React.FC<
   )
 }
 
-AutoCompleteItemComponent.defaultProps = defaultProps
 AutoCompleteItemComponent.displayName = 'GeistAutoCompleteItem'
 const AutoCompleteItem = withScale(AutoCompleteItemComponent)
 export default AutoCompleteItem

@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react'
-import CollapseIcon from './collapse-icon'
-import useTheme from '../use-theme'
 import Expand from '../shared/expand'
-import { useCollapseContext } from './collapse-context'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
 import useCurrentState from '../utils/use-current-state'
 import useWarning from '../utils/use-warning'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
+import { useCollapseContext } from './collapse-context'
+import CollapseIcon from './collapse-icon'
 
 interface Props {
   title: string
@@ -17,12 +17,6 @@ interface Props {
   index?: number
 }
 
-const defaultProps = {
-  className: '',
-  shadow: false,
-  initialVisible: false,
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type CollapseProps = Props & NativeAttrs
 
@@ -30,12 +24,12 @@ const CollapseComponent: React.FC<React.PropsWithChildren<CollapseProps>> = ({
   children,
   title,
   subtitle,
-  initialVisible,
-  shadow,
-  className,
+  initialVisible = false,
+  shadow = false,
+  className = '',
   index,
   ...props
-}: React.PropsWithChildren<CollapseProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<CollapseProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const { values, updateValues } = useCollapseContext()
@@ -137,7 +131,6 @@ const CollapseComponent: React.FC<React.PropsWithChildren<CollapseProps>> = ({
   )
 }
 
-CollapseComponent.defaultProps = defaultProps
 CollapseComponent.displayName = 'GeistCollapse'
 const Collapse = withScale(CollapseComponent)
 export default Collapse

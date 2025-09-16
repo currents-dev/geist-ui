@@ -1,7 +1,7 @@
 import React, { ReactNode } from 'react'
-import useTheme from '../use-theme'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
 
 interface Props {
   title?: ReactNode | string
@@ -9,21 +9,15 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  title: 'Title' as ReactNode | string,
-  content: '' as ReactNode | string,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type DescriptionProps = Props & NativeAttrs
 
 const DescriptionComponent: React.FC<DescriptionProps> = ({
-  title,
-  content,
-  className,
+  title = 'Title' as ReactNode | string,
+  content = '' as ReactNode | string,
+  className = '',
   ...props
-}: DescriptionProps & typeof defaultProps) => {
+}: DescriptionProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const classes = useClasses('description', className)
@@ -70,7 +64,6 @@ const DescriptionComponent: React.FC<DescriptionProps> = ({
   )
 }
 
-DescriptionComponent.defaultProps = defaultProps
 DescriptionComponent.displayName = 'GeistDescription'
 const Description = withScale(DescriptionComponent)
 export default Description

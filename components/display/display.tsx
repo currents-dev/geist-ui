@@ -1,7 +1,7 @@
 import React, { ReactNode, useMemo } from 'react'
-import useTheme from '../use-theme'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
 
 interface Props {
   caption?: ReactNode | string
@@ -9,22 +9,16 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  caption: '' as ReactNode | string,
-  shadow: false,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type DisplayProps = Props & NativeAttrs
 
 const DisplayComponent: React.FC<React.PropsWithChildren<DisplayProps>> = ({
   children,
-  caption,
-  shadow,
-  className,
+  caption = '' as ReactNode | string,
+  shadow = false,
+  className = '',
   ...props
-}: React.PropsWithChildren<DisplayProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<DisplayProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const classes = useClasses('display', className)
@@ -79,7 +73,6 @@ const DisplayComponent: React.FC<React.PropsWithChildren<DisplayProps>> = ({
   )
 }
 
-DisplayComponent.defaultProps = defaultProps
 DisplayComponent.displayName = 'GeistDisplay'
 const Display = withScale(DisplayComponent)
 export default Display

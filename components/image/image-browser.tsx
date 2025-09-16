@@ -1,12 +1,12 @@
 import React, { useMemo } from 'react'
 import Link from '../link'
 import { Props as LinkProps } from '../link/link'
-import useTheme from '../use-theme'
-import ImageBrowserHttpsIcon from './image-browser-https-icon'
-import { getBrowserColors, BrowserColors } from './styles'
-import { getHostFromUrl } from './helpers'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import { getHostFromUrl } from './helpers'
+import ImageBrowserHttpsIcon from './image-browser-https-icon'
+import { BrowserColors, getBrowserColors } from './styles'
 
 export type ImageAnchorProps = Omit<React.AnchorHTMLAttributes<any>, keyof LinkProps>
 
@@ -17,13 +17,6 @@ interface Props {
   invert?: boolean
   anchorProps?: ImageAnchorProps
   className?: string
-}
-
-const defaultProps = {
-  className: '',
-  showFullLink: false,
-  anchorProps: {} as ImageAnchorProps,
-  invert: false,
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -105,12 +98,12 @@ const ImageBrowserComponent = React.forwardRef<
       url,
       title,
       children,
-      showFullLink,
-      invert,
-      anchorProps,
-      className,
+      showFullLink = false,
+      invert = false,
+      anchorProps = {} as ImageAnchorProps,
+      className = '',
       ...props
-    }: React.PropsWithChildren<ImageBrowserProps> & typeof defaultProps,
+    }: React.PropsWithChildren<ImageBrowserProps>,
     ref: React.Ref<HTMLDivElement>,
   ) => {
     const theme = useTheme()
@@ -202,7 +195,6 @@ const ImageBrowserComponent = React.forwardRef<
   },
 )
 
-ImageBrowserComponent.defaultProps = defaultProps
 ImageBrowserComponent.displayName = 'GeistImageBrowser'
 const ImageBrowser = withScale(ImageBrowserComponent)
 export default ImageBrowser

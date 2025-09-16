@@ -16,9 +16,9 @@ const Expand = ({
   const [selfExpanded, setSelfExpanded] = useState<boolean>(isExpanded)
   const [visible, setVisible] = useState<boolean>(isExpanded)
   const contentRef = useRef<HTMLDivElement>(null)
-  const entryTimer = useRef<number>()
-  const leaveTimer = useRef<number>()
-  const resetTimer = useRef<number>()
+  const entryTimer = useRef<number>(0)
+  const leaveTimer = useRef<number>(0)
+  const resetTimer = useRef<number>(0)
   const [state, updateShape] = useRealShape<HTMLDivElement>(contentRef)
   const classes = useClasses('container', { expanded: selfExpanded })
 

@@ -1,16 +1,11 @@
 import React from 'react'
-import useTheme from '../use-theme'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
 
 interface Props {
   disableAutoMargin?: boolean
   className?: string
-}
-
-const defaultProps = {
-  disableAutoMargin: false,
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -18,10 +13,10 @@ export type CardFooterProps = Props & NativeAttrs
 
 const CardFooterComponent: React.FC<React.PropsWithChildren<CardFooterProps>> = ({
   children,
-  className,
-  disableAutoMargin,
+  className = '',
+  disableAutoMargin = false,
   ...props
-}: CardFooterProps & typeof defaultProps) => {
+}: CardFooterProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const classes = useClasses({ 'auto-margin': !disableAutoMargin }, className)
@@ -57,7 +52,6 @@ const CardFooterComponent: React.FC<React.PropsWithChildren<CardFooterProps>> = 
   )
 }
 
-CardFooterComponent.defaultProps = defaultProps
 CardFooterComponent.displayName = 'GeistCardFooter'
 const CardFooter = withScale(CardFooterComponent)
 export default CardFooter

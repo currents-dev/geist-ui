@@ -57,8 +57,8 @@ const CssTransition = ({
 
   return React.cloneElement(children, {
     ...props,
-    className: `${children.props.className} ${className} ${classes}`,
-  })
+    className: `${(children.props as any).className || ''} ${className} ${classes}`,
+  } as any)
 }
 
 CssTransition.displayName = 'GeistCssTransition'

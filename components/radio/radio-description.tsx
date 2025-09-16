@@ -1,13 +1,9 @@
 import React from 'react'
-import useTheme from '../use-theme'
 import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
 
 interface Props {
   className?: string
-}
-
-const defaultProps = {
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -16,10 +12,10 @@ export type RadioDescriptionProps = Props & NativeAttrs
 const RadioDescriptionComponent: React.FC<
   React.PropsWithChildren<RadioDescriptionProps>
 > = ({
-  className,
   children,
+  className = '',
   ...props
-}: React.PropsWithChildren<RadioDescriptionProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<RadioDescriptionProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
 
@@ -41,7 +37,6 @@ const RadioDescriptionComponent: React.FC<
   )
 }
 
-RadioDescriptionComponent.defaultProps = defaultProps
 RadioDescriptionComponent.displayName = 'GeistRadioDescription'
 const RadioDescription = withScale(RadioDescriptionComponent)
 export default RadioDescription

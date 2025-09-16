@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react'
+import { GeistUIThemesPalette } from '../themes/presets'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import { NormalTypes } from '../utils/prop-types'
-import { GeistUIThemesPalette } from '../themes/presets'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 export type BadgeTypes = NormalTypes
 
@@ -11,12 +11,6 @@ interface Props {
   type?: BadgeTypes
   dot?: boolean
   className?: string
-}
-
-const defaultProps = {
-  type: 'default' as BadgeTypes,
-  dot: false,
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -34,12 +28,12 @@ const getBgColor = (type: NormalTypes, palette: GeistUIThemesPalette) => {
 }
 
 const BadgeComponent: React.FC<React.PropsWithChildren<BadgeProps>> = ({
-  type,
-  className,
+  type = 'default' as BadgeTypes,
+  className = '',
   children,
-  dot,
+  dot = false,
   ...props
-}: BadgeProps & typeof defaultProps) => {
+}: BadgeProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const bg = useMemo(() => getBgColor(type, theme.palette), [type, theme.palette])
@@ -80,7 +74,6 @@ const BadgeComponent: React.FC<React.PropsWithChildren<BadgeProps>> = ({
   )
 }
 
-BadgeComponent.defaultProps = defaultProps
 BadgeComponent.displayName = 'GeistBadge'
 const Badge = withScale(BadgeComponent)
 export default Badge

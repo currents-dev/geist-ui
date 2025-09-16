@@ -1,10 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react'
-import Tooltip, {
-  TooltipOnVisibleChange,
-  TooltipProps,
-  TooltipTypes,
-} from '../tooltip/tooltip'
-import useClasses from '../use-classes'
+import React, { useEffect, useMemo } from 'react'
+import Tooltip, { TooltipProps } from '../tooltip/tooltip'
 import useScale, { withScale } from '../use-scale'
 import { getReactNode } from '../utils/collections'
 import { Placement, TriggerTypes } from '../utils/prop-types'
@@ -19,21 +14,6 @@ interface Props {
   disableItemsAutoClose?: boolean
 }
 
-const defaultProps = {
-  disableItemsAutoClose: false,
-  trigger: 'click' as PopoverTriggerTypes,
-  placement: 'bottom' as Placement,
-  portalClassName: '',
-  initialVisible: false,
-  hideArrow: false,
-  type: 'default' as TooltipTypes,
-  enterDelay: 100,
-  leaveDelay: 150,
-  offset: 12,
-  className: '',
-  onVisibleChange: (() => {}) as TooltipOnVisibleChange,
-}
-
 type ExcludeTooltipProps = {
   type: any
   text: any
@@ -46,18 +26,21 @@ export type PopoverProps = Props & Omit<TooltipProps, keyof ExcludeTooltipProps>
 const PopoverComponent = ({
   content,
   children,
-  trigger = 'click',
-  placement = 'bottom',
-  initialVisible = false,
-  portalClassName = '',
+  // trigger = 'click',
+  // placement = 'bottom',
+  // initialVisible = false,
+  // portalClassName = '',
   disableItemsAutoClose = false,
   onVisibleChange = () => {},
   visible: customVisible,
   ...props
 }: React.PropsWithChildren<PopoverProps>) => {
   const { SCALES } = useScale()
-  const [visible, setVisible] = useState<boolean>(initialVisible)
-  const textNode = useMemo(() => getReactNode(content), [content])
+  // const [visible, setVisible] = useState<boolean>(initialVisible)
+  const textNode = useMemo(() => {
+    const node = getReactNode(content)
+    return typeof node === 'string' ? node : String(node || '')
+  }, [content])
   const onChildClick = () => {
     onPopoverVisibleChange(false)
   }
@@ -68,10 +51,10 @@ const PopoverComponent = ({
     }),
     [disableItemsAutoClose],
   )
-  const classes = useClasses('popover', portalClassName)
+  // const classes = useClasses('popover', portalClassName)
 
   const onPopoverVisibleChange = (next: boolean) => {
-    setVisible(next)
+    // setVisible(next)
     onVisibleChange(next)
   }
 
@@ -83,11 +66,11 @@ const PopoverComponent = ({
     <PopoverContext.Provider value={value}>
       <Tooltip
         text={textNode}
-        trigger={trigger}
-        placement={placement}
-        portalClassName={classes}
-        visible={visible}
-        onVisibleChange={onPopoverVisibleChange}
+        // trigger={trigger}
+        // placement={placement}
+        // portalClassName={classes}
+        // visible={visible}
+        // onVisibleChange={onPopoverVisibleChange}
         {...props}>
         {children}
         <style jsx>{`

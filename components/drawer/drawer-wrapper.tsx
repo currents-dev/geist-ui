@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useRef } from 'react'
+import CssTransition from '../shared/css-transition'
+import useClasses from '../use-classes'
 import useScale from '../use-scale'
 import useTheme from '../use-theme'
-import CssTransition from '../shared/css-transition'
 import { isChildElement } from '../utils/collections'
 import { DrawerPlacement, getDrawerTransform } from './helper'
-import useClasses from '../use-classes'
 
 interface Props {
   className?: string
@@ -12,20 +12,15 @@ interface Props {
   placement: DrawerPlacement
 }
 
-const defaultProps = {
-  className: '',
-  visible: false,
-}
-
 export type DrawerWrapperProps = Props
 
 const DrawerWrapper: React.FC<React.PropsWithChildren<DrawerWrapperProps>> = ({
-  className,
+  className = '',
   children,
-  visible,
+  visible = false,
   placement,
   ...props
-}: React.PropsWithChildren<DrawerWrapperProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<DrawerWrapperProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const modalContent = useRef<HTMLDivElement>(null)
@@ -157,6 +152,5 @@ const DrawerWrapper: React.FC<React.PropsWithChildren<DrawerWrapperProps>> = ({
   )
 }
 
-DrawerWrapper.defaultProps = defaultProps
 DrawerWrapper.displayName = 'GeistDrawerWrapper'
 export default DrawerWrapper

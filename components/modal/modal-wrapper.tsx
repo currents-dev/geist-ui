@@ -1,28 +1,23 @@
 import React, { useEffect, useRef } from 'react'
-import useTheme from '../use-theme'
 import CssTransition from '../shared/css-transition'
-import { isChildElement } from '../utils/collections'
-import useScale from '../use-scale'
 import useClasses from '../use-classes'
+import useScale from '../use-scale'
+import useTheme from '../use-theme'
+import { isChildElement } from '../utils/collections'
 
 interface Props {
   className?: string
   visible?: boolean
 }
 
-const defaultProps = {
-  className: '',
-  visible: false,
-}
-
 export type ModalWrapperProps = Props
 
 const ModalWrapper: React.FC<React.PropsWithChildren<ModalWrapperProps>> = ({
-  className,
+  className = '',
   children,
-  visible,
+  visible = false,
   ...props
-}: React.PropsWithChildren<ModalWrapperProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<ModalWrapperProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const modalContent = useRef<HTMLDivElement>(null)
@@ -125,6 +120,5 @@ const ModalWrapper: React.FC<React.PropsWithChildren<ModalWrapperProps>> = ({
   )
 }
 
-ModalWrapper.defaultProps = defaultProps
 ModalWrapper.displayName = 'GeistModalWrapper'
 export default ModalWrapper

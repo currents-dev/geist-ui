@@ -1,8 +1,8 @@
 import React, { CSSProperties, useMemo } from 'react'
-import useTheme from '../use-theme'
-import { useAutoCompleteContext } from './auto-complete-context'
 import Dropdown from '../shared/dropdown'
 import useClasses from '../use-classes'
+import useTheme from '../use-theme'
+import { useAutoCompleteContext } from './auto-complete-context'
 
 interface Props {
   visible: boolean
@@ -10,11 +10,6 @@ interface Props {
   disableMatchWidth?: boolean
   dropdownStyle?: CSSProperties
   getPopupContainer?: () => HTMLElement | null
-}
-
-const defaultProps = {
-  className: '',
-  dropdownStyle: {},
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -25,11 +20,11 @@ const AutoCompleteDropdown: React.FC<
 > = ({
   children,
   visible,
-  className,
-  dropdownStyle,
+  className = '',
+  dropdownStyle = {},
   disableMatchWidth,
   getPopupContainer,
-}: React.PropsWithChildren<AutoCompleteDropdownProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<AutoCompleteDropdownProps>) => {
   const theme = useTheme()
   const { ref } = useAutoCompleteContext()
   const isEmpty = useMemo(() => {
@@ -66,6 +61,5 @@ const AutoCompleteDropdown: React.FC<
   )
 }
 
-AutoCompleteDropdown.defaultProps = defaultProps
 AutoCompleteDropdown.displayName = 'GeistAutoCompleteDropdown'
 export default AutoCompleteDropdown

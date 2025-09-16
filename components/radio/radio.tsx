@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
+import { pickChild } from '../utils/collections'
+import { NormalTypes } from '../utils/prop-types'
+import useWarning from '../utils/use-warning'
 import { useRadioContext } from './radio-context'
 import RadioDescription from './radio-description'
-import { pickChild } from '../utils/collections'
-import useWarning from '../utils/use-warning'
-import { NormalTypes } from '../utils/prop-types'
 import { getColors } from './styles'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 export type RadioTypes = NormalTypes
 export interface RadioEventTarget {
@@ -29,25 +29,19 @@ interface Props {
   onChange?: (e: RadioEvent) => void
 }
 
-const defaultProps = {
-  type: 'default' as RadioTypes,
-  disabled: false,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.InputHTMLAttributes<any>, keyof Props>
 export type RadioProps = Props & NativeAttrs
 
 const RadioComponent: React.FC<React.PropsWithChildren<RadioProps>> = ({
-  className,
+  className = '',
   checked,
   onChange,
-  disabled,
-  type,
+  disabled = false,
+  type = 'default' as RadioTypes,
   value: radioValue,
   children,
   ...props
-}: React.PropsWithChildren<RadioProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<RadioProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const [selfChecked, setSelfChecked] = useState<boolean>(!!checked)
@@ -177,7 +171,6 @@ const RadioComponent: React.FC<React.PropsWithChildren<RadioProps>> = ({
   )
 }
 
-RadioComponent.defaultProps = defaultProps
 RadioComponent.displayName = 'GeistRadio'
 const Radio = withScale(RadioComponent)
 export default Radio

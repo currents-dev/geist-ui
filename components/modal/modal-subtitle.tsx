@@ -1,23 +1,19 @@
 import React from 'react'
-import useTheme from '../use-theme'
 import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
 
 interface Props {
   className?: string
-}
-
-const defaultProps = {
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<HTMLHeadingElement>, keyof Props>
 export type ModalSubtitleProps = Props & NativeAttrs
 
 const ModalSubtitleComponent: React.FC<React.PropsWithChildren<ModalSubtitleProps>> = ({
-  className,
   children,
+  className = '',
   ...props
-}: React.PropsWithChildren<ModalSubtitleProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<ModalSubtitleProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
 
@@ -46,7 +42,6 @@ const ModalSubtitleComponent: React.FC<React.PropsWithChildren<ModalSubtitleProp
   )
 }
 
-ModalSubtitleComponent.defaultProps = defaultProps
 ModalSubtitleComponent.displayName = 'GeistModalSubtitle'
 const ModalSubtitle = withScale(ModalSubtitleComponent)
 export default ModalSubtitle

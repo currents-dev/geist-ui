@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react'
+import { GeistUIThemesPalette } from '../themes/presets'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import { DividerAlign, SnippetTypes } from '../utils/prop-types'
-import { GeistUIThemesPalette } from '../themes/presets'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 export type DividerTypes = SnippetTypes
 
@@ -11,12 +11,6 @@ interface Props {
   type?: DividerTypes
   align?: DividerAlign
   className?: string
-}
-
-const defaultProps = {
-  align: 'center' as DividerAlign,
-  type: 'default' as DividerTypes,
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -36,12 +30,12 @@ const getColor = (type: DividerTypes, palette: GeistUIThemesPalette) => {
 }
 
 const DividerComponent: React.FC<React.PropsWithChildren<DividerProps>> = ({
-  type,
-  align,
+  type = 'default' as DividerTypes,
+  align = 'center' as DividerAlign,
   children,
-  className,
+  className = '',
   ...props
-}: React.PropsWithChildren<DividerProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<DividerProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const classes = useClasses('divider', className)
@@ -102,7 +96,6 @@ const DividerComponent: React.FC<React.PropsWithChildren<DividerProps>> = ({
   )
 }
 
-DividerComponent.defaultProps = defaultProps
 DividerComponent.displayName = 'GeistDivider'
 const Divider = withScale(DividerComponent)
 export default Divider

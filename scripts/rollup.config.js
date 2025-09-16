@@ -1,10 +1,14 @@
+import babel from '@rollup/plugin-babel'
 import commonjs from '@rollup/plugin-commonjs'
 import nodeResolve from '@rollup/plugin-node-resolve'
-import localResolve from 'rollup-plugin-local-resolve'
-import babel from 'rollup-plugin-babel'
 import fs from 'fs-extra'
 import path from 'path'
+import localResolve from 'rollup-plugin-local-resolve'
+import postcss from 'rollup-plugin-postcss'
+import { fileURLToPath } from 'url'
 
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 const root = path.join(__dirname, '../')
 const componentsPath = path.join(root, 'components')
 const distPath = path.join(root, 'dist')
@@ -16,6 +20,7 @@ const plugins = [
   babel({
     exclude: 'node_modules/**',
     extensions,
+    babelHelpers: 'bundled',
     presets: ['@babel/preset-env', '@babel/preset-react', '@babel/preset-typescript'],
     plugins: ['styled-jsx/babel'],
     babelrc: false,
@@ -25,6 +30,18 @@ const plugins = [
   nodeResolve({
     browser: true,
     extensions,
+  }),
+  postcss({
+    // Only treat *.module.css files as CSS Modules
+    modules: {
+      generateScopedName: '[local]__[hash:base64:5]',
+    },
+    // Let the plugin auto-detect *.module.css as modules
+    autoModules: true,
+    // Inject CSS into JS bundles for simplicity
+    extract: false,
+    minimize: false,
+    sourceMap: false,
   }),
   commonjs(),
 ]
@@ -96,8 +113,8 @@ export default (async () => {
       .filter(r => !!r)
       .map(({ name, url }) => ({
         input: { [name]: url },
-        // output: [esmOutput, cjsOutput],
-        output: [cjsOutput],
+        output: [esmOutput, cjsOutput],
+        // output: [cjsOutput],
         external,
         plugins,
       })),
@@ -105,11 +122,10 @@ export default (async () => {
     {
       input: { index: path.join(componentsPath, 'index.ts') },
       output: [
-        // {
-        //   ...esmOutput,
-        //
-        //   entryFileNames: 'index.js',
-        // },
+        {
+          ...esmOutput,
+          entryFileNames: 'index.js',
+        },
         {
           ...cjsOutput,
           entryFileNames: 'index.js',

@@ -1,9 +1,9 @@
 import React, { MouseEvent, useMemo } from 'react'
-import useTheme from '../use-theme'
-import { getColor } from './styles'
-import { useButtonDropdown } from './button-dropdown-context'
 import Loading from '../loading'
+import useTheme from '../use-theme'
 import { NormalTypes } from '../utils/prop-types'
+import { useButtonDropdown } from './button-dropdown-context'
+import { getColor } from './styles'
 
 export type ButtonDropdownItemTypes = NormalTypes
 
@@ -14,24 +14,17 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  main: false,
-  type: 'default' as ButtonDropdownItemTypes,
-  onClick: () => {},
-  className: '',
-}
-
 type NativeAttrs = Omit<React.ButtonHTMLAttributes<any>, keyof Props>
 export type ButtonDropdownItemProps = Props & NativeAttrs
 
 const ButtonDropdownItem: React.FC<React.PropsWithChildren<ButtonDropdownItemProps>> = ({
   children,
-  onClick,
-  className,
-  main,
-  type: selfType,
+  onClick = () => {},
+  className = '',
+  main = false,
+  type: selfType = 'default' as ButtonDropdownItemTypes,
   ...props
-}: ButtonDropdownItemProps & typeof defaultProps) => {
+}: ButtonDropdownItemProps) => {
   const theme = useTheme()
   const { type: parentType, disabled, loading } = useButtonDropdown()
   const type = main ? parentType : selfType
@@ -82,6 +75,5 @@ const ButtonDropdownItem: React.FC<React.PropsWithChildren<ButtonDropdownItemPro
   )
 }
 
-ButtonDropdownItem.defaultProps = defaultProps
 ButtonDropdownItem.displayName = 'GeistButtonDropdownItem'
 export default ButtonDropdownItem

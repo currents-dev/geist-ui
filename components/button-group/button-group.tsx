@@ -1,10 +1,10 @@
 import React, { useMemo } from 'react'
+import { GeistUIThemesPalette } from '../themes/presets'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import { ButtonTypes } from '../utils/prop-types'
-import { ButtonGroupContext, ButtonGroupConfig } from './button-group-context'
-import { GeistUIThemesPalette } from '../themes/presets'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
+import { ButtonGroupConfig, ButtonGroupContext } from './button-group-context'
 
 interface Props {
   disabled?: boolean
@@ -14,20 +14,12 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  disabled: false,
-  vertical: false,
-  ghost: false,
-  type: 'default' as ButtonTypes,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type ButtonGroupProps = Props & NativeAttrs
 
 const getGroupBorderColors = (
   palette: GeistUIThemesPalette,
-  props: ButtonGroupProps & typeof defaultProps,
+  props: ButtonGroupProps,
 ): string => {
   const { ghost, type } = props
   if (!ghost && type !== 'default') return palette.background
@@ -38,16 +30,22 @@ const getGroupBorderColors = (
     error: palette.error,
     warning: palette.warning,
   }
-  const withoutLightType = type.replace('-light', '') as ButtonTypes
+  const withoutLightType = (type || 'default').replace('-light', '') as ButtonTypes
   return colors[withoutLightType] || (colors.default as string)
 }
 
-const ButtonGroupComponent: React.FC<React.PropsWithChildren<ButtonGroupProps>> = (
-  groupProps: ButtonGroupProps & typeof defaultProps,
-) => {
+const ButtonGroupComponent: React.FC<React.PropsWithChildren<ButtonGroupProps>> = ({
+  disabled = false,
+  vertical = false,
+  ghost = false,
+  type = 'default' as ButtonTypes,
+  className = '',
+  children,
+  ...props
+}: React.PropsWithChildren<ButtonGroupProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
-  const { disabled, type, ghost, vertical, children, className, ...props } = groupProps
+  const groupProps = { disabled, type, ghost, vertical, className }
   const initialValue = useMemo<ButtonGroupConfig>(
     () => ({
       disabled,
@@ -119,7 +117,6 @@ const ButtonGroupComponent: React.FC<React.PropsWithChildren<ButtonGroupProps>> 
   )
 }
 
-ButtonGroupComponent.defaultProps = defaultProps
 ButtonGroupComponent.displayName = 'GeistButtonGroup'
 const ButtonGroup = withScale(ButtonGroupComponent)
 export default ButtonGroup

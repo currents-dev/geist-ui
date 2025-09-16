@@ -1,15 +1,11 @@
 import React from 'react'
-import useTheme from '../use-theme'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
 
 interface Props {
   count?: number
   className?: string
-}
-
-const defaultProps = {
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -17,9 +13,9 @@ export type AvatarGroupProps = Props & NativeAttrs
 
 const AvatarGroupComponent: React.FC<React.PropsWithChildren<AvatarGroupProps>> = ({
   count,
-  className,
+  className = '',
   children,
-}: AvatarGroupProps & typeof defaultProps) => {
+}: AvatarGroupProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
 
@@ -53,7 +49,6 @@ const AvatarGroupComponent: React.FC<React.PropsWithChildren<AvatarGroupProps>> 
   )
 }
 
-AvatarGroupComponent.defaultProps = defaultProps
 AvatarGroupComponent.displayName = 'GeistAvatarGroup'
 const AvatarGroup = withScale(AvatarGroupComponent)
 export default AvatarGroup

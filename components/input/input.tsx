@@ -1,13 +1,13 @@
 import React, { useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
-import InputLabel from './input-label'
 import InputBlockLabel from './input-block-label'
 import InputIcon from './input-icon'
 import InputClearIcon from './input-icon-clear'
+import InputLabel from './input-label'
+import { InputTypes, Props } from './input-props'
 import { getColors } from './styles'
-import { Props, defaultProps } from './input-props'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 type NativeAttrs = Omit<React.InputHTMLAttributes<any>, keyof Props>
 export type InputProps = Props & NativeAttrs
@@ -31,35 +31,35 @@ const InputComponent = React.forwardRef<
     {
       label,
       labelRight,
-      type,
-      htmlType,
+      type = 'default' as InputTypes,
+      htmlType = 'text',
       icon,
       iconRight,
-      iconClickable,
+      iconClickable = false,
       onIconClick,
-      initialValue,
+      initialValue = '',
       onChange,
-      readOnly,
+      readOnly = false,
       value,
       onClearClick,
-      clearable,
-      className,
+      clearable = false,
+      className = '',
       onBlur,
       onFocus,
-      autoComplete,
-      placeholder,
+      autoComplete = 'off',
+      placeholder = '',
       children,
-      disabled,
+      disabled = false,
       ...props
-    }: React.PropsWithChildren<InputProps> & typeof defaultProps,
+    }: React.PropsWithChildren<InputProps>,
     ref: React.Ref<HTMLInputElement | null>,
   ) => {
     const theme = useTheme()
     const { SCALES } = useScale()
     const inputRef = useRef<HTMLInputElement>(null)
-    useImperativeHandle(ref, () => inputRef.current)
+    useImperativeHandle(ref, () => inputRef.current!)
 
-    const [selfValue, setSelfValue] = useState<string>(initialValue)
+    const [selfValue, setSelfValue] = useState<string>(initialValue || '')
     const [hover, setHover] = useState<boolean>(false)
     const isControlledComponent = useMemo(() => value !== undefined, [value])
     const labelClasses = useMemo(
@@ -107,7 +107,7 @@ const InputComponent = React.forwardRef<
     }
     const iconProps = useMemo(
       () => ({
-        clickable: iconClickable,
+        clickable: Boolean(iconClickable),
         onClick: iconClickHandler,
       }),
       [iconClickable, iconClickHandler],
@@ -260,7 +260,6 @@ const InputComponent = React.forwardRef<
   },
 )
 
-InputComponent.defaultProps = defaultProps
 InputComponent.displayName = 'GeistInput'
 const Input = withScale(InputComponent)
 export default Input

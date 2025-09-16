@@ -1,23 +1,16 @@
 import React from 'react'
-import useTheme from '../use-theme'
 import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
 
 interface Props {
   className?: string
-}
-
-const defaultProps = {
-  className: '',
 }
 
 export type AutoCompleteSearchProps = Props & React.HTMLAttributes<any>
 
 const AutoCompleteSearchComponent: React.FC<
   React.PropsWithChildren<AutoCompleteSearchProps>
-> = ({
-  children,
-  className,
-}: React.PropsWithChildren<AutoCompleteSearchProps> & typeof defaultProps) => {
+> = ({ children, className = '' }: React.PropsWithChildren<AutoCompleteSearchProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
 
@@ -51,7 +44,6 @@ const AutoCompleteSearchComponent: React.FC<
   )
 }
 
-AutoCompleteSearchComponent.defaultProps = defaultProps
 AutoCompleteSearchComponent.displayName = 'GeistAutoCompleteSearch'
 const AutoCompleteSearch = withScale(AutoCompleteSearchComponent)
 

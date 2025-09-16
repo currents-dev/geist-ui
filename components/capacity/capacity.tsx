@@ -1,22 +1,15 @@
 import React, { useMemo } from 'react'
+import { GeistUIThemesPalette } from '../themes/presets'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import { useProportions } from '../utils/calculations'
-import { GeistUIThemesPalette } from '../themes/presets'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 interface Props {
   value?: number
   limit?: number
   color?: string
   className?: string
-}
-
-const defaultProps = {
-  value: 0,
-  limit: 100,
-  color: '',
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -29,12 +22,12 @@ const getColor = (val: number, palette: GeistUIThemesPalette): string => {
 }
 
 const CapacityComponent: React.FC<CapacityProps> = ({
-  value,
-  limit,
-  color: userColor,
-  className,
+  value = 0,
+  limit = 100,
+  color: userColor = '',
+  className = '',
   ...props
-}: CapacityProps & typeof defaultProps) => {
+}: CapacityProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const percentValue = useProportions(value, limit)
@@ -71,7 +64,6 @@ const CapacityComponent: React.FC<CapacityProps> = ({
   )
 }
 
-CapacityComponent.defaultProps = defaultProps
 CapacityComponent.displayName = 'GeistCapacity'
 const Capacity = withScale(CapacityComponent)
 export default Capacity

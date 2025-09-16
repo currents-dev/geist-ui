@@ -31,18 +31,6 @@ interface Props {
   activeStyles?: CSSProperties
 }
 
-const defaultProps = {
-  className: '',
-  hideDivider: false,
-  highlight: true,
-  leftSpace: '12px' as CSSProperties['marginLeft'],
-  hoverHeightRatio: 0.7,
-  hoverWidthRatio: 1.15,
-  activeClassName: '',
-  activeStyle: {},
-  align: 'left',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type TabsProps = Props & NativeAttrs
 
@@ -59,7 +47,7 @@ const TabsComponent = ({
   hoverHeightRatio = 0.7,
   hoverWidthRatio = 1.15,
   activeClassName = '',
-  activeStyle = {},
+  activeStyles = {},
   align = 'left',
   ...props
 }: React.PropsWithChildren<TabsProps>) => {
@@ -130,7 +118,7 @@ const TabsComponent = ({
                 onClick={clickHandler}
                 onMouseOver={tabItemMouseOverHandler}
                 activeClassName={activeClassName}
-                activeStyle={activeStyle}
+                activeStyle={activeStyles}
                 hideBorder={hideBorder}
               />
             ))}

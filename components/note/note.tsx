@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react'
+import { GeistUIThemes } from '../themes/presets'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import { NormalTypes } from '../utils/prop-types'
-import { GeistUIThemes } from '../themes/presets'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 export type NoteTypes = NormalTypes
 interface Props {
@@ -11,13 +11,6 @@ interface Props {
   label?: string | boolean
   filled?: boolean
   className?: string
-}
-
-const defaultProps = {
-  type: 'default' as NoteTypes,
-  label: 'note' as string | boolean,
-  filled: false,
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -48,16 +41,16 @@ const getStatusColor = (type: NoteTypes, filled: boolean, theme: GeistUIThemes) 
 
 export const NoteComponent: React.FC<React.PropsWithChildren<NoteProps>> = ({
   children,
-  type,
-  label,
-  filled,
-  className,
+  type = 'default' as NoteTypes,
+  label = 'note' as string | boolean,
+  filled = false,
+  className = '',
   ...props
-}: React.PropsWithChildren<NoteProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<NoteProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const { color, borderColor, bgColor } = useMemo(
-    () => getStatusColor(type, filled, theme),
+    () => getStatusColor(type || 'default', filled, theme),
     [type, filled, theme],
   )
 
@@ -100,7 +93,6 @@ export const NoteComponent: React.FC<React.PropsWithChildren<NoteProps>> = ({
   )
 }
 
-NoteComponent.defaultProps = defaultProps
 NoteComponent.displayName = 'GeistNote'
 const Note = withScale(NoteComponent)
 export default Note

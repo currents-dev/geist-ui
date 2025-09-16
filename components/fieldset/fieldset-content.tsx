@@ -1,13 +1,9 @@
 import React from 'react'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 
 interface Props {
   className?: string
-}
-
-const defaultProps = {
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -16,10 +12,10 @@ export type FieldsetContentProps = Props & NativeAttrs
 const FieldsetContentComponent: React.FC<
   React.PropsWithChildren<FieldsetContentProps>
 > = ({
-  className,
+  className = '',
   children,
   ...props
-}: React.PropsWithChildren<FieldsetContentProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<FieldsetContentProps>) => {
   const { SCALES } = useScale()
   const classes = useClasses('content', className)
 
@@ -44,7 +40,6 @@ const FieldsetContentComponent: React.FC<
   )
 }
 
-FieldsetContentComponent.defaultProps = defaultProps
 FieldsetContentComponent.displayName = 'GeistFieldsetContent'
 const FieldsetContent = withScale(FieldsetContentComponent)
 export default FieldsetContent

@@ -12,11 +12,6 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  placement: 'topRight' as BadgeAnchorPlacement,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type BadgeAnchorProps = Props & NativeAttrs
 
@@ -61,8 +56,8 @@ const getTransform = (placement: BadgeAnchorPlacement): TransformStyles => {
 
 const BadgeAnchor: React.FC<React.PropsWithChildren<BadgeAnchorProps>> = ({
   children,
-  placement,
-}: BadgeAnchorProps & typeof defaultProps) => {
+  placement = 'topRight' as BadgeAnchorPlacement,
+}: BadgeAnchorProps) => {
   const [withoutBadgeChildren, badgeChldren] = pickChild(children, Badge)
   const { top, bottom, left, right, value, origin } = useMemo(
     () => getTransform(placement),
@@ -98,6 +93,5 @@ const BadgeAnchor: React.FC<React.PropsWithChildren<BadgeAnchorProps>> = ({
   )
 }
 
-BadgeAnchor.defaultProps = defaultProps
 BadgeAnchor.displayName = 'GeistBadgeAnchor'
 export default BadgeAnchor

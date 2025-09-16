@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import { NormalTypes } from '../utils/prop-types'
+import useWarning from '../utils/use-warning'
 import { useCheckbox } from './checkbox-context'
 import CheckboxIcon from './checkbox.icon'
-import useWarning from '../utils/use-warning'
-import { NormalTypes } from '../utils/prop-types'
 import { getColors } from './styles'
-import useTheme from '../use-theme'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 export type CheckboxTypes = NormalTypes
 export interface CheckboxEventTarget {
@@ -29,28 +29,20 @@ interface Props {
   value?: string
 }
 
-const defaultProps = {
-  disabled: false,
-  type: 'default' as CheckboxTypes,
-  initialChecked: false,
-  className: '',
-  value: '',
-}
-
 type NativeAttrs = Omit<React.InputHTMLAttributes<any>, keyof Props>
 export type CheckboxProps = Props & NativeAttrs
 
 const CheckboxComponent: React.FC<CheckboxProps> = ({
   checked,
-  initialChecked,
-  disabled,
+  initialChecked = false,
+  disabled = false,
   onChange,
-  className,
+  className = '',
   children,
-  type,
-  value,
+  type = 'default' as CheckboxTypes,
+  value = '',
   ...props
-}: CheckboxProps & typeof defaultProps) => {
+}: CheckboxProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const [selfChecked, setSelfChecked] = useState<boolean>(initialChecked)
@@ -154,7 +146,6 @@ const CheckboxComponent: React.FC<CheckboxProps> = ({
   )
 }
 
-CheckboxComponent.defaultProps = defaultProps
 CheckboxComponent.displayName = 'GeistCheckbox'
 const Checkbox = withScale(CheckboxComponent)
 export default Checkbox

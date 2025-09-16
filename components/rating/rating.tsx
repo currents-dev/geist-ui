@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { GeistUIThemesPalette } from '../themes'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
 import { NormalTypes, tupleNumber } from '../utils/prop-types'
 import RatingIcon from './rating-icon'
-import useTheme from '../use-theme'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 export type RatingTypes = NormalTypes
 const ratingCountTuple = tupleNumber(2, 3, 4, 5, 6, 7, 8, 9, 10)
@@ -15,22 +15,13 @@ export type RatingCount = typeof ratingCountTuple[number]
 interface Props {
   type?: RatingTypes
   className?: string
-  icon?: JSX.Element
+  icon?: React.ReactNode
   count?: RatingCount | number
   value?: RatingValue | number
   initialValue?: RatingValue
   onValueChange?: (value: number) => void
   locked?: boolean
   onLockedChange?: (locked: boolean) => void
-}
-
-const defaultProps = {
-  type: 'default' as RatingTypes,
-  className: '',
-  icon: (<RatingIcon />) as JSX.Element,
-  count: 5 as RatingCount,
-  initialValue: 1 as RatingValue,
-  locked: false,
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
@@ -47,17 +38,17 @@ const getColor = (type: RatingTypes, palette: GeistUIThemesPalette): string => {
 }
 
 const RatingComponent: React.FC<RatingProps> = ({
-  type,
-  className,
-  icon,
-  count,
+  type = 'default' as RatingTypes,
+  className = '',
+  icon = (<RatingIcon />) as React.ReactNode,
+  count = 5 as RatingCount,
   value: customValue,
-  initialValue,
+  initialValue = 1 as RatingValue,
   onValueChange,
-  locked,
+  locked = false,
   onLockedChange,
   ...props
-}: React.PropsWithChildren<RatingProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<RatingProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const color = useMemo(() => getColor(type, theme.palette), [type, theme.palette])
@@ -101,7 +92,7 @@ const RatingComponent: React.FC<RatingProps> = ({
           {icon}
         </div>
       ))}
-      <style jsx>{`
+      <style>{`
         .rating {
           box-sizing: border-box;
           display: inline-flex;
@@ -137,7 +128,6 @@ const RatingComponent: React.FC<RatingProps> = ({
   )
 }
 
-RatingComponent.defaultProps = defaultProps
 RatingComponent.displayName = 'GeistRating'
 const Rating = withScale(RatingComponent)
 export default Rating

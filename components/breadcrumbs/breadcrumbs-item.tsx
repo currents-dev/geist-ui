@@ -1,20 +1,15 @@
+import React, { useMemo } from 'react'
 import Link from '../link'
 import { Props as LinkBasicProps } from '../link/link'
-import React, { useMemo } from 'react'
+import useClasses from '../use-classes'
 import { pickChild } from '../utils/collections'
 import BreadcrumbsSeparator from './breadcrumbs-separator'
-import useClasses from '../use-classes'
 
 interface Props {
   href?: string
   nextLink?: boolean
   onClick?: (event: React.MouseEvent) => void
   className?: string
-}
-
-const defaultProps = {
-  nextLink: false,
-  className: '',
 }
 
 type NativeAttrs = Omit<React.AnchorHTMLAttributes<any>, keyof Props>
@@ -28,12 +23,12 @@ const BreadcrumbsItem = React.forwardRef<
   (
     {
       href,
-      nextLink,
+      nextLink = false,
       onClick,
       children,
-      className,
+      className = '',
       ...props
-    }: BreadcrumbsItemProps & typeof defaultProps,
+    }: BreadcrumbsItemProps,
     ref: React.Ref<HTMLAnchorElement>,
   ) => {
     const isLink = useMemo(() => href !== undefined || nextLink, [href, nextLink])
@@ -60,6 +55,5 @@ const BreadcrumbsItem = React.forwardRef<
   },
 )
 
-BreadcrumbsItem.defaultProps = defaultProps
 BreadcrumbsItem.displayName = 'GeistBreadcrumbsItem'
 export default BreadcrumbsItem

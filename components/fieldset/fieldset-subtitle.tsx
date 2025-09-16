@@ -4,18 +4,14 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<HTMLDivElement>, keyof Props>
 export type FieldsetSubtitleProps = Props & NativeAttrs
 
 const FieldsetSubtitle: React.FC<React.PropsWithChildren<FieldsetSubtitleProps>> = ({
-  className,
+  className = '',
   children,
   ...props
-}: React.PropsWithChildren<FieldsetSubtitleProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<FieldsetSubtitleProps>) => {
   return (
     <>
       <div className={className} {...props}>
@@ -33,6 +29,5 @@ const FieldsetSubtitle: React.FC<React.PropsWithChildren<FieldsetSubtitleProps>>
   )
 }
 
-FieldsetSubtitle.defaultProps = defaultProps
 FieldsetSubtitle.displayName = 'GeistFieldsetSubtitle'
 export default FieldsetSubtitle

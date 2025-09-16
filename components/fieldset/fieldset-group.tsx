@@ -1,10 +1,10 @@
 import React, { useCallback, useMemo, useState } from 'react'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import useCurrentState from '../utils/use-current-state'
-import { FieldsetContext, FieldItem } from './fieldset-context'
 import useWarning from '../utils/use-warning'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
+import { FieldItem, FieldsetContext } from './fieldset-context'
 
 interface Props {
   value: string
@@ -12,20 +12,16 @@ interface Props {
   onChange?: (value: string) => void
 }
 
-const defaultProps = {
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type FieldsetGroupProps = Props & NativeAttrs
 
 const FieldsetGroupComponent: React.FC<React.PropsWithChildren<FieldsetGroupProps>> = ({
-  className,
+  className = '',
   children,
   value,
   onChange,
   ...props
-}: React.PropsWithChildren<FieldsetGroupProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<FieldsetGroupProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const [selfVal, setSelfVal] = useState<string>(value)
@@ -141,7 +137,6 @@ const FieldsetGroupComponent: React.FC<React.PropsWithChildren<FieldsetGroupProp
   )
 }
 
-FieldsetGroupComponent.defaultProps = defaultProps
 FieldsetGroupComponent.displayName = 'GeistFieldsetGroup'
 const FieldsetGroup = withScale(FieldsetGroupComponent)
 export default FieldsetGroup

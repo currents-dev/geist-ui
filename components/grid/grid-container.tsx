@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react'
+import css from 'styled-jsx/css'
+import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
 import GridBasicItem, { GridBasicItemProps } from './basic-item'
 import { GridWrap } from './grid-types'
-import css from 'styled-jsx/css'
-import useScale, { withScale } from '../use-scale'
-import useClasses from '../use-classes'
 
 interface Props {
   gap?: number
@@ -11,21 +11,15 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  gap: 0,
-  wrap: 'wrap' as GridWrap,
-  className: '',
-}
-
 export type GridContainerProps = Props & GridBasicItemProps
 
 const GridContainerComponent: React.FC<React.PropsWithChildren<GridContainerProps>> = ({
-  gap,
-  wrap,
+  gap = 0,
+  wrap = 'wrap' as GridWrap,
   children,
-  className,
+  className = '',
   ...props
-}: React.PropsWithChildren<GridContainerProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<GridContainerProps>) => {
   const { unit, SCALES } = useScale()
   const gapUnit = useMemo(() => `calc(${gap} * ${unit} * 1/3)`, [gap, unit])
   const { className: resolveClassName, styles } = css.resolve`
@@ -53,7 +47,6 @@ const GridContainerComponent: React.FC<React.PropsWithChildren<GridContainerProp
   )
 }
 
-GridContainerComponent.defaultProps = defaultProps
 GridContainerComponent.displayName = 'GeistGridContainer'
 const GridContainer = withScale(GridContainerComponent)
 export default GridContainer

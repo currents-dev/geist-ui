@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import useTheme from '../use-theme'
-import ImageSkeleton from './image.skeleton'
-import { transformDataSource } from './helpers'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import { transformDataSource } from './helpers'
+import ImageSkeleton from './image.skeleton'
 
 interface Props {
   src: string
@@ -12,22 +12,16 @@ interface Props {
   maxDelay?: number
 }
 
-const defaultProps = {
-  disableSkeleton: false,
-  className: '',
-  maxDelay: 3000,
-}
-
 type NativeAttrs = Omit<React.ImgHTMLAttributes<any>, keyof Props>
 export type ImageProps = Props & NativeAttrs
 
 const ImageComponent: React.FC<ImageProps> = ({
   src,
-  disableSkeleton,
-  className,
-  maxDelay,
+  disableSkeleton = false,
+  className = '',
+  maxDelay = 3000,
   ...props
-}: ImageProps & typeof defaultProps) => {
+}: ImageProps) => {
   const { SCALES, getScaleProps } = useScale()
   const width = getScaleProps(['width', 'w'])
   const height = getScaleProps(['height', 'h'])
@@ -91,7 +85,6 @@ const ImageComponent: React.FC<ImageProps> = ({
   )
 }
 
-ImageComponent.defaultProps = defaultProps
 ImageComponent.displayName = 'GeistImage'
 const Image = withScale(ImageComponent)
 export default Image

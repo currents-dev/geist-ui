@@ -1,13 +1,13 @@
 import React, { useMemo } from 'react'
+import useClasses from '../use-classes'
+import useScale from '../use-scale'
 import useTheme from '../use-theme'
 import {
-  GridJustify,
-  GridDirection,
-  GridAlignItems,
   GridAlignContent,
+  GridAlignItems,
+  GridDirection,
+  GridJustify,
 } from './grid-types'
-import useScale from '../use-scale'
-import useClasses from '../use-classes'
 
 export type GridBreakpointsValue = number | boolean
 export interface GridBasicComponentProps {
@@ -21,15 +21,6 @@ export interface GridBasicComponentProps {
   alignItems?: GridAlignItems
   alignContent?: GridAlignContent
   className?: string
-}
-
-const defaultProps = {
-  xs: false as GridBreakpointsValue,
-  sm: false as GridBreakpointsValue,
-  md: false as GridBreakpointsValue,
-  lg: false as GridBreakpointsValue,
-  xl: false as GridBreakpointsValue,
-  className: '',
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof GridBasicComponentProps>
@@ -62,19 +53,19 @@ const getItemLayout = (val: GridBreakpointsValue): ItemLayoutValue => {
 }
 
 const GridBasicItem: React.FC<React.PropsWithChildren<GridBasicItemProps>> = ({
-  xs,
-  sm,
-  md,
-  lg,
-  xl,
+  xs = false as GridBreakpointsValue,
+  sm = false as GridBreakpointsValue,
+  md = false as GridBreakpointsValue,
+  lg = false as GridBreakpointsValue,
+  xl = false as GridBreakpointsValue,
   justify,
   direction,
   alignItems,
   alignContent,
   children,
-  className,
+  className = '',
   ...props
-}: React.PropsWithChildren<GridBasicItemProps> & typeof defaultProps) => {
+}: React.PropsWithChildren<GridBasicItemProps>) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const classes = useMemo(() => {
@@ -172,6 +163,5 @@ const GridBasicItem: React.FC<React.PropsWithChildren<GridBasicItemProps>> = ({
   )
 }
 
-GridBasicItem.defaultProps = defaultProps
 GridBasicItem.displayName = 'GeistGridBasicItem'
 export default GridBasicItem

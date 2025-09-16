@@ -1,13 +1,13 @@
 import React, { useMemo } from 'react'
-import useTheme from '../use-theme'
-import { CardTypes } from '../utils/prop-types'
-import { getStyles } from './styles'
-import CardFooter from './card-footer'
-import CardContent from './card-content'
 import Image from '../image'
-import { hasChild, pickChild } from '../utils/collections'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useTheme from '../use-theme'
+import { hasChild, pickChild } from '../utils/collections'
+import { CardTypes } from '../utils/prop-types'
+import CardContent from './card-content'
+import CardFooter from './card-footer'
+import { getStyles } from './styles'
 
 interface Props {
   hoverable?: boolean
@@ -16,24 +16,17 @@ interface Props {
   type?: CardTypes
 }
 
-const defaultProps = {
-  type: 'default' as CardTypes,
-  hoverable: false,
-  shadow: false,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type CardProps = Props & NativeAttrs
 
 const CardComponent: React.FC<React.PropsWithChildren<CardProps>> = ({
   children,
-  hoverable,
-  className,
-  shadow,
-  type,
+  hoverable = false,
+  className = '',
+  shadow = false,
+  type = 'default' as CardTypes,
   ...props
-}: CardProps & typeof defaultProps) => {
+}: CardProps) => {
   const theme = useTheme()
   const { SCALES } = useScale()
   const hoverShadow = useMemo(() => {
@@ -91,7 +84,6 @@ const CardComponent: React.FC<React.PropsWithChildren<CardProps>> = ({
   )
 }
 
-CardComponent.defaultProps = defaultProps
 CardComponent.displayName = 'GeistCard'
 const Card = withScale(CardComponent)
 export default Card

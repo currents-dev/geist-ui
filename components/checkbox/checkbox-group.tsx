@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { CheckboxContext } from './checkbox-context'
-import useWarning from '../utils/use-warning'
-import useScale, { withScale } from '../use-scale'
 import useClasses from '../use-classes'
+import useScale, { withScale } from '../use-scale'
+import useWarning from '../utils/use-warning'
+import { CheckboxContext } from './checkbox-context'
 
 interface Props {
   value: string[]
@@ -11,22 +11,17 @@ interface Props {
   className?: string
 }
 
-const defaultProps = {
-  disabled: false,
-  className: '',
-}
-
 type NativeAttrs = Omit<React.HTMLAttributes<any>, keyof Props>
 export type CheckboxGroupProps = Props & NativeAttrs
 
 const CheckboxGroupComponent: React.FC<React.PropsWithChildren<CheckboxGroupProps>> = ({
-  disabled,
+  disabled = false,
   onChange,
   value,
   children,
-  className,
+  className = '',
   ...props
-}: CheckboxGroupProps & typeof defaultProps) => {
+}: CheckboxGroupProps) => {
   const { SCALES } = useScale()
   const [selfVal, setSelfVal] = useState<string[]>([])
   const classes = useClasses('group', className)
@@ -79,7 +74,6 @@ const CheckboxGroupComponent: React.FC<React.PropsWithChildren<CheckboxGroupProp
   )
 }
 
-CheckboxGroupComponent.defaultProps = defaultProps
 CheckboxGroupComponent.displayName = 'GeistCheckboxGroup'
 const CheckboxGroup = withScale(CheckboxGroupComponent)
 

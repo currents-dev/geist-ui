@@ -50,10 +50,6 @@ const SideItem: React.FC<React.PropsWithChildren<SideItemProps>> = React.memo(
             position: relative;
             margin-top: 0.5rem;
           }
-
-          .active-title {
-            font-weight: bold;
-          }
         `}</style>
       </>
     )

@@ -21,37 +21,27 @@ const ActiveLink: React.FC<Props> = React.memo(({ href, text }) => {
 
   return (
     <>
-      <Link className={`link ${isActive ? 'active' : ''}`} href={href}>
-        {title}
-        {subtitle && <span>&nbsp;{subtitle}</span>}
+      <Link href={href}>
+        <span className={`link ${isActive ? 'active' : ''}`}>
+          {title}
+          {subtitle && <span>&nbsp;{subtitle}</span>}
+        </span>
       </Link>
       <style jsx>{`
-        a {
-          font: inherit;
+        :global(a):has(.link) {
+          color: ${theme.palette.foreground};
         }
 
         .link {
           display: flex;
           align-items: baseline;
           font-size: 1rem;
-          color: ${theme.palette.accents_6};
           padding: calc(${theme.layout.unit} * 0.375) 0;
-          transition: all 200ms ease;
         }
 
-        span {
-          font-size: 0.75rem;
-          color: ${theme.palette.accents_4};
-          font-weight: 400;
-        }
-
+        .link:hover,
         .link.active {
-          color: ${theme.palette.success};
           font-weight: 600;
-        }
-
-        .link.active span {
-          color: ${theme.palette.successLight};
         }
       `}</style>
     </>

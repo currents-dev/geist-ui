@@ -30,14 +30,9 @@ const Application: NextPage<AppProps<{}>> = ({ Component, pageProps }) => {
       <Head>
         <title>Geist UI - Modern and minimalist React UI library</title>
         <meta name="google" content="notranslate" />
-        <meta name="twitter:creator" content="@echo_witt" />
         <meta name="referrer" content="strict-origin" />
         <meta property="og:title" content="Geist UI" />
         <meta property="og:site_name" content="Geist UI" />
-        <meta property="og:url" content="https://geist-ui.dev" />
-        <link rel="dns-prefetch" href="//geist-ui.dev" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="generator" content="Geist UI" />
         <meta
           name="description"
           content="An open-source design system for building modern websites and applications."

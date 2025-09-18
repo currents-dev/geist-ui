@@ -23,7 +23,9 @@ const Backdrop = React.memo(
     onClick = () => {},
     visible = false,
     width,
-    onContentClick = () => {},
+    onContentClick = (e: MouseEvent<HTMLElement>) => {
+      e.stopPropagation()
+    },
     backdropClassName = '',
     positionClassName = '',
     layerClassName = '',

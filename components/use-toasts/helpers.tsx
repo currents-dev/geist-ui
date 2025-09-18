@@ -16,7 +16,10 @@ export const makeToastActions = (actions: Toast['actions'], cancelHandle: () => 
     <Button
       auto
       scale={1 / 3}
-      font="13px"
+      font="10px"
+      style={{
+        margin: '8px',
+      }}
       type={action.passive ? 'default' : 'secondary'}
       key={`action-${index}`}
       onClick={(event: React.MouseEvent<HTMLButtonElement>) =>

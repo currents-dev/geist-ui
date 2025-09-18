@@ -14,6 +14,11 @@ export const deepDuplicable = <T extends Record<string, unknown>>(
   if (!isObject(target) || !isObject(source)) return source as T
 
   const sourceKeys = Object.keys(source) as Array<keyof T>
+  const targetKeys = Object.keys(target) as Array<keyof T>
+  const uniqueTargetKeys = targetKeys.filter(function (key) {
+    return !sourceKeys.includes(key)
+  })
+
   let result = {} as any
   for (const key of sourceKeys) {
     const sourceValue = source[key]
@@ -31,6 +36,10 @@ export const deepDuplicable = <T extends Record<string, unknown>>(
       result[key] = sourceValue
     }
   }
+
+  uniqueTargetKeys.forEach(function (key) {
+    result[key] = target[key]
+  })
   return result
 }
 

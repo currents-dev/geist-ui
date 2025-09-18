@@ -1,3 +1,4 @@
+import React from 'react'
 import useTheme from '../use-theme'
 
 export interface TreeStatusIconProps {
@@ -29,7 +30,7 @@ const TreeStatusIcon = ({
       {!active && <path d="M12 8v8" />}
       <path d="M8 12h8" />
 
-      <style>{`
+      <style jsx>{`
         svg {
           color: ${color || theme.palette.accents_8};
         }

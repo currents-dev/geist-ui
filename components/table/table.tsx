@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import useScale, { ScaleProps, withScale } from '../use-scale'
 import useRealShape from '../utils/use-real-shape'
 import useResize from '../utils/use-resize'
@@ -34,13 +34,12 @@ export type TableProps<TableDataItem extends TableDataItemBase> = Props<TableDat
 
 function TableComponent<TableDataItem extends TableDataItemBase>({
   children,
-  data: customData,
+  data,
   initialData = [],
   hover = true,
   emptyText = '',
   onRow,
   onCell,
-  onChange,
   className = '',
   rowClassName = () => '',
   ...props
@@ -49,7 +48,7 @@ function TableComponent<TableDataItem extends TableDataItemBase>({
   const ref = useRef<HTMLTableElement>(null)
   const [{ width }, updateShape] = useRealShape<HTMLTableElement>(ref)
   const [columns, setColumns] = useState<Array<TableAbstractColumn<TableDataItem>>>([])
-  const [data, setData] = useState<Array<TableDataItem>>(initialData)
+
   const updateColumn = (column: TableAbstractColumn<TableDataItem>) => {
     setColumns(last => {
       const hasColumn = last.find(item => item.prop === column.prop)
@@ -69,10 +68,6 @@ function TableComponent<TableDataItem extends TableDataItemBase>({
     [columns],
   )
 
-  useEffect(() => {
-    if (typeof customData === 'undefined') return
-    setData(customData)
-  }, [customData])
   useResize(() => updateShape())
 
   return (
@@ -80,7 +75,7 @@ function TableComponent<TableDataItem extends TableDataItemBase>({
       <table ref={ref} className={className} {...props}>
         <TableHead columns={columns} width={width} />
         <TableBody<TableDataItem>
-          data={data}
+          data={data ?? initialData}
           hover={hover}
           emptyText={emptyText}
           onRow={onRow}

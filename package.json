@@ -1,10 +1,16 @@
 {
-  "name": "@geist-ui/core",
-  "version": "2.3.8",
+  "name": "@currents/ui-core",
+  "version": "0.0.1",
   "main": "dist/index.js",
   "module": "esm/index.js",
   "types": "esm/index.d.ts",
-  "unpkg": "dist/index.min.js",
+  "exports": {
+    ".": {
+      "import": "./esm/index.js",
+      "types": "./esm/index.d.ts",
+      "require": "./dist/index.js"
+    }
+  },
   "scripts": {
     "dev": "yarn docs:collect && next dev",
     "docs:start": "next start",
@@ -21,43 +27,25 @@
     "build:webpack": "webpack --config scripts/webpack.config.js",
     "build:babel": "babel --no-babelrc --config-file ./scripts/babel.config.js --extensions \".js,.ts,.tsx\" ./components --out-dir ./esm --ignore \"**/__tests__/**/*,**/*.d.ts\"",
     "build:after": "node scripts/move-built-in.js",
-    "build:types": "ttsc -p ./scripts & ttsc -p ./scripts --outDir ./esm",
-    "build": "yarn build:clear && yarn build:rollup && yarn build:babel && yarn build:types && yarn build:after",
+    "build:types": "tsc -p ./scripts",
+    "build": "yarn build:clear && yarn build:rollup && yarn build:types",
     "release": "yarn build && yarn publish --access public --non-interactive"
   },
   "license": "MIT",
-  "description": "Modern and minimalist React UI library.",
-  "homepage": "https://geist-ui.dev",
-  "bugs": {
-    "url": "https://github.com/geist-org/geist-ui/issues/new/choose"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/geist-org/geist-ui"
-  },
-  "prettier": "@geist-ui/prettier-config",
-  "keywords": [
-    "geist",
-    "geist ui",
-    "components",
-    "react components",
-    "react ui"
-  ],
+  "description": "Currents UI library - adopted from Geist UI",
   "files": [
     "/dist",
     "/esm"
   ],
   "sideEffects": false,
   "devDependencies": {
-    "@babel/cli": "^7.14.5",
-    "@babel/plugin-transform-runtime": "^7.14.5",
-    "@babel/preset-env": "^7.14.7",
-    "@babel/preset-react": "^7.14.5",
-    "@babel/preset-typescript": "^7.14.5",
-    "@babel/runtime": "^7.16.7",
+    "@babel/cli": "^7.28.3",
+    "@babel/preset-env": "^7.28.3",
+    "@babel/preset-react": "^7.21.1",
+    "@babel/preset-typescript": "^7.27.1",
+    "@babel/runtime": "^7.28.4",
     "@cfaester/enzyme-adapter-react-18": "^0.7.0",
     "@geist-ui/icons": "^1.0.1",
-    "@geist-ui/prettier-config": "^1.0.1",
     "@mapbox/rehype-prism": "^0.9.0",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "1.6.22",
@@ -78,7 +66,6 @@
     "@typescript-eslint/eslint-plugin": "^4.27.0",
     "@typescript-eslint/parser": "^4.27.0",
     "babel-jest": "^27.0.5",
-    "babel-plugin-transform-rename-import": "^2.3.0",
     "css-mediaquery": "^0.1.2",
     "enzyme": "^3.11.0",
     "eslint": "^7.29.0",
@@ -87,6 +74,7 @@
     "eslint-plugin-react": "^7.22.0",
     "extract-mdx-metadata": "^1.0.0",
     "fs-extra": "^10.0.0",
+    "glob": "^11.0.3",
     "jest": "^27.0.5",
     "next": "15.5.3",
     "postcss": "^8.5.6",
@@ -103,7 +91,6 @@
     "rollup-plugin-postcss": "^4.0.2",
     "styled-jsx": "5.1.7",
     "ts-jest": "^27.0.3",
-    "ttypescript": "^1.5.13",
     "typescript": "^5.9.2",
     "typescript-transform-paths": "^3.3.1"
   },

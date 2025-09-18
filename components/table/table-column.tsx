@@ -33,7 +33,7 @@ const TableColumn = <TableDataItem extends TableDataItemBase>({
       className,
       renderHandler,
     })
-  }, [children, label, prop, width, className, renderHandler])
+  }, [])
 
   return null
 }

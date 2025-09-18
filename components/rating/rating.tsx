@@ -92,7 +92,7 @@ const RatingComponent: React.FC<RatingProps> = ({
           {icon}
         </div>
       ))}
-      <style>{`
+      <style jsx>{`
         .rating {
           box-sizing: border-box;
           display: inline-flex;

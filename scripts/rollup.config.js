@@ -1,4 +1,5 @@
 import babel from '@rollup/plugin-babel'
+import { globSync } from 'glob'
 import commonjs from '@rollup/plugin-commonjs'
 import nodeResolve from '@rollup/plugin-node-resolve'
 import fs from 'fs-extra'
@@ -20,8 +21,26 @@ const plugins = [
   babel({
     exclude: 'node_modules/**',
     extensions,
-    babelHelpers: 'bundled',
-    presets: ['@babel/preset-env', '@babel/preset-react', '@babel/preset-typescript'],
+    babelHelpers: 'inline',
+    presets: [
+      [
+        '@babel/preset-env',
+        {
+          bugfixes: true,
+          modules: false,
+          targets: {
+            browsers: [
+              'last 2 Chrome versions',
+              'last 2 Firefox versions',
+              'last 2 Safari versions',
+              'last 2 Edge versions',
+            ],
+          },
+        },
+      ],
+      ['@babel/preset-react', { useBuiltIns: true }],
+      '@babel/preset-typescript',
+    ],
     plugins: ['styled-jsx/babel'],
     babelrc: false,
     sourcemap: false,
@@ -43,7 +62,7 @@ const plugins = [
     minimize: false,
     sourceMap: false,
   }),
-  commonjs(),
+  // commonjs(),
 ]
 
 const globals = {
@@ -51,7 +70,24 @@ const globals = {
   'react-dom': 'ReactDOM',
 }
 
-const external = id => /^react|react-dom|next\/link/.test(id)
+const external = (id, parent) => {
+  // Bundle relative imports (starting with . or ..)
+  if (id.startsWith('./') || id.startsWith('/')) {
+    return false
+  }
+
+  // Bundle files from the same component directory
+  if (parent && id.includes(`/components/`)) {
+    const parentComponent = parent.match(/\/components\/([^/]+)/)
+    const idComponent = id.match(/\/components\/([^/]+)/)
+    if (parentComponent && idComponent && parentComponent[1] === idComponent[1]) {
+      return false
+    }
+  }
+
+  // Mark everything else as external (node_modules, other packages)
+  return true
+}
 
 const cjsOutput = {
   format: 'cjs',
@@ -87,38 +123,72 @@ const esmOutput = {
 export default (async () => {
   await fs.remove(distPath)
   await fs.remove(esmPath)
-  const files = await fs.readdir(componentsPath)
+  const componentDirectories = await fs.readdir(componentsPath)
 
   const components = await Promise.all(
-    files.map(async name => {
+    componentDirectories.map(async name => {
       const unitPath = path.join(componentsPath, name)
       const entry = path.join(unitPath, 'index.ts')
-
       const stat = await fs.stat(unitPath)
       if (!stat.isDirectory()) return null
 
       const hasFile = await fs.pathExists(entry)
       if (!hasFile) return null
-
       return { name, url: entry }
     }),
   )
+
+  const sharedUtils = (
+    await Promise.all(
+      ['utils', 'shared'].flatMap(async name => {
+        return globSync(`components/${name}/**/!(*.test).{ts,tsx}`).map(file => {
+          // `file` is a path like "components/<name>/.../someFile.tsx".
+          // Build an entry name that includes the nested path under the shared folder
+          const subPath = file
+            .replace(new RegExp(`^components/${name}/`), '')
+            .replace(/\.(ts|tsx)$/i, '')
+            .replace(/\\/g, '/')
+
+          const entryName = `${name}/${subPath}`
+
+          return {
+            // Use an object input with the nested entry name so Rollup will emit folders accordingly
+            input: { [entryName]: path.join(root, file) },
+            output: [
+              {
+                ...esmOutput,
+                // Preserve nested directory structure under esm output
+                // Example: components/utils/format/date.ts -> esm/utils/format/date.js
+                entryFileNames: '[name].js',
+              },
+            ],
+            external,
+            plugins,
+          }
+        })
+      }),
+    )
+  ).flat()
+
+  console.log(`${Object.keys(components).length} Components in total have been collected`)
   console.log(
-    `\n${Object.keys(components).length} Components in total have been collected.`,
+    `${Object.keys(sharedUtils).length} Shared Utils in total have been collected`,
   )
 
   return [
+    ...sharedUtils,
     // Bundle each component separately
     ...components
       .filter(r => !!r)
       .map(({ name, url }) => ({
         input: { [name]: url },
-        output: [esmOutput, cjsOutput],
-        // output: [cjsOutput],
+        // output: [esmOutput, cjsOutput],
+        output: [esmOutput],
         external,
         plugins,
       })),
-    // Bundle for packages containing all components.
+
+    // Bundle index.ts
     {
       input: { index: path.join(componentsPath, 'index.ts') },
       output: [
@@ -126,12 +196,11 @@ export default (async () => {
           ...esmOutput,
           entryFileNames: 'index.js',
         },
-        {
-          ...cjsOutput,
-          entryFileNames: 'index.js',
-        },
       ],
-      external,
+      external: (id, parent) => {
+        console.log(id, parent)
+        return typeof parent !== 'undefined'
+      },
       plugins,
     },
   ]

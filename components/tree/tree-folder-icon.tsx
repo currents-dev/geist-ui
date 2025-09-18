@@ -1,3 +1,4 @@
+import React from 'react'
 import useTheme from '../use-theme'
 
 export interface TreeFolderIconProps {

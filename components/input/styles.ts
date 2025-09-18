@@ -15,7 +15,7 @@ export const getColors = (
     default: {
       color: palette.foreground,
       borderColor: palette.border,
-      hoverBorder: palette.accents_5,
+      hoverBorder: palette.foreground,
     },
     secondary: {
       color: palette.foreground,

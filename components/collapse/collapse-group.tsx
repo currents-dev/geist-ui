@@ -2,7 +2,7 @@ import React, { useMemo } from 'react'
 import useClasses from '../use-classes'
 import useScale, { withScale } from '../use-scale'
 import { setChildrenIndex } from '../utils/collections'
-import useCurrentState from '../utils/use-current-state'
+import useCurrentState from '../use-current-state'
 import Collapse from './collapse'
 import { CollapseConfig, CollapseContext } from './collapse-context'
 

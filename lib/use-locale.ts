@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router'
 import { useEffect } from 'react'
-import useCurrentState from 'components/utils/use-current-state'
+import useCurrentState from 'components/use-current-state'
 
 const DEFAULT_LOCALE = 'en-us'
 const DEFAULT_TAB = ''

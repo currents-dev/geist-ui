@@ -8,7 +8,7 @@ import {
   UpdateToastsLayoutFunction,
 } from '../utils/use-geist-ui-context'
 import ThemeProvider from './theme-provider'
-import useCurrentState from '../utils/use-current-state'
+import useCurrentState from '../use-current-state'
 import ToastContainer from '../use-toasts/toast-container'
 import { GeistUIThemes } from '../themes/presets'
 

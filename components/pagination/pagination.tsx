@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo } from 'react'
 import useScale, { withScale } from '../use-scale'
 import { pickChild } from '../utils/collections'
-import useCurrentState from '../utils/use-current-state'
+import useCurrentState from '../use-current-state'
 import {
   PaginationConfig,
   PaginationContext,

@@ -6,7 +6,7 @@ import { useGeistUIContext } from '../utils/use-geist-ui-context'
 import ToastItem from './toast-item'
 import useClasses from '../use-classes'
 import { isLeftPlacement, isTopPlacement } from './helpers'
-import useCurrentState from '../utils/use-current-state'
+import useCurrentState from '../use-current-state'
 
 const ToastContainer: React.FC<React.PropsWithChildren<unknown>> = () => {
   const theme = useTheme()

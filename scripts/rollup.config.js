@@ -1,6 +1,5 @@
 import babel from '@rollup/plugin-babel'
 import { globSync } from 'glob'
-import commonjs from '@rollup/plugin-commonjs'
 import nodeResolve from '@rollup/plugin-node-resolve'
 import fs from 'fs-extra'
 import path from 'path'

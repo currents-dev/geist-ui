@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import useCurrentState from './use-current-state'
+import useCurrentState from '../use-current-state'
 
 export type DraggingEvent = {
   startX: number

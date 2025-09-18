@@ -1,5 +1,5 @@
 import { Dispatch, MutableRefObject, SetStateAction } from 'react'
-import useCurrentState from '../utils/use-current-state'
+import useCurrentState from '../use-current-state'
 import { ModalProps } from '../modal'
 
 export type ModalHooksBindings = Pick<ModalProps, 'visible' | 'onClose'>

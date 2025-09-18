@@ -1,7 +1,7 @@
 import React, { MouseEvent } from 'react'
 import useClasses from '../use-classes'
 import useTheme from '../use-theme'
-import useCurrentState from '../utils/use-current-state'
+import useCurrentState from '../use-current-state'
 import CssTransition from './css-transition'
 
 interface Props {

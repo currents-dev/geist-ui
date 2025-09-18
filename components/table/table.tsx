@@ -10,7 +10,6 @@ import {
   TableAbstractColumn,
   TableDataItemBase,
   TableOnCellClick,
-  TableOnChange,
   TableOnRowClick,
   TableRowClassNameHandler,
 } from './table-types'
@@ -23,7 +22,6 @@ interface Props<TableDataItem extends TableDataItemBase> {
   hover?: boolean
   onRow?: TableOnRowClick<TableDataItem>
   onCell?: TableOnCellClick<TableDataItem>
-  onChange?: TableOnChange<TableDataItem>
   className?: string
   rowClassName?: TableRowClassNameHandler<TableDataItem>
 }

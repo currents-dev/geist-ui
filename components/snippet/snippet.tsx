@@ -4,7 +4,7 @@ import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import useToasts from '../use-toasts'
 import { CopyTypes, NormalTypes, SnippetTypes } from '../utils/prop-types'
-import useClipboard from '../utils/use-clipboard'
+import useClipboard from '../use-clipboard'
 import SnippetIcon from './snippet-icon'
 import { getStyles } from './styles'
 

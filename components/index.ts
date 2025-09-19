@@ -7,6 +7,9 @@ export type { AvatarGroupProps, AvatarProps } from './avatar'
 export { default as Badge } from './badge'
 export type { BadgeAnchorProps, BadgeProps } from './badge'
 
+export { MultiSelectDragDrop } from './multi-select'
+export type { MultiSelectDragDropProps } from './multi-select'
+
 export { default as Breadcrumbs } from './breadcrumbs'
 export type {
   BreadcrumbsItemProps,

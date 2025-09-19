@@ -1,0 +1,108 @@
+import { Layout, Playground, Attributes } from 'lib/components'
+import { MultiSelectDragDrop, Spacer, Badge, Grid, Text, Code } from 'components'
+import { useState, useRef, useEffect } from 'react'
+
+export const meta = {
+  title: 'MultiSelect',
+  group: 'Data Entry',
+}
+
+## Multi Select
+
+MultiSelect control of input field.
+
+<Playground
+  desc="Basic usage for multi select."
+  scope={{ MultiSelectDragDrop, useState }}
+  code={`
+() => {
+  const INITIAL_OPTIONS = [
+  { value: "react", label: "React" },
+  { value: "vue", label: "Vue.js" },
+  { value: "angular", label: "Angular" },
+  { value: "svelte", label: "Svelte" },
+  { value: "nextjs", label: "Next.js" },
+  { value: "nuxt", label: "Nuxt.js" },
+  { value: "gatsby", label: "Gatsby" },
+  { value: "remix", label: "Remix" },
+  { value: "astro", label: "Astro" },
+  { value: "solid", label: "SolidJS" },
+]
+
+const [selectedValues, setSelectedValues] = useState<string[]>([])
+const [options, setOptions] = useState<Option[]>(INITIAL_OPTIONS)
+
+return <MultiSelectDragDrop
+    options={options}
+    value={selectedValues}
+    onValueChange={setSelectedValues}
+    onOptionsReorder={setOptions}
+    placeholder="Select frameworks..."
+    maxCount={3}
+  />
+}
+`}
+/>
+
+<Attributes edit="/pages/en-us/components/auto-complete.mdx">
+<Attributes.Title>MultiSelect.Props</Attributes.Title>
+
+| Attribute             | Description                                           | Type                         | Accepted values                                  | Default   |
+| --------------------- | ----------------------------------------------------- | ---------------------------- | ------------------------------------------------ | --------- | --- |
+| **options**           | options of input                                      | `AutoCompleteOptions`        | [AutoCompleteOptions](#type-autocompleteoptions) | -         |
+| **type**              | input type                                            | `AutoCompleteTypes`          | [AutoCompleteTypes](#autocompletetypes)          | `default` |
+| **initialValue**      | initial value                                         | `string`                     | -                                                | -         |
+| **value**             | current value                                         | `string`                     | -                                                | -         |
+| **width**             | container width                                       | `string`                     | -                                                | -         |
+| **clearable**         | show clear icon                                       | `boolean`                    | -                                                | `false`   |
+| **searching**         | show loading icon for search                          | `boolean`                    | -                                                | `false`   |
+| **onChange**          | value of input is changed                             | `(value: string) => void`    | -                                                | -         |
+| **onSearch**          | called when searching items                           | `(value: string) => void`    | -                                                | -         |
+| **onSelect**          | called when a option is selected                      | `(value: string) => void`    | -                                                | -         |
+| **dropdownClassName** | className of dropdown box                             | `string`                     | -                                                | -         |
+| **dropdownStyle**     | style of dropdown box                                 | `object`                     | -                                                | -         |
+| **disableMatchWidth** | disable Option from follow parent width               | `boolean`                    | -                                                | `false`   |
+| **disableFreeSolo**   | only values can be changed through Select             | `boolean`                    | -                                                | `false`   |
+| **getPopupContainer** | dropdown render parent element, the default is `body` | `() => HTMLElement`          | -                                                | `body`    |
+| **ref**               | forwardRef                                            | <Code>{`Ref<HTMLInputElement | null>`}</Code>                                   | -         | -   |
+| ...                   | native props                                          | `InputHTMLAttributes`        | `'id', ...`                                      | -         |
+
+<Attributes.Title alias="AutoComplete.Option">AutoComplete.Item</Attributes.Title>
+
+| Attribute | Description          | Type             | Accepted values          | Default |
+| --------- | -------------------- | ---------------- | ------------------------ | ------- |
+| **value** | a unique ident value | `string`         |
+| -         | -                    |
+| ...       | native props         | `HTMLAttributes` | `'id', 'className', ...` | -       |
+
+<Attributes.Title>AutoComplete.Searching</Attributes.Title>
+
+| Attribute | Description  | Type             | Accepted values          | Default |
+| --------- | ------------ | ---------------- | ------------------------ | ------- |
+| ...       | native props | `HTMLAttributes` | `'id', 'className', ...` | -       |
+
+<Attributes.Title>AutoComplete.Empty</Attributes.Title>
+
+| Attribute | Description    | Type             | Accepted values          | Default |
+| --------- | -------------- | ---------------- | ------------------------ | ------- |
+| hidden    | hide empty box | `boolean`        | -                        | `false` |
+| ...       | native props   | `HTMLAttributes` | `'id', 'className', ...` | -       |
+
+<Attributes.Title>type AutoCompleteOptions</Attributes.Title>
+
+```ts
+Array<{
+  label: string
+  value: string
+} | AutoComplete.Item>
+```
+
+<Attributes.Title>AutoCompleteTypes</Attributes.Title>
+
+```ts
+type AutoCompleteTypes = 'default' | 'secondary' | 'success' | 'warning' | 'error'
+```
+
+</Attributes>
+
+export default ({ children }) => <Layout meta={meta}>{children}</Layout>

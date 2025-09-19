@@ -7,7 +7,7 @@
       "geist-ui": ["components/index.tsx"],
       "components/*": [
         "components/*"
-      ]
+      ],
     },
     "declaration": true,
     "emitDeclarationOnly": true,

@@ -4,7 +4,7 @@
     "paths": {
       "geist-ui": [
         "components/index.tsx"
-      ]
+      ],
     },
     "strictNullChecks": true,
     "moduleResolution": "node",

@@ -5,19 +5,12 @@ import * as React from 'react'
 import cn from 'clsx'
 // import { Badge } from '@/components/ui/badge'
 // import { Button } from '@/components/ui/button'
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from './command'
+import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList } from './command'
 import { Popover, PopoverContent, PopoverTrigger } from './popover'
 import Button from '../button'
 import Badge from '../badge'
 import { CheckCircle, ChevronDown, MoreVertical, X } from '@geist-ui/icons'
-import Checkbox from 'components/checkbox'
+import Checkbox from '../checkbox'
 
 export interface Option {
   label: string
@@ -188,30 +181,18 @@ export function MultiSelectDragDrop({
           type="outline"
           role="combobox"
           aria-expanded={open}
-          className={cn('w-full justify-between text-left font-normal', className)}
+          className={cn('w-full justify-between text-left font-normal mr-2', className)}
           onClick={() => setOpen(!open)}>
-          <div
-            className="flex flex-wrap gap-1"
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '10px',
-            }}>
+          <div className="w-full flex flex-wrap gap-1 mr-2">
             {value && value.length > 0 ? (
               <>
                 {value.slice(0, maxCount).map((item, index) => {
                   const option = options.find(option => option.value === item)
                   const IconComponent = option?.icon
                   return (
-                    <Badge
+                    <div
                       type="secondary"
                       key={item}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '10px',
-                        paddingRight: '4px',
-                      }}
                       className={cn(
                         'flex items-center gap-1 pr-0.5 hover:bg-secondary/80 cursor-move',
                         draggedIndex === index && 'opacity-50',
@@ -247,7 +228,7 @@ export function MultiSelectDragDrop({
                           className="h-3 w-3 text-muted-foreground hover:text-foreground"
                         />
                       </button>
-                    </Badge>
+                    </div>
                   )
                 })}
                 {value.length > maxCount && (
@@ -267,7 +248,6 @@ export function MultiSelectDragDrop({
       </PopoverTrigger>
       <PopoverContent className="w-full p-0" align="start">
         <Command>
-          <CommandInput placeholder="Search..." />
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>
             <CommandGroup>
@@ -279,7 +259,7 @@ export function MultiSelectDragDrop({
                     value={option.value}
                     onSelect={() => handleSelect(option.value)}
                     className={cn(
-                      'flex items-center cursor-pointer',
+                      'w-full flex items-center cursor-pointer',
                       optionDraggedIndex === index && 'opacity-50',
                       optionDragOverIndex === index && 'bg-accent',
                     )}
@@ -289,24 +269,15 @@ export function MultiSelectDragDrop({
                     onDragLeave={handleOptionDragLeave}
                     onDrop={e => handleOptionDrop(e, index)}
                     onDragEnd={handleOptionDragEnd}>
-                    <div
-                      className="flex items-center gap-2"
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '10px',
-                        width: '100%',
-                        justifyContent: 'space-between',
-                        padding: '4px',
-                      }}>
-                      <div>
+                    <div className="w-full flex items-center gap-2">
+                      <div className="w-full flex items-center gap-2">
                         <MoreVertical
                           size={10}
-                          className="mr-2 h-4 w-4 text-muted-foreground cursor-move"
+                          className="h-4 w-4 text-muted-foreground cursor-move"
                         />
 
                         {option.icon && (
-                          <option.icon className="mr-2 h-4 w-4 text-muted-foreground" />
+                          <option.icon className="h-4 w-4 text-muted-foreground" />
                         )}
                         <span>{option.label}</span>
                       </div>

@@ -3,7 +3,6 @@ import { globSync } from 'glob'
 import nodeResolve from '@rollup/plugin-node-resolve'
 import fs from 'fs-extra'
 import path from 'path'
-import localResolve from 'rollup-plugin-local-resolve'
 import postcss from 'rollup-plugin-postcss'
 import { fileURLToPath } from 'url'
 
@@ -44,7 +43,6 @@ const plugins = [
     babelrc: false,
     sourcemap: false,
   }),
-  localResolve(),
   nodeResolve({
     browser: true,
     extensions,
@@ -61,7 +59,6 @@ const plugins = [
     minimize: false,
     sourceMap: false,
   }),
-  // commonjs(),
 ]
 
 const globals = {
@@ -69,119 +66,50 @@ const globals = {
   'react-dom': 'ReactDOM',
 }
 
-const external = (id, parent) => {
-  // Bundle relative imports (starting with . or ..)
-  if (id.startsWith('./') || id.startsWith('/')) {
-    return false
-  }
-
-  // Bundle files from the same component directory
-  if (parent && id.includes(`/components/`)) {
-    const parentComponent = parent.match(/\/components\/([^/]+)/)
-    const idComponent = id.match(/\/components\/([^/]+)/)
-    if (parentComponent && idComponent && parentComponent[1] === idComponent[1]) {
-      return false
-    }
-  }
-
-  // Mark everything else as external (node_modules, other packages)
-  return true
-}
-
-const cjsOutput = {
-  format: 'cjs',
-  exports: 'named',
-  entryFileNames: '[name]/index.js',
-  dir: distPath,
-  manualChunks: id => {
-    if (id.includes('node_modules/styled-jsx')) {
-      return 'styled-jsx.cjs'
-    }
-  },
-  chunkFileNames: '[name].js',
-  globals,
-  sourcemap: false,
-}
+const external = (id, parent) => typeof parent !== 'undefined'
 
 const esmOutput = {
   format: 'es',
-  entryFileNames: '[name]/index.js',
+  // Preserve nested directory structure under esm output
+  // Example: components/utils/format/date.ts -> esm/utils/format/date.js
+  entryFileNames: chunkInfo =>
+    `${path
+      .relative(componentsPath, chunkInfo.facadeModuleId)
+      .replace(path.extname(chunkInfo.facadeModuleId), '')}.js`,
+
   dir: esmPath,
-  manualChunks: id => {
-    if (id.includes('node_modules/styled-jsx/server')) {
-      return 'styled-jsx-server.es'
-    }
-    if (id.includes('node_modules/styled-jsx')) {
-      return 'styled-jsx.es'
-    }
-  },
   chunkFileNames: '[name].js',
+  // Fix import paths for shared utilities
+  paths: id => {
+    return !path.isAbsolute(id) ? id : path.relative(componentsPath, id)
+  },
   globals,
 }
 
 export default (async () => {
   await fs.remove(distPath)
   await fs.remove(esmPath)
+
   const componentDirectories = await fs.readdir(componentsPath)
-
-  const components = await Promise.all(
-    componentDirectories.map(async name => {
-      const unitPath = path.join(componentsPath, name)
-      const entry = path.join(unitPath, 'index.ts')
-      const stat = await fs.stat(unitPath)
-      if (!stat.isDirectory()) return null
-
-      const hasFile = await fs.pathExists(entry)
-      if (!hasFile) return null
-      return { name, url: entry }
-    }),
-  )
-
-  const sharedUtils = (
+  const components = (
     await Promise.all(
-      ['utils', 'shared'].flatMap(async name => {
+      componentDirectories.map(async name => {
         return globSync(`components/${name}/**/!(*.test).{ts,tsx}`).map(file => {
-          // `file` is a path like "components/<name>/.../someFile.tsx".
-          // Build an entry name that includes the nested path under the shared folder
-          const subPath = file
-            .replace(new RegExp(`^components/${name}/`), '')
-            .replace(/\.(ts|tsx)$/i, '')
-            .replace(/\\/g, '/')
-
-          const entryName = `${name}/${subPath}`
-
-          return {
-            // Use an object input with the nested entry name so Rollup will emit folders accordingly
-            input: { [entryName]: path.join(root, file) },
-            output: [
-              {
-                ...esmOutput,
-                // Preserve nested directory structure under esm output
-                // Example: components/utils/format/date.ts -> esm/utils/format/date.js
-                entryFileNames: '[name].js',
-              },
-            ],
-            external,
-            plugins,
-          }
+          return { name, url: file }
         })
       }),
     )
   ).flat()
 
-  console.log(`${Object.keys(components).length} Components in total have been collected`)
-  console.log(
-    `${Object.keys(sharedUtils).length} Shared Utils in total have been collected`,
-  )
+  console.log(`Building ${Object.keys(components).length} components`)
 
   return [
-    ...sharedUtils,
-    // Bundle each component separately
+    // Bundle components separately
     ...components
+      .flat()
       .filter(r => !!r)
       .map(({ name, url }) => ({
         input: { [name]: url },
-        // output: [esmOutput, cjsOutput],
         output: [esmOutput],
         external,
         plugins,
@@ -196,8 +124,7 @@ export default (async () => {
           entryFileNames: 'index.js',
         },
       ],
-      external: (id, parent) => {
-        console.log(id, parent)
+      external: (_id, parent) => {
         return typeof parent !== 'undefined'
       },
       plugins,

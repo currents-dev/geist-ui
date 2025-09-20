@@ -103,7 +103,7 @@ export const getIconPosition = (
   placement: Placement,
   offsetX: string,
   offsetY: string,
-  offsetAbsolute: string = '3px',
+  offsetAbsolute: string = '2px',
 ): TooltipIconPosition => {
   const positions: { [key in Placement]?: TooltipIconPosition } = {
     top: {

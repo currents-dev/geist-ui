@@ -54,7 +54,6 @@ const TextComponent = ({
   blockquote = false,
   children,
   className = '',
-  type = 'default',
   ...props
 }: TextProps) => {
   const elements: ElementMap = { h1, h2, h3, h4, h5, h6, p, blockquote }

@@ -62,6 +62,7 @@ const BadgeComponent: React.FC<React.PropsWithChildren<BadgeProps>> = ({
           padding: ${SCALES.pt(0.25)} ${SCALES.pr(0.4375)} ${SCALES.pb(0.25)}
             ${SCALES.pl(0.4375)};
           margin: ${SCALES.mt(0)} ${SCALES.mr(0)} ${SCALES.mb(0)} ${SCALES.ml(0)};
+          letter-spacing: var(--geist-interactive-letter-spacing);
         }
 
         .dot {

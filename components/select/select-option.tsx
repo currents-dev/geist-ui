@@ -80,14 +80,12 @@ const SelectOptionComponent = ({
           box-sizing: border-box;
           justify-content: flex-start;
           align-items: center;
-          font-weight: normal;
           background-color: ${bgColor};
           color: ${color};
           user-select: none;
           border: 0;
           cursor: ${isDisabled ? 'not-allowed' : 'pointer'};
-          transition: background 0.2s ease 0s, border-color 0.2s ease 0s;
-          --select-font-size: ${SCALES.font(0.75)};
+          --select-font-size: ${SCALES.font(0.875)};
           font-size: var(--select-font-size);
           width: ${SCALES.width(1, '100%')};
           height: ${SCALES.height(2.25)};
@@ -97,7 +95,7 @@ const SelectOptionComponent = ({
 
         .option:hover {
           background-color: ${hoverBgColor};
-          color: ${theme.palette.accents_7};
+          color: ${theme.palette.foreground};
         }
 
         .divider {

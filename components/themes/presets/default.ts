@@ -2,6 +2,9 @@ import { GeistUIThemes, GeistUIThemesPalette, GeistUIThemesExpressiveness } from
 import { defaultFont, defaultBreakpoints, defaultLayout } from './shared'
 
 export const palette: GeistUIThemesPalette = {
+  shadowTint: '215deg 15% 30%',
+  outline: 'hsl(215,45%,90%)',
+  hover: 'rgba(0, 0, 0, 0.04)',
   accents_1: '#fafafa',
   accents_2: '#eaeaea',
   accents_3: '#999',
@@ -16,18 +19,22 @@ export const palette: GeistUIThemesPalette = {
   secondary: '#666',
   code: '#f81ce5',
   border: '#eaeaea',
-  error: '#e00',
-  errorLight: '#ff1a1a',
-  errorLighter: '#f7d4d6',
-  errorDark: '#c50000',
-  success: '#0070f3',
-  successLight: '#3291ff',
-  successLighter: '#d3e5ff',
-  successDark: '#0761d1',
-  warning: '#f5a623',
-  warningLight: '#f7b955',
-  warningLighter: '#ffefcf',
-  warningDark: '#ab570a',
+
+  errorDark: 'hsl(360, 90%, 45%)',
+  error: 'hsl(360, 90%, 60%)',
+  errorLight: 'hsl(360, 90%, 65%)',
+  errorLighter: 'hsl(355, 100%, 80%)',
+
+  successDark: 'hsl(210, 90%, 45%)',
+  success: 'hsl(210, 100%, 50%)',
+  successLight: 'hsl(210, 80%, 65%)',
+  successLighter: 'hsl(210, 95%, 70%)',
+
+  warningDark: 'hsl(30, 90%, 45%)',
+  warning: 'hsl(30, 90%, 50%)',
+  warningLight: 'hsl(30, 90%, 65%)',
+  warningLighter: 'hsl(30, 95%, 70%)',
+
   cyan: '#50e3c2',
   cyanLighter: '#aaffec',
   cyanLight: '#79ffe1',
@@ -48,9 +55,19 @@ export const expressiveness: GeistUIThemesExpressiveness = {
   dropdownBoxShadow: '0 4px 4px 0 rgba(0, 0, 0, 0.02)',
   scrollerStart: 'rgba(255, 255, 255, 1)',
   scrollerEnd: 'rgba(255, 255, 255, 0)',
-  shadowSmall: '0 5px 10px rgba(0, 0, 0, 0.12)',
-  shadowMedium: '0 8px 30px rgba(0, 0, 0, 0.12)',
-  shadowLarge: '0 30px 60px rgba(0, 0, 0, 0.12)',
+  shadowSmall: `
+    0px 1px 0px hsl(var(--geist-shadow-color) / 0.05),
+    0px 0px 8px hsl(var(--geist-shadow-color) / 0.1)
+  `,
+  shadowMedium: `
+    0px 4px 16px hsl(var(--geist-shadow-color) / 0.1), 
+    0px 8px 32px hsl(var(--geist-shadow-color) / 0.05)
+  `,
+  shadowLarge: `
+    0px 4px 16px hsl(var(--geist-shadow-color) / 0.1),
+    0px 8px 24px hsl(var(--geist-shadow-color) / 0.1),
+    0px 16px 56px hsl(var(--geist-shadow-color) / 0.1)
+  `,
   portalOpacity: 0.25,
 }
 

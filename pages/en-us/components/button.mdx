@@ -51,7 +51,11 @@ Used to trigger an operation.
   desc="The shadow highlights the level of the button."
   scope={{ Button }}
   code={`
-<Button shadow type="secondary">Shadow</Button>
+  <div className="flex gap-2">
+    <Button shadow type="secondary">Shadow</Button>
+    <Button shadow type="success">Shadow</Button>
+    <Button shadow>Shadow</Button>
+</div>
 `}
 />
 
@@ -60,30 +64,45 @@ Used to trigger an operation.
   desc="Different state."
   scope={{ Button, Spacer, Grid }}
   code={`
-<Grid.Container gap={1.5}>
-  <Grid><Button auto type="secondary">Secondary</Button></Grid>
-  <Grid><Button auto type="success">Success</Button></Grid>
-  <Grid><Button auto type="warning">Warning</Button></Grid>
-  <Grid><Button auto type="error">Error</Button></Grid>
-  <Grid><Button auto type="abort">Abort</Button></Grid>
-  <Grid><Button auto type="secondary-light">Secondary Light</Button></Grid>
-  <Grid><Button auto type="success-light">Success Light</Button></Grid>
-  <Grid><Button auto type="warning-light">Warning Light</Button></Grid>
-  <Grid><Button auto type="error-light">Error Light</Button></Grid>
-</Grid.Container>
+  <div className="flex flex-col gap-2">
+  <div className="flex gap-2">
+    <Button type="default">Default</Button>
+  </div>
+  <div className="flex gap-2">
+    <Button type="secondary">Secondary</Button>
+    <Button type="secondary-light">Secondary Light</Button>
+  </div>
+  <div className="flex gap-2">
+    <Button type="success">Success</Button>
+    <Button type="success-light">Success Light</Button>
+  </div>
+  <div className="flex gap-2">
+    <Button type="warning">Warning</Button>
+    <Button type="warning-light">Warning Light</Button>
+  </div>
+  <div className="flex gap-2">
+    <Button type="error">Error</Button>
+    <Button type="error-light">Error Light</Button>
+  </div>
+  <div className="flex gap-2">
+    <Button type="abort">Abort</Button>
+    <Button type="abort-light">Abort Light</Button>
+  </div>
+  </div>
 `}
 />
 
 <Playground
-  title="GHOST"
+  title="Ghost"
   desc="The opposite color."
   scope={{ Button, Grid }}
   code={`
 <Grid.Container gap={1.5}>
-  <Grid><Button type="secondary" ghost auto scale={0.7}>Secondary</Button></Grid>
-  <Grid><Button type="success" ghost auto scale={0.7}>Success</Button></Grid>
-  <Grid><Button type="warning" ghost auto scale={0.7}>Warning</Button></Grid>
-  <Grid><Button type="error" ghost auto scale={0.7}>Error</Button></Grid>
+<Grid><Button type="default" ghost auto>Default</Button></Grid>
+  <Grid><Button type="secondary" ghost auto>Secondary</Button></Grid>
+  <Grid><Button type="success" ghost auto>Success</Button></Grid>
+  <Grid><Button type="warning" ghost auto>Warning</Button></Grid>
+  <Grid><Button type="error" ghost auto>Error</Button></Grid>
 </Grid.Container>
 `}
 />
@@ -137,21 +156,21 @@ Used to trigger an operation.
 <Attributes edit="/pages/en-us/components/button.mdx">
 <Attributes.Title>Button.Props</Attributes.Title>
 
-| Attribute     | Description                               | Type                                      | Accepted values             | Default   |
-| ------------- | ----------------------------------------- | ----------------------------------------- | --------------------------- | --------- |
-| **type**      | button type                               | `ButtonTypes`                             | [ButtonTypes](#buttontypes) | `default` |
-| **ghost**     | the opposite color                        | `boolean`                                 | -                           | `false`   |
-| **loading**   | display loading indicator                 | `boolean`                                 | -                           | `false`   |
-| **shadow**    | display shadow                            | `boolean`                                 | -                           | `false`   |
-| **auto**      | autoscale width                           | `boolean`                                 | -                           | `false`   |
-| **effect**    | display animation                         | `boolean`                                 | -                           | `true`    |
-| **disabled**  | disable button                            | `boolean`                                 | -                           | `false`   |
-| **onClick**   | click handler                             | `MouseEventHandler`                       | -                           | -         |
-| **icon**      | show icon in button                       | `ReactNode`                               | -                           | -         |
-| **iconRight** | show icon on the other side of the button | `ReactNode`                               | -                           | -         |
-| **htmlType**  | native type of button element             | `ButtonHTMLAttributes.type`               | -                           | `button`  |
+| Attribute     | Description                               | Type                                     | Accepted values             | Default   |
+| ------------- | ----------------------------------------- | ---------------------------------------- | --------------------------- | --------- |
+| **type**      | button type                               | `ButtonTypes`                            | [ButtonTypes](#buttontypes) | `default` |
+| **ghost**     | the opposite color                        | `boolean`                                | -                           | `false`   |
+| **loading**   | display loading indicator                 | `boolean`                                | -                           | `false`   |
+| **shadow**    | display shadow                            | `boolean`                                | -                           | `false`   |
+| **auto**      | autoscale width                           | `boolean`                                | -                           | `false`   |
+| **effect**    | display animation                         | `boolean`                                | -                           | `true`    |
+| **disabled**  | disable button                            | `boolean`                                | -                           | `false`   |
+| **onClick**   | click handler                             | `MouseEventHandler`                      | -                           | -         |
+| **icon**      | show icon in button                       | `ReactNode`                              | -                           | -         |
+| **iconRight** | show icon on the other side of the button | `ReactNode`                              | -                           | -         |
+| **htmlType**  | native type of button element             | `ButtonHTMLAttributes.type`              | -                           | `button`  |
 | **ref**       | forwardRef                                | <Code>{'Ref <HTMLButtonElement>'}</Code> | -                           | -         |
-| ...           | native props                              | `ButtonHTMLAttributes`                    | `'id', 'className', ...`    | -         |
+| ...           | native props                              | `ButtonHTMLAttributes`                   | `'id', 'className', ...`    | -         |
 
 <Attributes.Title>ButtonTypes</Attributes.Title>
 

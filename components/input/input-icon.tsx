@@ -26,6 +26,7 @@ const InputIconComponent: React.FC<InputIconProps> = ({ icon, clickable, onClick
           cursor: ${clickable ? 'pointer' : 'default'};
           pointer-events: ${clickable ? 'auto' : 'none'};
         }
+
         .input-icon :global(svg) {
           width: calc(var(--input-height) - 2px);
           height: calc(var(--input-height) - 2px);

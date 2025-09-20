@@ -51,13 +51,13 @@ const SelectDropdown = React.forwardRef<
           <style jsx>{`
             .select-dropdown {
               border-radius: ${theme.layout.radius};
-              box-shadow: ${theme.expressiveness.shadowLarge};
               background-color: ${theme.palette.background};
               max-height: 17em;
               overflow-y: auto;
               overflow-anchor: none;
               padding: 0.38em 0;
               scroll-behavior: smooth;
+              border: 1px solid ${theme.palette.border};
             }
           `}</style>
         </div>

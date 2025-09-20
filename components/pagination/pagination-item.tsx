@@ -1,6 +1,5 @@
-import React, { useMemo } from 'react'
+import React from 'react'
 import useTheme from '../use-theme'
-import { addColorAlpha } from '../utils/color'
 import useClasses from '../use-classes'
 
 interface Props {
@@ -20,13 +19,7 @@ const PaginationItem: React.FC<React.PropsWithChildren<PaginationItemProps>> = (
   ...props
 }) => {
   const theme = useTheme()
-  const [hover, activeHover] = useMemo(
-    () => [
-      addColorAlpha(theme.palette.success, 0.1),
-      addColorAlpha(theme.palette.success, 0.8),
-    ],
-    [theme.palette.success],
-  )
+
   const classes = useClasses({
     active,
     disabled,
@@ -44,7 +37,8 @@ const PaginationItem: React.FC<React.PropsWithChildren<PaginationItemProps>> = (
       </button>
       <style jsx>{`
         li {
-          margin-right: 0.428em;
+          margin-right: 2px;
+          margin-bottom: 0;
           display: inline-block;
         }
         button {
@@ -64,26 +58,25 @@ const PaginationItem: React.FC<React.PropsWithChildren<PaginationItemProps>> = (
           min-width: var(--pagination-size);
           font-size: inherit;
           cursor: pointer;
-          color: ${theme.palette.success};
+          color: ${theme.palette.secondary};
+          background-color: transparent;
           border-radius: ${theme.layout.radius};
-          background-color: ${theme.palette.background};
-          transition: all linear 200ms 0ms;
         }
 
         button:hover {
-          background-color: ${hover};
+          color: ${theme.palette.foreground};
+          background-color: ${theme.palette.border};
         }
 
         .active {
           font-weight: bold;
-          background-color: ${theme.palette.success};
+          background-color: ${theme.palette.secondary};
           color: ${theme.palette.background};
-          box-shadow: ${theme.expressiveness.shadowSmall};
         }
 
         .active:hover {
-          background-color: ${activeHover};
-          box-shadow: ${theme.expressiveness.shadowMedium};
+          color: ${theme.palette.background};
+          background-color: ${theme.palette.secondary};
         }
 
         .disabled {

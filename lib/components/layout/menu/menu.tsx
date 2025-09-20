@@ -154,7 +154,6 @@ const Menu: React.FC<unknown> = () => {
           right: 0;
           padding-right: ${isLocked ? 'var(--geist-page-scrollbar-width)' : 0};
           height: var(--geist-page-nav-height);
-          //width: 100%;
           backdrop-filter: saturate(180%) blur(5px);
           background-color: ${addColorAlpha(theme.palette.background, 0.8)};
           box-shadow: ${theme.type === 'dark'

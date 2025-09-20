@@ -52,7 +52,7 @@ A common container component.
     <Grid.Container gap={1.5}>
       {types.map(type => (
         <Grid xs={8} key={type}>
-          <Card type={type} width="100%">
+          <Card type={type} width="100%" hoverable>
             <Text h4 my={0} style={{ textTransform: 'uppercase' }}>{type}</Text>
             <Text>{type}</Text>
           </Card>

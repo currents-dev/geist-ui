@@ -183,7 +183,6 @@ const ButtonComponent = React.forwardRef<
             display: inline-block;
             line-height: ${SCALES.height(2.5)};
             border-radius: ${theme.layout.radius};
-            font-weight: 400;
             font-size: ${SCALES.font(0.875)};
             user-select: none;
             outline: none;
@@ -198,7 +197,7 @@ const ButtonComponent = React.forwardRef<
             border: 1px solid ${border};
             cursor: ${cursor};
             pointer-events: ${events};
-            box-shadow: ${shadow ? theme.expressiveness.shadowSmall : 'none'};
+
             --geist-ui-button-icon-padding: ${SCALES.pl(0.727)};
             --geist-ui-button-height: ${SCALES.height(2.5)};
             --geist-ui-button-color: ${color};
@@ -208,10 +207,12 @@ const ButtonComponent = React.forwardRef<
             height: ${SCALES.height(2.5)};
             padding: ${SCALES.pt(0)} ${paddingRight} ${SCALES.pb(0)} ${paddingLeft};
             margin: ${SCALES.mt(0)} ${SCALES.mr(0)} ${SCALES.mb(0)} ${SCALES.ml(0)};
+            letter-spacing: var(--geist-interactive-letter-spacing);
+            font-weight: var(--geist-interactive-font-weight);
+            transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
           }
 
-          .btn:hover,
-          .btn:focus {
+          .btn:hover {
             color: ${hover.color};
             --geist-ui-button-color: ${hover.color};
             background-color: ${hover.bg};
@@ -220,6 +221,10 @@ const ButtonComponent = React.forwardRef<
             pointer-events: ${events};
             box-shadow: ${shadow ? theme.expressiveness.shadowMedium : 'none'};
             transform: translate3d(0px, ${shadow ? '-1px' : '0px'}, 0px);
+          }
+
+          .btn:active {
+            transform: translate3d(0px, ${shadow ? '1px' : '0px'}, 0px);
           }
 
           .btn :global(.text) {
@@ -231,6 +236,8 @@ const ButtonComponent = React.forwardRef<
             text-align: center;
             line-height: inherit;
             top: -1px;
+            letter-spacing: var(--geist-interactive-letter-spacing);
+            font-weight: var(--geist-interactive-font-weight);
           }
 
           .btn :global(.text p),

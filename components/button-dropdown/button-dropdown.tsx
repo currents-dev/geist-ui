@@ -117,6 +117,16 @@ const ButtonDropdownComponent: React.FC<React.PropsWithChildren<ButtonDropdownPr
             --geist-ui-dropdown-padding: ${SCALES.pt(0)} ${paddingRight} ${SCALES.pb(0)}
               ${paddingLeft};
             --geist-ui-dropdown-font-size: ${SCALES.font(0.875)};
+            height: var(--geist-ui-dropdown-height);
+            letter-spacing: var(--geist-interactive-letter-spacing);
+            font-weight: var(--geist-interactive-font-weight);
+          }
+
+          .btn-dropdown:hover {
+            border-color: ${theme.palette.foreground};
+          }
+          .btn-dropdown:hover > :global(button) {
+            color: ${theme.palette.foreground};
           }
 
           .btn-dropdown > :global(button) {
@@ -128,6 +138,10 @@ const ButtonDropdownComponent: React.FC<React.PropsWithChildren<ButtonDropdownPr
             border-top-right-radius: ${theme.layout.radius};
             border-bottom-right-radius: ${theme.layout.radius};
             overflow: hidden;
+          }
+
+          details :global(button) {
+            height: var(--geist-ui-dropdown-height);
           }
 
           .dropdown-box {
@@ -152,8 +166,6 @@ const ButtonDropdownComponent: React.FC<React.PropsWithChildren<ButtonDropdownPr
             justify-content: center;
             align-items: center;
             width: auto;
-            padding: 0 1px;
-            transition: background 0.2s ease 0s, border-color 0.2s ease 0s;
           }
 
           summary:hover {
@@ -168,9 +180,9 @@ const ButtonDropdownComponent: React.FC<React.PropsWithChildren<ButtonDropdownPr
             z-index: 90;
             width: 100%;
             border-radius: ${theme.layout.radius};
-            box-shadow: ${theme.expressiveness.shadowLarge};
-            transform: translateY(${theme.layout.gapHalf});
+            transform: translateY(1pt);
             background-color: ${theme.palette.background};
+            border: 1px solid ${theme.palette.border};
           }
 
           .content > :global(button:first-of-type) {

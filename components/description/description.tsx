@@ -42,9 +42,10 @@ const DescriptionComponent: React.FC<DescriptionProps> = ({
           margin-bottom: 0.5em;
           text-transform: uppercase;
           white-space: nowrap;
-          color: ${theme.palette.accents_5};
-          font-weight: 500;
+          font-weight: 600;
+          letter-spacing: var(--geist-interactive-letter-spacing);
           display: flex;
+          color: ${theme.palette.accents_4};
         }
 
         dd {
@@ -52,7 +53,6 @@ const DescriptionComponent: React.FC<DescriptionProps> = ({
           margin: 0;
           line-height: 1.1em;
           color: ${theme.palette.foreground};
-          font-weight: 500;
         }
 
         dd :global(p),

@@ -144,29 +144,33 @@ export const getButtonHoverColors = (
       border: palette.foreground,
     },
     secondary: {
-      bg: palette.background,
+      bg: palette.accents_7,
       border: palette.foreground,
+      color: palette.background,
     },
     success: {
-      bg: palette.background,
+      bg: palette.successDark,
       border: palette.success,
+      color: '#fff',
     },
     warning: {
-      bg: palette.background,
+      bg: palette.warningDark,
       border: palette.warning,
+      color: '#fff',
     },
     error: {
-      bg: palette.background,
+      bg: palette.errorDark,
       border: palette.error,
+      color: '#fff',
     },
     abort: {
       bg: 'transparent',
       border: 'transparent',
-      color: palette.accents_5,
+      color: palette.foreground,
     },
     'secondary-light': {
       ...defaultColor,
-      bg: alphaBackground,
+      bg: palette.accents_7,
     },
     'success-light': {
       ...defaultColor,

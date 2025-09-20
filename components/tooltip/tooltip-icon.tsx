@@ -8,7 +8,7 @@ interface Props {
   shadow: boolean
 }
 
-const TooltipIcon: React.FC<Props> = ({ placement, shadow }) => {
+const TooltipIcon: React.FC<Props> = ({ placement }) => {
   const theme = useTheme()
   const { transform, top, left, right, bottom } = useMemo(
     () =>
@@ -19,10 +19,6 @@ const TooltipIcon: React.FC<Props> = ({ placement, shadow }) => {
       ),
     [placement],
   )
-  const bgColorWithDark = useMemo(() => {
-    if (!shadow || theme.type !== 'dark') return 'var(--tooltip-content-bg)'
-    return theme.palette.accents_2
-  }, [theme.type, shadow])
 
   return (
     <span>
@@ -31,8 +27,8 @@ const TooltipIcon: React.FC<Props> = ({ placement, shadow }) => {
           width: 0;
           height: 0;
           border-style: solid;
-          border-width: 6px 7px 6px 0;
-          border-color: transparent ${bgColorWithDark} transparent transparent;
+          border-width: 4px 4px 4px 0;
+          border-color: transparent ${theme.palette.border} transparent transparent;
           position: absolute;
           left: ${left};
           top: ${top};

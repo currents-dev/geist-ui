@@ -1,0 +1,85 @@
+import { Layout, Playground, Attributes } from 'lib/components'
+import {
+  Button,
+  Spacer,
+  Grid,
+  Code,
+  Input,
+  Divider,
+  Select,
+  ButtonDropdown,
+  Pagination,
+} from 'components'
+import Settings from '@geist-ui/icons/settings'
+import UserX from '@geist-ui/icons/userX'
+import Power from '@geist-ui/icons/power'
+
+export const meta = {
+  title: 'Scale Check',
+  group: 'General',
+}
+
+## Scale Check
+
+Used to trigger an operation.
+
+<Playground
+  title="Basic"
+  desc="The basic `Button` contains an animation effect."
+  scope={{ Button, Input, Spacer, Divider, Select, ButtonDropdown, Pagination }}
+  code={`
+  <div className="">
+    <h4>Default</h4>
+    <div className="flex items-center gap-2">
+      <Input />
+      <Button>Action</Button>
+
+      <Select placeholder="Choose one">
+        <Select.Option value="1">Option 1</Select.Option>
+        <Select.Option value="2">Option 2</Select.Option>
+      </Select>
+
+
+      <ButtonDropdown>
+        <ButtonDropdown.Item main>Default Action</ButtonDropdown.Item>
+        <ButtonDropdown.Item>Secondary Action</ButtonDropdown.Item>
+        <ButtonDropdown.Item>Tertiary Action</ButtonDropdown.Item>
+      </ButtonDropdown>
+    </div>
+
+    <div className="flex items-center gap-2 my-2">
+      <Input />
+      <Button>Action</Button>
+
+      <Pagination count={10} initialPage={6} limit={5} />
+    </div>
+
+
+    <h4>Scale 0.5</h4>
+    <div className="flex items-center gap-2 ">
+      <Input scale={0.5} />
+      <Button scale={0.5}>Action</Button>
+      <Select placeholder="Choose one" scale={0.5}>
+        <Select.Option value="1" scale={0.5}>Option 1</Select.Option>
+        <Select.Option value="2" scale={0.5}>Option 2</Select.Option>
+      </Select>
+
+      <ButtonDropdown scale={0.5}>
+        <ButtonDropdown.Item main>Default Action</ButtonDropdown.Item>
+        <ButtonDropdown.Item>Secondary Action</ButtonDropdown.Item>
+        <ButtonDropdown.Item>Tertiary Action</ButtonDropdown.Item>
+      </ButtonDropdown>
+    </div>
+
+    <div className="flex items-center gap-2 my-2">
+      <Input scale={0.5} />
+      <Button scale={0.5}>Action</Button>
+
+      <Pagination count={10} initialPage={6} limit={5} scale={0.5} />
+    </div>
+
+  </div>
+`}
+/>
+
+export default ({ children }) => <Layout meta={meta}>{children}</Layout>

@@ -117,10 +117,6 @@ const ToggleComponent = ({
           height: var(--toggle-height);
           width: 100%;
           border-radius: var(--toggle-height);
-          transition-delay: 0.12s;
-          transition-duration: 0.2s;
-          transition-property: background, border;
-          transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
           position: relative;
           border: 1px solid transparent;
           background-color: ${theme.palette.accents_2};

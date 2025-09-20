@@ -89,7 +89,7 @@ const TooltipContent: React.FC<React.PropsWithChildren<Props>> = ({
             border-radius: ${theme.layout.radius};
             padding: 0;
             z-index: 1000;
-            box-shadow: ${hasShadow ? theme.expressiveness.shadowMedium : 'none'};
+            border: 1px solid ${theme.palette.border};
             width: ${SCALES.width(1, 'auto')};
             height: ${SCALES.height(1, 'auto')};
           }

@@ -163,7 +163,7 @@ const InputComponent = React.forwardRef<
             display: inline-block;
             box-sizing: border-box;
             -webkit-box-align: center;
-            --input-height: ${SCALES.height(2.25)};
+            --input-height: ${SCALES.height(2.5)};
             font-size: ${SCALES.font(0.875)};
             width: ${SCALES.width(1, 'initial')};
             padding: ${SCALES.pt(0)} ${SCALES.pr(0)} ${SCALES.pb(0)} ${SCALES.pl(0)};
@@ -177,6 +177,15 @@ const InputComponent = React.forwardRef<
             height: var(--input-height);
           }
 
+          .input-wrapper:hover,
+          .input-wrapper.hover {
+            border-color: ${hoverBorder};
+          }
+
+          .input-wrapper:focus-within {
+            outline: ${theme.palette.outline} 2px solid;
+          }
+
           .input-wrapper {
             display: inline-flex;
             vertical-align: middle;
@@ -186,7 +195,7 @@ const InputComponent = React.forwardRef<
             user-select: none;
             border-radius: ${theme.layout.radius};
             border: 1px solid ${borderColor};
-            transition: border 0.2s ease 0s, color 0.2s ease 0s;
+            background-color: var(--geist-icons-background);
           }
 
           .input-wrapper.left-label {
@@ -207,10 +216,6 @@ const InputComponent = React.forwardRef<
 
           input.disabled {
             cursor: not-allowed;
-          }
-
-          .input-wrapper.hover {
-            border-color: ${hoverBorder};
           }
 
           input {
@@ -236,11 +241,14 @@ const InputComponent = React.forwardRef<
             margin-right: 0;
           }
 
-          ::placeholder,
+          input::placeholder {
+            color: ${theme.palette.accents_4};
+          }
+
           ::-moz-placeholder,
-          :-ms-input-placeholder,
-          ::-webkit-input-placeholder {
-            color: ${theme.palette.accents_3};
+          input:-ms-input-placeholder,
+          input::-webkit-input-placeholder {
+            color: ${theme.palette.accents_4};
           }
 
           ::-ms-reveal {
@@ -251,7 +259,7 @@ const InputComponent = React.forwardRef<
           input:-webkit-autofill:hover,
           input:-webkit-autofill:active,
           input:-webkit-autofill:focus {
-            -webkit-box-shadow: 0 0 0 30px ${theme.palette.background} inset !important;
+            -webkit-box-shadow: 0 0 0 30px ${theme.palette.accents_3} inset !important;
             -webkit-text-fill-color: ${color} !important;
           }
         `}</style>

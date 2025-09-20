@@ -7,11 +7,7 @@ export type CardStyles = {
   borderColor: string
 }
 
-export const getStyles = (
-  type: CardTypes,
-  palette: GeistUIThemesPalette,
-  isShadow?: boolean,
-): CardStyles => {
+export const getStyles = (type: CardTypes, palette: GeistUIThemesPalette): CardStyles => {
   const colors: { [key in CardTypes]: Omit<CardStyles, 'borderColor'> } = {
     default: {
       color: palette.foreground,
@@ -58,9 +54,9 @@ export const getStyles = (
       bgColor: palette.cyan,
     },
   }
-  const showBorder = type === 'default' && !isShadow
+
   return {
     ...colors[type],
-    borderColor: showBorder ? palette.border : 'transparent',
+    borderColor: palette.border,
   }
 }

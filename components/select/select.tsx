@@ -233,8 +233,7 @@ const SelectComponent = React.forwardRef<SelectRef, React.PropsWithChildren<Sele
               cursor: ${disabled ? 'not-allowed' : 'pointer'};
               max-width: 90vw;
               overflow: hidden;
-              transition: border 150ms ease-in 0s, color 200ms ease-out 0s,
-                box-shadow 200ms ease 0s;
+
               border: 1px solid ${border};
               border-radius: ${theme.layout.radius};
 
@@ -242,13 +241,16 @@ const SelectComponent = React.forwardRef<SelectRef, React.PropsWithChildren<Sele
                 ? theme.palette.accents_1
                 : theme.palette.background};
               --select-font-size: ${SCALES.font(0.875)};
-              --select-height: ${SCALES.height(2.25)};
+              --select-height: ${SCALES.height(2.5)};
               min-width: 11.5em;
               width: ${SCALES.width(1, 'initial')};
               height: var(--select-height);
               padding: ${SCALES.pt(0)} ${SCALES.pr(0.334)} ${SCALES.pb(0)}
                 ${SCALES.pl(0.667)};
               margin: ${SCALES.mt(0)} ${SCALES.mr(0)} ${SCALES.mb(0)} ${SCALES.ml(0)};
+
+              letter-spacing: var(--geist-interactive-letter-spacing);
+              font-weight: var(--geist-interactive-font-weight);
             }
 
             .multiple {
@@ -277,7 +279,7 @@ const SelectComponent = React.forwardRef<SelectRef, React.PropsWithChildren<Sele
               padding: 0;
               margin-right: 1.25em;
               font-size: var(--select-font-size);
-              color: ${disabled ? theme.palette.accents_4 : theme.palette.foreground};
+              color: ${disabled ? theme.palette.accents_4 : theme.palette.accents_5};
               width: calc(100% - 1.25em);
             }
 
@@ -288,6 +290,11 @@ const SelectComponent = React.forwardRef<SelectRef, React.PropsWithChildren<Sele
               padding: 0;
               margin: 0;
               color: inherit;
+            }
+
+            .select:hover .value,
+            .select.active .value {
+              color: ${theme.palette.foreground};
             }
 
             .placeholder {

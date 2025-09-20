@@ -111,7 +111,6 @@ const TextareaComponent = React.forwardRef<
             border-radius: ${theme.layout.radius};
             border: 1px solid ${borderColor};
             color: ${color};
-            transition: border 0.2s ease 0s, color 0.2s ease 0s;
             min-width: 12.5rem;
             max-width: 95vw;
             --textarea-font-size: ${SCALES.font(0.875)};

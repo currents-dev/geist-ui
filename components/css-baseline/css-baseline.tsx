@@ -12,6 +12,14 @@ const CssBaseline: React.FC<React.PropsWithChildren<unknown>> = ({ children }) =
     <>
       {children}
       <style global jsx>{`
+        :root {
+          --geist-icons-background: ${theme.palette.background};
+          --geist-shadow-color: ${theme.palette.shadowTint};
+
+          --geist-interactive-letter-spacing: -0.025em;
+          --geist-interactive-font-weight: 500;
+        }
+
         html,
         body {
           background-color: ${theme.palette.background};
@@ -20,7 +28,6 @@ const CssBaseline: React.FC<React.PropsWithChildren<unknown>> = ({ children }) =
 
         html {
           font-size: 16px;
-          --geist-icons-background: ${theme.palette.background};
         }
 
         body {

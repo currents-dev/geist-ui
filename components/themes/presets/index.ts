@@ -7,6 +7,9 @@ export interface GeistUIThemesPalette {
   accents_6: string
   accents_7: string
   accents_8: string
+  hover: string
+  outline: string
+  shadowTint: string
   background: string
   foreground: string
   selection: string

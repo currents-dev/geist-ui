@@ -15,9 +15,12 @@ The Input contain an additional Hooks, see subsection [useInput](/en-us/hooks/us
 
 <Playground
   desc="Basic input field."
-  scope={{ Input }}
+  scope={{ Input, Button }}
   code={`
-<Input placeholder="Geist UI" />
+  <div className="flex items-center gap-2">
+    <Button>Button</Button>
+    <Input placeholder="Geist UI" />
+  </div>
 `}
 />
 

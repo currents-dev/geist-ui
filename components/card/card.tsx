@@ -31,10 +31,10 @@ const CardComponent: React.FC<React.PropsWithChildren<CardProps>> = ({
   const { SCALES } = useScale()
   const hoverShadow = useMemo(() => {
     if (shadow) return theme.expressiveness.shadowMedium
-    return hoverable ? theme.expressiveness.shadowSmall : 'none'
+    return hoverable ? theme.expressiveness.shadowMedium : 'none'
   }, [hoverable, shadow, theme.expressiveness])
   const { color, bgColor, borderColor } = useMemo(
-    () => getStyles(type, theme.palette, shadow),
+    () => getStyles(type, theme.palette),
     [type, theme.palette, shadow],
   )
 
@@ -54,9 +54,7 @@ const CardComponent: React.FC<React.PropsWithChildren<CardProps>> = ({
       <style jsx>{`
         .card {
           background: ${theme.palette.background};
-          transition: all 0.2s ease;
           border-radius: ${theme.layout.radius};
-          box-shadow: ${shadow ? theme.expressiveness.shadowSmall : 'none'};
           box-sizing: border-box;
           color: ${color};
           background-color: ${bgColor};
@@ -65,6 +63,7 @@ const CardComponent: React.FC<React.PropsWithChildren<CardProps>> = ({
           height: ${SCALES.height(1, 'auto')};
           padding: ${SCALES.pt(0)} ${SCALES.pr(0)} ${SCALES.pb(0)} ${SCALES.pl(0)};
           margin: ${SCALES.mt(0)} ${SCALES.mr(0)} ${SCALES.mb(0)} ${SCALES.ml(0)};
+          box-shadow: ${shadow ? hoverShadow : 'none'};
         }
 
         .card:hover {

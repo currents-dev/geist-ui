@@ -77,7 +77,7 @@ const CssBaseline: React.FC<React.PropsWithChildren<unknown>> = ({ children }) =
         }
 
         b {
-          font-weight: 600;
+          font-weight: 500;
         }
 
         span {

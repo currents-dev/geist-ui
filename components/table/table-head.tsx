@@ -66,33 +66,18 @@ const TableHead = <TableDataItem extends TableDataItemBase>({
 
         th {
           padding: 0 0.5em;
-          font-size: calc(0.75 * var(--table-font-size));
+          font-size: var(--table-font-size);
           font-weight: normal;
           text-align: left;
           letter-spacing: 0;
           vertical-align: middle;
+          font-variant: all-small-caps;
           min-height: calc(2.5 * var(--table-font-size));
-          color: ${theme.palette.accents_5};
-          background: ${theme.palette.accents_1};
-          border-bottom: 1px solid ${theme.palette.border};
-          border-top: 1px solid ${theme.palette.border};
+          color: ${theme.palette.accents_4};
+          border-bottom: 2px solid ${theme.palette.border};
           border-radius: 0;
-        }
-
-        th:nth-child(1) {
-          border-bottom: 1px solid ${theme.palette.border};
-          border-left: 1px solid ${theme.palette.border};
-          border-top: 1px solid ${theme.palette.border};
-          border-top-left-radius: ${theme.layout.radius};
-          border-bottom-left-radius: ${theme.layout.radius};
-        }
-
-        th:last-child {
-          border-bottom: 1px solid ${theme.palette.border};
-          border-right: 1px solid ${theme.palette.border};
-          border-top: 1px solid ${theme.palette.border};
-          border-top-right-radius: ${theme.layout.radius};
-          border-bottom-right-radius: ${theme.layout.radius};
+          letter-spacing: var(--geist-interactive-letter-spacing);
+          font-weight: 600;
         }
 
         .thead-box {
@@ -107,5 +92,5 @@ const TableHead = <TableDataItem extends TableDataItemBase>({
   )
 }
 
-TableHead.displayName = 'GeistTableHead'
+TableHead.displayName = 'TableHead'
 export default TableHead

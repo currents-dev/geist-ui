@@ -7,7 +7,7 @@ export const palette: GeistUIThemesPalette = {
   secondary: 'hsl(215,15%,60%)',
   border: 'hsl(215,15%,25%)',
 
-  shadowTint: '215deg 15% 30%',
+  shadowTint: '215deg 0% 0%',
   hover: 'hsl(215,15%,20%)',
   outline: 'hsl(215,15%,40%)',
 
@@ -49,7 +49,7 @@ export const palette: GeistUIThemesPalette = {
   purple: '#f81ce5',
   alert: '#ff0080',
   magenta: '#eb367f',
-  link: '#3291ff',
+  link: 'hsl(205, 100%, 50%)',
 }
 
 export const expressiveness: GeistUIThemesExpressiveness = {
@@ -68,8 +68,7 @@ export const expressiveness: GeistUIThemesExpressiveness = {
   `,
   shadowLarge: `
     0px 4px 16px hsl(var(--geist-shadow-color) / 0.1),
-    0px 8px 24px hsl(var(--geist-shadow-color) / 0.1),
-    0px 16px 56px hsl(var(--geist-shadow-color) / 0.1)
+    0px 8px 24px hsl(var(--geist-shadow-color) / 0.1)
   `,
   portalOpacity: 0.75,
 }

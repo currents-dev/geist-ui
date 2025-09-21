@@ -76,11 +76,13 @@ const esmOutput = {
     `${path
       .relative(componentsPath, chunkInfo.facadeModuleId)
       .replace(path.extname(chunkInfo.facadeModuleId), '')}.js`,
-
   dir: esmPath,
   chunkFileNames: '[name].js',
   // Fix import paths for shared utilities
   paths: id => {
+    if (id === 'styled-jsx/style') {
+      return '../utils/styled-jsx'
+    }
     return !path.isAbsolute(id) ? id : path.relative(componentsPath, id)
   },
   globals,

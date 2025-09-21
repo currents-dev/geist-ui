@@ -2,7 +2,6 @@ import React from 'react'
 import useClasses from '../use-classes'
 import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
-import { addColorAlpha } from '../utils/color'
 import LinkIcon from './icon'
 
 export interface Props {
@@ -37,12 +36,12 @@ const LinkComponent = React.forwardRef<
     const theme = useTheme()
     const { SCALES } = useScale()
     const linkColor = color || block ? theme.palette.link : 'inherit'
-    const hoverColor = color || block ? theme.palette.successLight : 'inherit'
+    const hoverColor = color || block ? theme.palette.successLighter : 'inherit'
     const decoration = underline ? 'underline' : 'none'
     const classes = useClasses('link', { block }, className)
 
     return (
-      <span className={classes} {...props} ref={ref}>
+      <a className={classes} href={href} {...props} ref={ref}>
         {children}
         {icon && <LinkIcon />}
         <style jsx>{`
@@ -53,7 +52,6 @@ const LinkComponent = React.forwardRef<
             color: ${linkColor};
             text-decoration: none;
             border-radius: ${block ? theme.layout.radius : 0};
-            transition: color 200ms ease 0ms;
             font-size: ${SCALES.font(1, 'inherit')};
             width: ${SCALES.width(1, 'fit-content')};
             height: ${SCALES.height(1, 'auto')};
@@ -74,11 +72,11 @@ const LinkComponent = React.forwardRef<
           }
 
           .link:hover {
-            background-color: ${block ? addColorAlpha(theme.palette.link, 0.1) : 'unset'};
-            color: ${hoverColor};
+            background-color: ${block ? theme.palette.link : 'unset'};
+            color: ${block ? '#fff' : hoverColor};
           }
         `}</style>
-      </span>
+      </a>
     )
   },
 )

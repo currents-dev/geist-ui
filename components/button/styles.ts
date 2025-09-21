@@ -73,7 +73,7 @@ export const getButtonColors = (
     abort: {
       bg: 'transparent',
       border: 'transparent',
-      color: palette.accents_5,
+      color: palette.accents_4,
     },
   }
   if (disabled)
